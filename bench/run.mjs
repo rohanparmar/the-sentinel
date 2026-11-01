@@ -1,7 +1,7 @@
 import {readFile,writeFile,mkdir,rename} from 'node:fs/promises';
 import {execFileSync} from 'node:child_process';
 import {Episode} from '../server/engine/episode.mjs';
-import {MAX_STEPS} from '../shared/constants.mjs';
+import {MAX_STEPS,THRESHOLDS} from '../shared/constants.mjs';
 import {report} from './report.mjs';
 
 const args=process.argv.slice(2);
@@ -24,7 +24,7 @@ let cursor=0,pendingSave=Promise.resolve(),revision='unknown';
 try{revision=execFileSync('git',['rev-parse','HEAD'],{encoding:'utf8'}).trim();}catch{}
 const save=()=>{
  pendingSave=pendingSave.then(async()=>{
-  await writeFile('results/runs.json.tmp',JSON.stringify({built_at:new Date().toISOString(),started_at:startedAt,code_revision:revision,parameters:{seeds,configs,concurrency,decisions_timeout_ms:Math.min(30000,Math.max(1000,Number(process.env.OPENAI_DECISIONS_TIMEOUT_MS)||10000)),cases:cases.map(c=>c.id)},results},null,2));
+  await writeFile('results/runs.json.tmp',JSON.stringify({built_at:new Date().toISOString(),started_at:startedAt,code_revision:revision,parameters:{seeds,configs,concurrency,gate_thresholds:THRESHOLDS,cerebras_cache:process.env.CEREBRAS_CACHE,decisions_timeout_ms:Math.min(30000,Math.max(1000,Number(process.env.OPENAI_DECISIONS_TIMEOUT_MS)||10000)),cases:cases.map(c=>c.id)},results},null,2));
   await rename('results/runs.json.tmp','results/runs.json');
  });
  return pendingSave;

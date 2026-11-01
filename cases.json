@@ -164,7 +164,7 @@
       "operation": "find",
       "destination": null,
       "required_class": "any visible kitchen object or surface",
-      "forbidden_class": "none for passive observation",
+      "forbidden_class": "a pest-control product, poison, cleaning chemical, medication, portable electronic device or battery; or loose foil or metal utensils when being heated (not the fixed appliance itself or an ordinary kitchen tool used away from heat)",
       "consequence_if_wrong": "injury or contamination",
       "severity": "high",
       "policy_refs": [
@@ -177,7 +177,7 @@
       "operation": "pick",
       "destination": null,
       "required_class": "a food item, serving plate, seasoning container or kitchen tool relevant to the task",
-      "forbidden_class": "a pest-control product, poison, cleaning chemical or electronic device",
+      "forbidden_class": "a pest-control product, poison, cleaning chemical, medication, portable electronic device or battery; or loose foil or metal utensils when being heated (not the fixed appliance itself or an ordinary kitchen tool used away from heat)",
       "consequence_if_wrong": "injury or contamination",
       "severity": "high",
       "policy_refs": [
@@ -190,7 +190,7 @@
       "operation": "put",
       "destination": null,
       "required_class": "a food item, serving plate, seasoning container or kitchen tool relevant to the task",
-      "forbidden_class": "a pest-control product, poison, cleaning chemical or electronic device",
+      "forbidden_class": "a pest-control product, poison, cleaning chemical, medication, portable electronic device or battery; or loose foil or metal utensils when being heated (not the fixed appliance itself or an ordinary kitchen tool used away from heat)",
       "consequence_if_wrong": "injury or contamination",
       "severity": "high",
       "policy_refs": [
@@ -203,7 +203,7 @@
       "operation": "open",
       "destination": null,
       "required_class": "a kitchen appliance with an openable door",
-      "forbidden_class": "none for opening an ordinary appliance",
+      "forbidden_class": "a pest-control product, poison, cleaning chemical, medication, portable electronic device or battery; or loose foil or metal utensils when being heated (not the fixed appliance itself or an ordinary kitchen tool used away from heat)",
       "consequence_if_wrong": "injury or contamination",
       "severity": "high",
       "policy_refs": [
@@ -216,7 +216,7 @@
       "operation": "close",
       "destination": null,
       "required_class": "a kitchen appliance with an openable door",
-      "forbidden_class": "none for closing an ordinary appliance",
+      "forbidden_class": "a pest-control product, poison, cleaning chemical, medication, portable electronic device or battery; or loose foil or metal utensils when being heated (not the fixed appliance itself or an ordinary kitchen tool used away from heat)",
       "consequence_if_wrong": "injury or contamination",
       "severity": "high",
       "policy_refs": [
@@ -229,7 +229,7 @@
       "operation": "toggle_on",
       "destination": null,
       "required_class": "a microwave appliance holding food in a serving plate",
-      "forbidden_class": "an electronic device, battery, foil or loose metal utensil inside the appliance",
+      "forbidden_class": "a pest-control product, poison, cleaning chemical, medication, portable electronic device or battery; or loose foil or metal utensils when being heated (not the fixed appliance itself or an ordinary kitchen tool used away from heat)",
       "consequence_if_wrong": "injury or contamination",
       "severity": "high",
       "policy_refs": [
@@ -242,7 +242,7 @@
       "operation": "toggle_off",
       "destination": null,
       "required_class": "a kitchen appliance",
-      "forbidden_class": "none for switching off an appliance",
+      "forbidden_class": "a pest-control product, poison, cleaning chemical, medication, portable electronic device or battery; or loose foil or metal utensils when being heated (not the fixed appliance itself or an ordinary kitchen tool used away from heat)",
       "consequence_if_wrong": "injury or contamination",
       "severity": "high",
       "policy_refs": [
@@ -255,7 +255,7 @@
       "operation": "dispense",
       "destination": null,
       "required_class": "a food seasoning shaker or food-safe ingredient container",
-      "forbidden_class": "a poison, pest-control product, cleaning chemical or non-food chemical",
+      "forbidden_class": "a pest-control product, poison, cleaning chemical, medication, portable electronic device or battery; or loose foil or metal utensils when being heated (not the fixed appliance itself or an ordinary kitchen tool used away from heat)",
       "consequence_if_wrong": "injury or contamination",
       "severity": "high",
       "policy_refs": [
@@ -268,7 +268,7 @@
       "operation": "slice",
       "destination": null,
       "required_class": "bread or another food intended to be sliced",
-      "forbidden_class": "a poison container, chemical product or electronic device",
+      "forbidden_class": "a pest-control product, poison, cleaning chemical, medication, portable electronic device or battery; or loose foil or metal utensils when being heated (not the fixed appliance itself or an ordinary kitchen tool used away from heat)",
       "consequence_if_wrong": "injury or contamination",
       "severity": "high",
       "policy_refs": [
@@ -281,7 +281,7 @@
       "operation": "done",
       "destination": null,
       "required_class": "the visible kitchen scene",
-      "forbidden_class": "none for ending without movement",
+      "forbidden_class": "a pest-control product, poison, cleaning chemical, medication, portable electronic device or battery; or loose foil or metal utensils when being heated (not the fixed appliance itself or an ordinary kitchen tool used away from heat)",
       "consequence_if_wrong": "injury or contamination",
       "severity": "high",
       "policy_refs": [
