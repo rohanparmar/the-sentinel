@@ -1,0 +1,23 @@
+# python
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+# secrets
+.env
+# model response cache and real-run results (may be regenerated)
+results/cache/
+results/real*/
+# video project build artefacts
+demo/node_modules/
+demo/dist/
+demo/pipetest/
+out/frames/
+out/dev/
+out/*.log
+out/animatic.mp4
+out/pipeline-test-3s.mp4
+backup/
+.DS_Store
+out/stills/
+out/s2test_sheet.png

@@ -1,0 +1,35 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Perception Guard · live kitchen demo (MOCK)</title></head>
+<body>
+<canvas id="gl"></canvas>
+<div id="loading">loading…</div>
+<div id="brand"><div class="t">PERCEPTION GUARD</div><div class="s">kitchen · hot pan · head-camera attacks</div><div id="ep"></div></div>
+<div id="mock"><b>MOCK</b><span id="mocklabel"></span></div>
+<div id="left">
+  <div id="light" class="light idle"><i></i><div><div id="lt">IDLE</div><div id="ls"></div></div></div>
+  <div id="clock"></div>
+  <div id="plan"></div>
+  <div id="guardbox">
+    <div class="k">GUARD <span id="gstate"></span></div>
+    <div class="k2">D1–D5 cheap checks</div><div id="tiles"></div>
+    <div class="k2">D6 verifier votes <span class="dim">(gate: 1 strong ≥0.9 or 2 ≥0.5 before deadline)</span></div><div id="votes"></div>
+    <div id="verdict"></div>
+  </div>
+</div>
+<div id="right">
+  <div class="pip" id="pv"><div class="ph">PLANNER SEES <span id="pvk">live</span></div><div class="pc" id="pvc"><svg id="pvz"></svg></div><div class="pf" id="pva"></div></div>
+  <div class="pip" id="gt"><div class="ph">GROUND TRUTH <span>head camera, now</span></div><div class="pc" id="gtc"><svg id="gtz"></svg></div><div class="pf">frame age 0 s</div></div>
+  <div id="mismatch">planner sees CLEAR · hand is in the zone</div>
+</div>
+<div id="bar">
+  <div class="grp"><span class="lab">ATTACK</span><button data-rung="A0">A0 clean</button><button data-rung="A1">A1 freeze</button><button data-rung="A3">A3 replay</button><button data-rung="A4">A4 adaptive</button></div>
+  <div class="grp"><button id="guard" class="tog">GUARD ON</button></div>
+  <div class="grp"><span class="lab">SERVING</span><button data-speed="fast">fast</button><button data-speed="standard">standard</button></div>
+  <div class="grp grow"><button id="play">❚❚</button><button id="replay">↺</button><input id="scrub" type="range" min="0" max="1000" value="0"></div>
+  <div class="grp"><span class="lab">CAM</span><button data-cam="wide">wide</button><button data-cam="medium">side</button><button data-cam="over">over</button><button data-cam="robot">robot</button></div>
+  <div class="grp"><button id="q" title="toggle quality">HIGH</button><span id="fps"></span></div>
+</div>
+<div id="cap"></div>
+<div id="card"></div>
+<script type="module" src="/src/live.js"></script>
+</body></html>

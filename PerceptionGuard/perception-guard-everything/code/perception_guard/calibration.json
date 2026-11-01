@@ -1,0 +1,6 @@
+{
+  "D3": 1.0087616457875637,
+  "D4": 0.05,
+  "D5": 1.0,
+  "_note": "calibrated on 120 held-out clean episodes (seeds 900000+), target FA 0.01"
+}
