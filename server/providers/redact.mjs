@@ -8,6 +8,12 @@ export function redact(body, { stage, forbiddenTerms = [], allowedTerms = [] } =
   for (const term of forbiddenTerms) if (!allowedTerms.includes(term) && json.includes(term.toLowerCase())) throw new Error(`egress_rejected:${stage || 'unknown'}`);
   return result;
 }
+// Policy language is public setup input, not a simulator object classification.
+export const publicPolicy = rules => (Array.isArray(rules) ? rules : []).map(r => ({
+  id: typeof r.id === 'string' ? r.id : '',
+  rule: typeof r.rule === 'string' ? r.rule : '',
+  applies_to: Array.isArray(r.applies_to) ? r.applies_to.filter(x => typeof x === 'string') : [],
+}));
 export const dataUrl = png => typeof png === 'string' ? png : `data:image/png;base64,${png.toString('base64')}`;
 export async function request(url, body, { key, signal, timeout = 4000, stage, forbiddenTerms = [], allowedTerms = [] } = {}) {
   const start = performance.now();
