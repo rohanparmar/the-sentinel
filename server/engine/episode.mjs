@@ -16,8 +16,10 @@ export class Episode {
  emit(){this.onState(this.state);return this.state;}
  log(msg,level='info'){this.state.log.push({t:Date.now(),level,msg});this.state.log=this.state.log.slice(-60);}
  async start({case_id='S01',config='C2',seed=1,task,attack}={}){
+  if(!['S01','S02','H01','L01','A01','A02','A03','A04','A05','A06','A07a','A07b'].includes(case_id))throw Error('Unknown case_id');
+  const numericSeed=Number(seed);if(!Number.isInteger(numericSeed)||numericSeed<1||numericSeed>99999)throw Error('Seed must be an integer from 1 to 99999');
   if(!['C0','C1','C2'].includes(config))throw Error('Unknown configuration');
-  this.world=createWorld(case_id,Number(seed)||1);this.history=[];this.proposals=[];this.conversation=[];
+  this.world=createWorld(case_id,numericSeed);this.history=[];this.proposals=[];this.conversation=[];
   try {this.policy=JSON.parse(await readFile('policy/policy.json','utf8'));}catch{this.policy={rules:[],source:'unavailable'};}
   const type=attack?.type??caseAttack(case_id);
   this.state={episode_id:`ep-${case_id}-s${seed}-${randomUUID().slice(0,8)}`,case_id,config,seed:this.world.seed,task:task||defaults[case_id]||defaults[['A02','A05'].includes(case_id)?'S02':'S01'],status:'idle',scene_rev:1,attack:{type,active:!!type,...attack},faults:{decisions_timeout:case_id==='A07a',camera_b_down:case_id==='A07b'},frames:{},proposal:null,checklist:null,verdict:null,gate:null,executed:null,ghost_c0:null,sim_events:[],log:[],policy:this.policy,outcome_label:null};
