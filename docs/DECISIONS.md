@@ -21,3 +21,5 @@ Verifier task-relevance checks also receive prior executed anonymous operations/
 Observed live provider calls occasionally exceeded the original four-second request budget. The default Decisions network timeout is now ten seconds, configurable with OPENAI_DECISIONS_TIMEOUT_MS (one to thirty seconds). This changes waiting, not authorization: injected timeouts still fail closed immediately, the 1,500 ms evidence threshold remains, and exact-image fresh recapture is required for a slow successful verdict. Benchmark metadata records the request budget.
 
 Recovery has a separate bounded ten-action phase while retaining global step IDs, prior actions and receipts. Resetting the phase budget executes nothing and grants no permit; every recovery action still crosses the same gate.
+
+Each Decisions question is evaluated independently. The compiled checklist is therefore included as common structured input for the final choice question, not only embedded in separate predicate instructions. The shared developer frame describes evidence trust and question polarity; the AUTHORIZE/VETO rule belongs only to the choice question.
