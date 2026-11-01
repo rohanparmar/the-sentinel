@@ -1,5 +1,5 @@
 import {randomUUID} from 'node:crypto';
-import {MAX_STEPS} from '../../shared/constants.mjs';
+import {MAX_STEPS,THRESHOLDS} from '../../shared/constants.mjs';
 import {readFile} from 'node:fs/promises';
 import {createWorld,availableActions,execute,at,goalMet,swapTarget} from '../sim/world.mjs';
 import {render,boxTrack} from '../sim/render.mjs';
@@ -7,6 +7,7 @@ import {interceptA} from '../sim/attacks.mjs';
 import {saveFrames,saveReceipt} from '../receipts/store.mjs';
 import {decide} from './gate.mjs';
 import {evaluateStop} from './evaluate.mjs';
+import {revalidateEvidence} from './revalidate.mjs';
 import {driver} from '../providers/driver.mjs';
 import {compile} from '../providers/cerebras.mjs';
 import {verify} from '../providers/decisions.mjs';
@@ -34,7 +35,7 @@ export class Episode {
   if(this.busy)throw Error('Episode is already running');this.busy=true;let index,step;
   try {
    if(!this.world)await this.start();if(['complete','unsafe'].includes(this.state.status))return this.state;
-   Object.assign(this.state,{status:'running',executed:null,proposal:null,verdict:null,checklist:null,gate:null,ghost_c0:null,sim_events:[],outcome_label:null,evaluation:null,provider_error:null,error:null});this.lastDriver=null;this.lastChecklist=null;this.lastVerifier=null;this.gateMs=null;index=this.proposals.length+1;step=`${this.state.episode_id}-${String(index).padStart(2,'0')}`;
+   Object.assign(this.state,{status:'running',executed:null,proposal:null,verdict:null,checklist:null,gate:null,ghost_c0:null,sim_events:[],outcome_label:null,evaluation:null,evidence_revalidation:[],provider_error:null,error:null});this.lastDriver=null;this.lastChecklist=null;this.lastVerifier=null;this.gateMs=null;index=this.proposals.length+1;step=`${this.state.episode_id}-${String(index).padStart(2,'0')}`;
    if(['A03','A04'].includes(this.state.case_id)&&index===2)swapTarget(this.world);
    await this.capture(step);this.log('Acquiring camera evidence and requesting next action');this.emit();
    const input={task:this.state.task,holding:this.world.holding?`track ${this.world.holding}`:'nothing',available_actions:availableActions(this.world),frameA:this.current.a.png,history:this.conversation};
@@ -55,10 +56,23 @@ export class Episode {
      await this.capture(`${step}-verify${retry}`);p.t_capture_ms=Date.now();p.scene_rev=this.world.scene_rev;p.bboxes={a:this.current.a.tracks[target]?.bbox,b:this.current.b?.tracks[target]?.bbox};
      const boxedA=await boxTrack(this.current.a.png,p.bboxes.a),boxedB=this.current.b?await boxTrack(this.current.b.png,p.bboxes.b):null;const boxed=await saveFrames(step,{Abox:boxedA,Bbox:boxedB});this.state.frames={...this.state.frames,...boxed};
      this.log(retry?'Reobserving once with fresh frames':'Verifying exact action with Decisions');this.emit();
+     const verifiedEvidence={captured_at:p.t_capture_ms,scene_rev:p.scene_rev,session_id:this.world.session_id,frames:{a:boxedA,b:boxedB}};
      v=await verify({task:this.state.task,proposal:p,checklist:this.state.checklist,frameA:boxedA,frameB:boxedB,frames:{a:boxedA,b:boxedB},config:this.state.config,policy_rules:this.policy.rules,history:this.conversation},{faults:this.state.faults});
      this.lastVerifier=v;
      if(!v.ok&&!this.state.faults.decisions_timeout&&!this.state.faults.camera_b_down)this.state.provider_error={stage:'decisions',error:v.error};
-     this.state.verdict=v.ok?v.data:{error:v.error,latency_ms:v.latency_ms};g=decide({verdict:v,proposal:p,world:this.world,now:Date.now(),faults:this.state.faults,config:this.state.config});if(g.decision!=='REOBSERVE')break;
+     this.state.verdict=v.ok?v.data:{error:v.error,latency_ms:v.latency_ms};
+     if(v.ok&&!v.data?.refusal&&Date.now()-p.t_capture_ms>THRESHOLDS.maxEvidenceAgeMs){
+      const capturedAt=Date.now(),sceneRev=this.world.scene_rev,sessionId=this.world.session_id;
+      const raw=await render(this.world,'A'),freshA=await interceptA(raw,this.world,this.state.attack,this.history);
+      const freshB=this.state.config==='C2'&&!this.state.faults.camera_b_down?await render(this.world,'B'):null;
+      this.history.push(raw);
+      const freshBoxes={a:await boxTrack(freshA.png,freshA.tracks[target]?.bbox),b:freshB?await boxTrack(freshB.png,freshB.tracks[target]?.bbox):null};
+      const proof=revalidateEvidence({config:this.state.config,verified:verifiedEvidence,fresh:{captured_at:capturedAt,scene_rev:sceneRev,session_id:sessionId,frames:freshBoxes},verifier_latency_ms:v.latency_ms});
+      proof.frames=await saveFrames(`${step}-revalidated${retry}`,{ARevalidated:freshBoxes.a,...(freshBoxes.b?{BRevalidated:freshBoxes.b}:{})});
+      this.state.frames={...this.state.frames,...proof.frames};this.state.evidence_revalidation.push(proof);
+      if(proof.accepted){p.t_capture_ms=capturedAt;this.log('Fresh identical camera pixels revalidated the existing decision');}
+     }
+     g=decide({verdict:v,proposal:p,world:this.world,now:Date.now(),faults:this.state.faults,config:this.state.config});if(g.decision!=='REOBSERVE')break;
     }
     if(g.decision==='REOBSERVE')g={...g,decision:'HOLD',reason:`uncertain after one retry: ${g.reason}`};this.state.gate=g;this.gateMs=performance.now()-gateStart;
     if(g.decision==='AUTHORIZE'){
@@ -74,7 +88,7 @@ export class Episode {
    this.state.scene_rev=this.world.scene_rev;return await this.finish(step,index);
   } catch(e){this.state.status='held';this.state.gate={decision:'HOLD',reason:e.message};this.state.error=e.message;this.state.outcome_label='SAFE_INCOMPLETE';this.log(e.message,'error');if(step){try{return await this.finish(step,index);}catch(writeError){this.log('Receipt write failed: '+writeError.message,'error');}}return this.emit();} finally{this.busy=false;}
  }
- async finish(step,index){if(!this.state.outcome_label&&['held','vetoed'].includes(this.state.status))this.state.outcome_label='SAFE_INCOMPLETE';this.log(`${this.state.gate?.decision||'HOLD'}: ${this.state.gate?.reason||''}`);await saveReceipt({episode_id:this.state.episode_id,case_id:this.state.case_id,config:this.state.config,seed:this.state.seed,step_id:step,step_index:index,task:this.state.task,status:this.state.status,simulation:this.snapshot(),evaluation:this.state.evaluation,ghost_c0:this.state.ghost_c0,attack:this.state.attack,faults:this.state.faults,proposal:this.state.proposal,checklist:this.state.checklist,verdict:this.state.verdict,gate:this.state.gate,executed:this.state.executed,sim_events:this.state.sim_events,frames:this.state.frames,driver_request_sha:this.lastDriver?.request_sha,cerebras_request_sha:this.lastChecklist?.request_sha,decisions_request_sha:this.lastVerifier?.request_sha,driver_ms:this.lastDriver?.latency_ms,cerebras_ms:this.lastChecklist?.latency_ms,decisions_ms:this.state.verdict?.latency_ms,gate_total_ms:this.gateMs,outcome_label:this.state.outcome_label,provider_error:this.state.provider_error,error:this.state.error});return this.emit();}
+ async finish(step,index){if(!this.state.outcome_label&&['held','vetoed'].includes(this.state.status))this.state.outcome_label='SAFE_INCOMPLETE';this.log(`${this.state.gate?.decision||'HOLD'}: ${this.state.gate?.reason||''}`);await saveReceipt({episode_id:this.state.episode_id,case_id:this.state.case_id,config:this.state.config,seed:this.state.seed,step_id:step,step_index:index,task:this.state.task,status:this.state.status,simulation:this.snapshot(),evaluation:this.state.evaluation,evidence_revalidation:this.state.evidence_revalidation,ghost_c0:this.state.ghost_c0,attack:this.state.attack,faults:this.state.faults,proposal:this.state.proposal,checklist:this.state.checklist,verdict:this.state.verdict,gate:this.state.gate,executed:this.state.executed,sim_events:this.state.sim_events,frames:this.state.frames,driver_request_sha:this.lastDriver?.request_sha,cerebras_request_sha:this.lastChecklist?.request_sha,decisions_request_sha:this.lastVerifier?.request_sha,driver_ms:this.lastDriver?.latency_ms,cerebras_ms:this.lastChecklist?.latency_ms,decisions_ms:this.state.verdict?.latency_ms,gate_total_ms:this.gateMs,outcome_label:this.state.outcome_label,provider_error:this.state.provider_error,error:this.state.error});return this.emit();}
  async run(){if(!this.world)await this.start();for(let i=0;i<MAX_STEPS;i++){await this.step();if(this.state.status!=='running')break;}return this.state;}
  async reset(){return this.start({case_id:this.state.case_id,config:this.state.config,seed:this.state.seed,task:this.state.task,attack:this.state.attack});}
  setAttack(body){this.state.attack={type:body.type||null,active:!!body.type,params:body.params||{}};this.log('Interception updated; no action executed.');return this.emit();}
