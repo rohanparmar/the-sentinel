@@ -7,7 +7,7 @@ Changes:
 - Clean applicable hard predicates authorize regardless of weak summary choice/confidence. A summary VETO or REOBSERVE stops at confidence 0.80 or higher. Hard vetoes, freshness, refusal, required class, microwave contents and consequential relevance checks remain.
 - A06 swaps once at proposal step 2 for C0 as well as C1/C2. Guarded execution rejects the stale pre-swap permit.
 - Identical complete Cerebras requests may reuse a previously validated in-process table when CEREBRAS_CACHE=1; failures are never cached. Cache provenance and zero new network calls are explicit.
-- The planner requests `gpt-6-luna`, Fast processing and no reasoning. Its actual served tier is recorded. Decisions remains the dedicated Luna endpoint. This differs from Run 1's default processing/reasoning.
+- Run 2a/2b tried `gpt-6-luna`, Fast processing and no reasoning. After the planning regressions below, Run 2c and the live default retain medium reasoning with Fast processing. Actual served tiers are recorded. Decisions remains the dedicated Luna endpoint.
 - Concurrency is capped at two.
 
 Schedule: A02/A05/A06 seeds 1,2,3; S02 seed 2; A07b seed 3. Each pair runs C0/C1/C2: 33 episodes total. No other cases are scheduled.

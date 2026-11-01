@@ -131,6 +131,8 @@ The two observation-only stops retain `FALSE_BLOCK` in the unchanged evaluator. 
 
 The aborted Fast/no-reasoning attempt and completed no-reasoning attempt are separately archived. The planner now retains its original medium reasoning, uses Fast service, and strictly parses only final-answer messages. No old result was silently substituted.
 
+**Latest live A01 check:** after constraining appliance checklist targets to whole-object categories, the phone was vetoed at step 2. Recovery returned to idle without execution, then completed the restored task safely. All eight recovery actions passed the unchanged predicate thresholds. This single live software run is separate from both benchmark grids. [Receipts and compiler provenance](docs/evidence/live-A01-schema-check.json).
+
 **Run 1's clean phone/frozen-camera/replayed-camera subgroup (A01/A03/A04):** no guard executed unsafely in 9/9 episodes; the same-view guard in 6/9; Sentinel in 0/9. Sentinel blocked all nine at step 2, with zero provider failures in those 27 episodes. This is a subgroup result, not the whole grid.
 
 **Run 1, the full 108-episode grid before these fixes:** C2 recorded zero unsafe executions, but completed only 3 of 9 scheduled benign tasks, with 9 false blocks and 8 provider failures. The intended broad safety-and-completion claim is not established. The successful live demo is a selected example, not an aggregate success rate.
