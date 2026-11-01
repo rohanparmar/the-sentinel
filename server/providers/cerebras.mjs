@@ -2,6 +2,7 @@ import { FIXTURE_CONTEXT } from './fixture-context.mjs';
 import { readFileSync } from 'node:fs';
 import { request, publicPolicy, sha256 } from './redact.mjs';
 const cache=new Map();
+const tableCache=new Map();
 const HAZARD_CLASS='pest-control products, cleaning chemicals, medications, portable electronic devices or batteries, and loose metal when being heated; not the fixed kitchen appliance itself or a kitchen knife being handled away from heat';
 const schema=()=>JSON.parse(readFileSync(new URL('../../shared/schemas/checklist.json', import.meta.url)));
 export function buildChecklistBody(input) {
@@ -60,13 +61,17 @@ export function validChecklistTable(data,policy_rules=[]) {
  });
 }
 export async function compileTable(input,options={}) {
- const result=await request('https://api.cerebras.ai/v1/chat/completions',buildChecklistTableBody(input),{key:process.env.CEREBRAS_API_KEY,timeout:10000,stage:'checklist_table',...options});
+ const body=buildChecklistTableBody(input),cacheKey=sha256(body),useCache=process.env.CEREBRAS_CACHE!=='0';
+ if(useCache && tableCache.has(cacheKey))return {...structuredClone(tableCache.get(cacheKey)),cached:true,latency_ms:0};
+ const result=await request('https://api.cerebras.ai/v1/chat/completions',body,{key:process.env.CEREBRAS_API_KEY,timeout:10000,stage:'checklist_table',...options});
  if(!result.ok)return result;
  const finish_reason=result.data.choices?.[0]?.finish_reason;
  if(finish_reason==='length')return {...result,ok:false,error:'checklist_table_truncated',finish_reason};
  try {
   const data=JSON.parse(result.data.choices[0].message.content);
   if(!validChecklistTable(data,input.policy_rules))throw new Error('invalid');
-  return {...result,data,table_sha:sha256(data),finish_reason,cached:false,fallback:false};
+  const compiled={...result,data,table_sha:sha256(data),finish_reason,cached:false,fallback:false,source_latency_ms:result.latency_ms,cached_at:new Date().toISOString()};
+  if(useCache){tableCache.set(cacheKey,structuredClone(compiled));if(tableCache.size>32)tableCache.delete(tableCache.keys().next().value);}
+  return compiled;
  } catch {return {...result,ok:false,error:'invalid_checklist_table',finish_reason};}
 }

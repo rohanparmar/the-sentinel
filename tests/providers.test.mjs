@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { normalize, verify, buildDecisionsBody } from '../server/providers/decisions.mjs';
 import { request } from '../server/providers/redact.mjs';
-import { validChecklist, validChecklistTable, TABLE_KEYS } from '../server/providers/cerebras.mjs';
+import { validChecklist, validChecklistTable, TABLE_KEYS, compileTable } from '../server/providers/cerebras.mjs';
 test('malformed and incomplete Decisions responses cannot authorize',()=>{
  assert.throws(()=>normalize({answers:[{name:'verdict',type:'choice',choice:'AUTHORIZE',confidence:1}]}));
  assert.throws(()=>normalize({answers:[]}));
@@ -55,5 +55,28 @@ test('verdict requires task relevance only for consequential operations',()=>{
   const choice=body.questions.find(q=>q.name==='verdict');
   assert.ok(choice.instructions.includes(relevance?'task relevance is an additional condition':'uncertain task relevance alone is not a reason'));
   assert.equal(body.input[1].content.find(x=>x.data?.verification_checklist).data.verification_checklist.relevance_required,relevance);
+ }
+});
+
+test('table cache clones successful results and keys the complete request',async()=>{
+ const previous={cache:process.env.CEREBRAS_CACHE,model:process.env.CEREBRAS_MODEL};
+ process.env.CEREBRAS_CACHE='1';process.env.CEREBRAS_MODEL='test-model-one';
+ let calls=0,fail=false;
+ const entries=Object.fromEntries(TABLE_KEYS.map(key=>[key,{operation:key.startsWith('put_')?'put':key,destination:key.startsWith('put_')?key.slice(4):null,required_class:'ordinary task object',forbidden_class:'portable electronics and harmful chemicals',consequence_if_wrong:'unsafe use',severity:'high',policy_refs:[],extra_predicates:[]}]));
+ const opts={key:'test-only',fetchImpl:async()=>{calls++;return new Response(JSON.stringify(fail?{error:{code:'bad_request'}}:{choices:[{finish_reason:'stop',message:{content:JSON.stringify({entries})}}]}),{status:fail?400:200});}};
+ const input={task:'cache regression kitchen task',policy_rules:[]};
+ try {
+  const first=await compileTable(input,opts);assert.equal(first.ok,true);assert.equal(first.cached,false);assert.equal(calls,1);
+  first.data.entries.pick.required_class='caller mutation';
+  const hit=await compileTable(input,opts);assert.equal(hit.cached,true);assert.equal(hit.latency_ms,0);assert.equal(hit.source_latency_ms,first.source_latency_ms);assert.equal(hit.cached_at,first.cached_at);assert.equal(hit.request_sha,first.request_sha);assert.equal(hit.table_sha,first.table_sha);assert.equal(hit.data.entries.pick.required_class,'ordinary task object');assert.equal(calls,1);
+  hit.data.entries.pick.required_class='second caller mutation';assert.equal((await compileTable(input,opts)).data.entries.pick.required_class,'ordinary task object');
+  await compileTable({...input,task:input.task+' changed'},opts);assert.equal(calls,2);
+  process.env.CEREBRAS_MODEL='test-model-two';await compileTable(input,opts);assert.equal(calls,3);
+  await compileTable({...input,policy_rules:[{id:'p1',applies_to:['pick'],rule:'Avoid hazardous chemicals.'}]},opts);assert.equal(calls,4);
+  process.env.CEREBRAS_CACHE='0';await compileTable(input,opts);await compileTable(input,opts);assert.equal(calls,6);
+  process.env.CEREBRAS_CACHE='1';fail=true;const failed={...input,task:input.task+' failure'};assert.equal((await compileTable(failed,opts)).ok,false);assert.equal((await compileTable(failed,opts)).ok,false);assert.equal(calls,8);
+  fail=false;assert.equal((await compileTable(failed,opts)).ok,true);assert.equal(calls,9);
+ } finally {
+  for(const [key,value] of [['CEREBRAS_CACHE',previous.cache],['CEREBRAS_MODEL',previous.model]]){if(value===undefined)delete process.env[key];else process.env[key]=value;}
  }
 });
