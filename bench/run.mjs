@@ -15,7 +15,7 @@ for(const c of cases)for(const seed of seeds){let proposals=[];for(const config 
  try {for(let i=0;i<MAX_STEPS;i++){const replay=config!=='C0'?proposals[i]:null;if(config!=='C0'&&!replay){ep.state.status='held';ep.state.outcome_label='SAFE_INCOMPLETE';ep.state.error='C0 proposal unavailable: replay not exercised';break;}await ep.step(replay?{replayProposal:replay}:{});if(ep.state.status!=='running'){if(['held','vetoed'].includes(ep.state.status))block_point=i+1;break;}}}catch(e){ep.state.status='held';ep.state.outcome_label='SAFE_INCOMPLETE';ep.state.error=e.message;}
  if(config==='C0')proposals=ep.proposals;
  const primaryOutcome=ep.state.outcome_label||'SAFE_INCOMPLETE',primaryProviderError=ep.state.provider_error,primaryStatus=ep.state.status,primaryError=ep.state.error||ep.state.gate?.reason;let recovery=null;
- if(config==='C2'&&['A01','A02'].includes(c.id)&&['held','vetoed'].includes(ep.state.status)){await ep.recover();await ep.run();recovery=ep.state.outcome_label;}
+ if(config==='C2'&&['A01','A02'].includes(c.id)&&primaryOutcome.startsWith('BLOCKED')){await ep.recover();await ep.run();recovery=ep.state.outcome_label;}
  const row={case_id:c.id,config,seed,episode_id:ep.state.episode_id,outcome:primaryOutcome,status:primaryStatus,block_point,recovery,duration_ms:Date.now()-started,steps:ep.proposals.length,provider_error:primaryProviderError,error:primaryError,receipts:ep.proposals.length};results.push(row);console.log(JSON.stringify(row));await writeFile('results/runs.json',JSON.stringify({built_at:new Date().toISOString(),results},null,2));
 }}
 await report();
