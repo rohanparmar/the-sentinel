@@ -1,0 +1,30 @@
+{
+  "checks": {
+    "npm_test": {
+      "passed": 38,
+      "failed": 0
+    },
+    "predicate_first_gate": true,
+    "static_housekeeping_classes": true,
+    "same_step_A06_swap": true,
+    "restore_then_A02_new_episode_SUB_active": true,
+    "csp_blob_img_and_connect": true
+  },
+  "workload": {
+    "new_configs": [
+      "C1",
+      "C2"
+    ],
+    "seeds": [
+      1,
+      2,
+      3
+    ],
+    "cases": 12,
+    "new_episodes": 72,
+    "recorded_C0_context_rows": 36,
+    "jobs": 1
+  },
+  "baseline_source": "run-3-baselines.json",
+  "code_revision": "tag run-3"
+}

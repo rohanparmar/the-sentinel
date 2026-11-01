@@ -17,7 +17,7 @@ const server=http.createServer(async(req,res)=>{
   const started=Date.now();res.on('finish',()=>console.log(`${req.method} ${req.url?.split('?')[0]} ${res.statusCode} ${Date.now()-started}ms`));
   res.setHeader('X-Content-Type-Options','nosniff');
   res.setHeader('Referrer-Policy','no-referrer');
-  res.setHeader('Content-Security-Policy',"default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; script-src 'self'; connect-src 'self'; frame-ancestors 'none'; base-uri 'none'");
+  res.setHeader('Content-Security-Policy',"default-src 'self'; img-src 'self' data: blob:; style-src 'self' 'unsafe-inline'; script-src 'self'; connect-src 'self' blob:; frame-ancestors 'none'; base-uri 'none'");
   try{
     const url=new URL(req.url,'http://localhost');
     if(req.method==='GET' && url.pathname==='/api/stream'){
