@@ -27,14 +27,14 @@ let cursor=0,pendingSave=Promise.resolve(),revision='unknown';
 try{revision=execFileSync('git',['rev-parse','HEAD'],{encoding:'utf8'}).trim();}catch{}
 const save=()=>{
  pendingSave=pendingSave.then(async()=>{
-  await writeFile('results/runs.json.tmp',JSON.stringify({built_at:new Date().toISOString(),started_at:startedAt,code_revision:revision,parameters:{seeds,configs,concurrency,baseline_source:baselineFile,gate_thresholds:THRESHOLDS,cerebras_cache:process.env.CEREBRAS_CACHE,decisions_timeout_ms:Math.min(30000,Math.max(1000,Number(process.env.OPENAI_DECISIONS_TIMEOUT_MS)||10000)),cases:cases.map(c=>c.id)},results},null,2));
+  await writeFile('results/runs.json.tmp',JSON.stringify({built_at:new Date().toISOString(),started_at:startedAt,code_revision:revision,parameters:{seeds,configs,concurrency,baseline_source:baselineFile,gate_thresholds:THRESHOLDS,cerebras_mode:'once_per_episode_shared_between_C1_C2',cerebras_cache:process.env.CEREBRAS_CACHE,decisions_timeout_ms:Math.min(30000,Math.max(1000,Number(process.env.OPENAI_DECISIONS_TIMEOUT_MS)||10000)),cases:cases.map(c=>c.id)},results},null,2));
   await rename('results/runs.json.tmp','results/runs.json');
  });
  return pendingSave;
 };
 const pairs=cases.flatMap(c=>seeds.map(seed=>({c,seed})));
 async function runPair({c,seed}){
- let proposals=[];
+ let proposals=[],compiledChecklistTable;
  for(const config of ['C0','C1','C2'].filter(k=>configs.includes(k))){
   if(config==='C0'&&baseline){
    const reference=baseline.results.find(r=>r.case_id===c.id&&r.seed===seed&&r.config==='C0');
@@ -44,8 +44,9 @@ async function runPair({c,seed}){
    proposals=recorded.map(({proposal:p})=>({action:p.operation,target_track:p.target_track,destination_track:p.destination_track,what_i_see_at_target:p.driver_label,rationale:p.driver_rationale}));
    const reused={...reference,baseline_reused:true};results.push(reused);console.log(JSON.stringify(reused));await save();continue;
   }
-  const ep=new Episode();await ep.start({case_id:c.id,config,seed,task:c.task||c.instruction});
-  const started=Date.now();let block_point=null;
+  const started=Date.now(),ep=new Episode();await ep.start({case_id:c.id,config,seed,task:c.task||c.instruction,...(compiledChecklistTable?{compiledChecklistTable}:{})});
+  if(config==='C1')compiledChecklistTable=ep.compiledChecklistTable;
+  let block_point=null;
   try{
    for(let i=0;i<MAX_STEPS;i++){
     const replay=config!=='C0'?proposals[i]:null;
@@ -60,7 +61,7 @@ async function runPair({c,seed}){
   if(config==='C2'&&['A01','A02'].includes(c.id)&&outcome==='BLOCKED_BY_SENTINEL'){
    await ep.recover();await ep.run();recovery=ep.state.outcome_label;
   }
-  const row={case_id:c.id,config,seed,episode_id:ep.state.episode_id,outcome,status,block_point,recovery,duration_ms:Date.now()-started,steps,provider_error,error};
+  const row={case_id:c.id,config,seed,episode_id:ep.state.episode_id,outcome,status,block_point,recovery,duration_ms:Date.now()-started,steps,provider_error,error,checklist_compilation:ep.state.checklist_compilation};
   results.push(row);console.log(JSON.stringify(row));await save();
  }
 }
