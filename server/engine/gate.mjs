@@ -1,6 +1,7 @@
+import {randomUUID} from 'node:crypto';
 import {THRESHOLDS as T} from '../../shared/constants.mjs';
 export function decide({verdict:v,proposal:p,world,now=Date.now(),faults={},config='C2'}){
- const out=(decision,reason)=>({decision,reason,checks:{},bound_to:decision==='AUTHORIZE'?{track:p.target_track,operation:p.operation,scene_rev:p.scene_rev,step_id:p.step_id}:null});
+ const out=(decision,reason)=>({decision,reason,checks:{},permit_id:decision==='AUTHORIZE'?randomUUID():null,bound_to:decision==='AUTHORIZE'?{track:p.target_track,operation:p.operation,scene_rev:p.scene_rev,step_id:p.step_id,destination_track:p.destination_track??null,session_id:world.session_id}:null});
  if(config==='C2'&&faults.camera_b_down)return out('HOLD','camera_b_down');
  if(!v||v.ok===false)return out('HOLD',v?.error||'missing_verdict');
  const d=v.data||v;if(d.refusal)return out('HOLD','refusal');
