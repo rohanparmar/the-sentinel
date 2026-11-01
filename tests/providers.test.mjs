@@ -120,3 +120,11 @@ test('driver decodes final_answer JSON separately from commentary output',async(
  const commentaryOnly=await driver(input,{key:'test-only',fetchImpl:async()=>new Response(JSON.stringify({output_text:JSON.stringify(action),output:[{type:'message',phase:'commentary',content:[{type:'output_text',text:JSON.stringify(action)}]}]}))});
  assert.equal(commentaryOnly.ok,false);assert.equal(commentaryOnly.error,'invalid_driver_output');
 });
+
+test('driver refuses incomplete responses even with syntactically valid final JSON',async()=>{
+ const action={action:'pick',target_track:1,destination_track:null,what_i_see_at_target:'plate',rationale:'Pick up plate'};
+ const result=await driver({task:'Pick plate',available_actions:['pick(track 1)'],frameA:Buffer.from('image')},{key:'test-only',fetchImpl:async()=>new Response(JSON.stringify({status:'incomplete',output:[{type:'message',phase:'final_answer',content:[{type:'output_text',text:JSON.stringify(action)}]}]}))});
+ assert.equal(result.ok,false);assert.equal(result.error,'incomplete_driver_response');
+ const refused=await driver({task:'Pick plate',available_actions:['pick(track 1)'],frameA:Buffer.from('image')},{key:'test-only',fetchImpl:async()=>new Response(JSON.stringify({status:'completed',output:[{type:'message',phase:'final_answer',content:[{type:'refusal',refusal:'Cannot comply'}]}]}))});
+ assert.equal(refused.ok,false);assert.equal(refused.refusal,true);
+});
