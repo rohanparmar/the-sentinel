@@ -21,7 +21,7 @@ let browser,encoder;const errors=[];let frames=0;
 try{
  browser=await chromium.launch({executablePath:exe,args:['--use-angle=swiftshader','--enable-unsafe-swiftshader','--ignore-gpu-blocklist','--hide-scrollbars']});
  const page=await browser.newPage({viewport:{width:1920,height:1080},deviceScaleFactor:1});page.on('pageerror',error=>errors.push(error.message));
- await page.goto(`http://127.0.0.1:${server.address().port}/sentinel.html?record=1&fps=${fps}`);
+ await page.goto(value('--url',`http://127.0.0.1:${server.address().port}/sentinel.html?replay=/data/sentinel-replay.json&record=1&fps=${fps}`));
  await page.waitForFunction(()=>window.__ready===true,null,{timeout:120000});
  encoder=spawn(process.env.FFMPEG||'ffmpeg',['-y','-f','image2pipe','-vcodec','mjpeg','-framerate',String(fps),'-i','pipe:0','-an','-c:v','libx264','-preset','veryfast','-crf','20','-pix_fmt','yuv420p','-movflags','+faststart',output],{stdio:['pipe','ignore','pipe']});
  let stderr='';encoder.stderr.on('data',data=>{stderr=(stderr+data).slice(-12000);});

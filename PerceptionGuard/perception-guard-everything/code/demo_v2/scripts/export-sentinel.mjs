@@ -33,5 +33,5 @@ for(const [index,receipt] of rows.entries()){
 }
 const episodes=[...chosen].map(id=>({episode_id:id,case_id:states.find(s=>s.episode_id===id)?.case_id,config:states.find(s=>s.episode_id===id)?.config,states:states.filter(s=>s.episode_id===id)})).filter(e=>e.states.length);
 const result={label:'RECORDED REPLAY',duration_s:duration,fps:30,timeline_mode:'Retimed receipt snapshots; no invented actions, outcomes, or transitions.',evidence_notice:'2D frames are exact provider evidence. 3D scene is an illustrative rendering of recorded simulator state, not provider input or physical footage.',source:{file:path.relative(repo,source),sha256:createHash('sha256').update(bytes).digest('hex'),exported_at:new Date().toISOString()},states,episodes,frame_manifest:Object.fromEntries(copied)};
-await writeFile(path.join(publicDir,'data/sentinel.json'),JSON.stringify(result,null,2));
-console.log(JSON.stringify({states:states.length,episodes:episodes.length,frames:copied.size,destination:path.join(publicDir,'data/sentinel.json')}));
+await writeFile(path.join(publicDir,'data/sentinel-replay.json'),JSON.stringify(result,null,2));
+console.log(JSON.stringify({states:states.length,episodes:episodes.length,frames:copied.size,destination:path.join(publicDir,'data/sentinel-replay.json')}));
