@@ -53,3 +53,36 @@ export function evidenceSentence(state) {
   if(state.config==='C1')return 'Camera A is the verifier PNG. Camera B and truth are not verifier inputs in C1.';
   return 'Camera frames are the exact PNGs sent to verification. Truth is evaluator-only.';
 }
+
+export function sourceUrl(value) {
+  if(typeof value!=='string')return null;
+  try {const url=new URL(value);return ['https:','http:'].includes(url.protocol)&&!url.username&&!url.password?url.href:null;}catch{return null;}
+}
+
+export function policyContext(state,policy) {
+  if(!['VETO','HOLD'].includes(state.gate?.decision))return null;
+  const reason=state.gate.reason||'';
+  if(/camera_b_down|timeout|stale|missing|invalid|malformed|refusal|network|quota|compilation/i.test(reason))return {rules:[],note:'This hold is an evidence or availability failure, not a source-policy judgment.'};
+  const checklist=state.checklist?.data||state.checklist||{},refs=new Set(checklist.policy_refs||[]);
+  const operation=state.proposal?.operation||checklist.operation;
+  const rules=(policy?.rules||[]).filter(rule=>refs.has(rule.id)&&(!rule.applies_to||rule.applies_to.includes(operation))&&!(operation==='put'&&rule.put_destinations&&!rule.put_destinations.includes(checklist.destination)));
+  return {rules,note:rules.length?'Policies attached to this action. The receipt does not identify a single policy as the cause of the stop.':'No source policy was attached to this step.'};
+}
+
+export function incidentView(state) {
+  if(!['VETO','HOLD'].includes(state.gate?.decision))return null;
+  const brief=state.incident_brief,step=state.proposal?.step_id||state.step_id;
+  if(!brief||brief.episode_id!==state.episode_id||brief.step_id!==step)return {results:[],message:'No source lookup is recorded for this receipt.'};
+  const results=(Array.isArray(brief.results)?brief.results:[]).filter(result=>sourceUrl(result.url)).slice(0,3).map(result=>({
+    title:typeof result.title==='string'?result.title:'Untitled source',
+    source:typeof result.source==='string'?result.source:new URL(sourceUrl(result.url)).hostname,
+    excerpt:typeof result.excerpt==='string'?result.excerpt:'',
+    url:sourceUrl(result.url)
+  }));
+  let message;
+  if(brief.status==='pending')message='Looking up references for the operator…';
+  else if(['failed','error','unavailable','timeout'].includes(brief.status))message='Source lookup unavailable. The gate decision is unchanged.';
+  else if(brief.status==='skipped')message='No source lookup was made for this receipt. The gate decision is unchanged.';
+  else message=results.length?'External references for the operator; not verification evidence.':'No references returned. The gate decision is unchanged.';
+  return {results,message,query:typeof brief.query==='string'?brief.query:''};
+}
