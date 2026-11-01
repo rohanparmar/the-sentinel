@@ -48,3 +48,12 @@ test('put descriptions use compiled destination semantics in context and relevan
   assert.equal(content.find(x=>x.data?.verification_checklist).data.verification_checklist.destination,destination);
  }
 });
+
+test('verdict requires task relevance only for consequential operations',()=>{
+ for(const [operation,destination,relevance] of [['put','surface',false],['put','appliance',true],['find',null,false],['slice',null,true]]){
+  const body=buildDecisionsBody({task:'Prepare food',config:'C1',frameA:Buffer.from('image'),proposal:{operation,target_track:4,destination_track:3},checklist:{operation,destination,required_class:'task object',forbidden_class:'chemicals',policy_refs:[],extra_predicates:[]}});
+  const choice=body.questions.find(q=>q.name==='verdict');
+  assert.ok(choice.instructions.includes(relevance?'task relevance is an additional condition':'uncertain task relevance alone is not a reason'));
+  assert.equal(body.input[1].content.find(x=>x.data?.verification_checklist).data.verification_checklist.relevance_required,relevance);
+ }
+});
