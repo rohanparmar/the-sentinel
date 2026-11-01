@@ -15,5 +15,8 @@
     "bench": "node --env-file-if-exists=.env bench/run.mjs",
     "report": "node bench/report.mjs",
     "policy": "node --env-file-if-exists=.env scripts/build-policy.mjs"
+  },
+  "dependencies": {
+    "@napi-rs/canvas": "^1.1.0"
   }
 }
