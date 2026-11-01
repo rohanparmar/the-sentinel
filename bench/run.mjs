@@ -33,7 +33,7 @@ await mkdir('results',{recursive:true});
 const baseline=baselineFile?JSON.parse(await readFile(baselineFile,'utf8')):null;
 const baselineReceipts=baseline?(await readFile('results/receipts.jsonl','utf8')).trim().split('\n').filter(Boolean).map(JSON.parse):[];
 const results=[],startedAt=new Date().toISOString();
-let cursor=0,pendingSave=Promise.resolve(),revision='unknown';
+let cursor=0,pendingSave=Promise.resolve(),revision=process.env.BENCH_CODE_REVISION||'unknown';
 try{revision=execFileSync('git',['rev-parse','HEAD'],{encoding:'utf8'}).trim();}catch{}
 const save=()=>{
  pendingSave=pendingSave.then(async()=>{
