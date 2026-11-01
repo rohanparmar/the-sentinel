@@ -38,16 +38,20 @@ function drawState(s){
  $('forbidden').textContent=chk.forbidden_class?`Forbidden: ${chk.forbidden_class}`:'';
  const compilation=s.checklist_compilation;
  const compileFailed=Boolean(compilation?.status==='failed'||compilation?.ok===false);
- $('cerebras').textContent=compilation?.mode==='episode'?'CEREBRAS · ONCE PER EPISODE':compilation?.mode==='none'?'C0 · NO CHECKLIST':'CEREBRAS';
+ $('cerebras').textContent=compilation?.cached?'CEREBRAS CHECKLIST TABLE':compilation?.mode==='episode'?'CEREBRAS · ONCE PER EPISODE':compilation?.mode==='none'?'C0 · NO CHECKLIST':'CEREBRAS';
  let compilationText='Waiting for episode checklist compilation.';
  if(compilation?.mode==='none')compilationText='No checklist compilation in the unguarded C0 baseline.';
  else if(compileFailed)compilationText=`Episode compilation failed: ${compilation.error||'Checklist table unavailable'}. No fallback.`;
  else if(compilation?.status==='ready'&&compilation?.ok===true){
    const timing=Number.isFinite(compilation.latency_ms)?` · ${Math.round(compilation.latency_ms)} ms`:'';
-   compilationText=compilation.reused?`${compilation.count} checklists reused from the shared episode table${timing}`:`${compilation.count} checklists compiled at episode start${timing}`;
+   if(compilation.cached){
+     const sourceTiming=Number.isFinite(compilation.source_latency_ms)?` · original compile ${Math.round(compilation.source_latency_ms)} ms`:' · original compile timing unavailable';
+     compilationText=`${compilation.count} checklists reused from validated process cache${sourceTiming}`;
+   }else compilationText=compilation.reused?`${compilation.count} checklists reused from the shared episode table${timing}`:`${compilation.count} checklists compiled at episode start${timing}`;
  }else if(compilation?.status==='compiling')compilationText='Compiling 11 checklists before the episode starts…';
  else if(replayMode&&s.checklist)compilationText=`Recorded legacy per-step checklist${s.checklist.fallback?' · static fallback':s.checklist.cached?' · cache reused':''}`;
  $('compilation').textContent=compilationText;$('compilation').classList.toggle('danger',compileFailed);
+ $('compilation').title=compilation?.cached&&compilation.cached_at?`Validated cache entry saved ${compilation.cached_at}. No new Cerebras request for this table.`:'';
  $('selected-checklist').hidden=!chk.entry_key;$('selected-checklist').textContent=chk.entry_key?`Selected entry: ${chk.entry_key}`:'';
  $('tags').innerHTML=[...(chk.policy_refs||[]),...(s.checklist?.fallback?['RECORDED STATIC FALLBACK']:[])].map(t=>`<span>${escape(t)}</span>`).join('');
  const verdict=s.verdict?.data||s.verdict||{},probs=verdict.p||{};
