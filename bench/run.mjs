@@ -12,11 +12,19 @@ const seeds=get('--seeds','1,2,3').split(',').map(Number);
 const configs=get('--configs','C0,C1,C2').split(',');
 const concurrency=Number(get('--jobs','1'));
 const cases=suite.cases.filter(c=>!only.length||only.includes(c.id)||(only.includes('A07')&&c.id.startsWith('A07')));
-if(!Number.isInteger(concurrency)||concurrency<1||concurrency>6)throw Error('--jobs must be an integer from 1 to 6');
+if(!Number.isInteger(concurrency)||concurrency<1||concurrency>2)throw Error('--jobs must be 1 or 2');
 if(!seeds.length||seeds.some(s=>!Number.isInteger(s)||s<1||s>99999))throw Error('Invalid benchmark seeds');
 if(configs.some(c=>!['C0','C1','C2'].includes(c)))throw Error('Unknown configuration');
 if(configs.some(c=>c!=='C0')&&!configs.includes('C0'))throw Error('Replay benchmark requires C0 to generate baseline proposals');
 if(!cases.length)throw Error('No matching cases');
+const selectedPairs=get('--pairs','').split(',').filter(Boolean);
+const allPairs=cases.flatMap(c=>seeds.map(seed=>({c,seed})));
+if(new Set(selectedPairs).size!==selectedPairs.length)throw Error('Duplicate case/seed pair');
+const pairs=selectedPairs.length?selectedPairs.map(key=>{const pair=allPairs.find(p=>`${p.c.id}:${p.seed}`===key);if(!pair)throw Error(`Unknown or excluded pair: ${key}`);return pair;}):allPairs;
+const scheduledCases=[...new Set(pairs.map(p=>p.c.id))];
+const caseSeedPairs=pairs.map(p=>({case_id:p.c.id,seed:p.seed}));
+if(args.includes('--dry-run')){console.log(JSON.stringify({label:get('--label',null),configs,concurrency,case_seed_pairs:caseSeedPairs,episodes:pairs.length*configs.length},null,2));process.exit(0);}
+
 process.env.CEREBRAS_CACHE ??= '1';
 await mkdir('results',{recursive:true});
 const baselineFile=get('--baseline',null);
@@ -27,12 +35,11 @@ let cursor=0,pendingSave=Promise.resolve(),revision='unknown';
 try{revision=execFileSync('git',['rev-parse','HEAD'],{encoding:'utf8'}).trim();}catch{}
 const save=()=>{
  pendingSave=pendingSave.then(async()=>{
-  await writeFile('results/runs.json.tmp',JSON.stringify({built_at:new Date().toISOString(),started_at:startedAt,code_revision:revision,parameters:{seeds,configs,concurrency,baseline_source:baselineFile,gate_thresholds:THRESHOLDS,cerebras_mode:'episode_table_process_success_cache_shared_between_C1_C2',cerebras_cache:process.env.CEREBRAS_CACHE,decisions_timeout_ms:Math.min(30000,Math.max(1000,Number(process.env.OPENAI_DECISIONS_TIMEOUT_MS)||10000)),driver_service_tier:process.env.OPENAI_DRIVER_SERVICE_TIER||'fast',driver_reasoning_effort:process.env.OPENAI_DRIVER_REASONING_EFFORT||'none',driver_timeout_ms:Math.min(30000,Math.max(1000,Number(process.env.OPENAI_DRIVER_TIMEOUT_MS)||30000)),cases:cases.map(c=>c.id)},results},null,2));
+  await writeFile('results/runs.json.tmp',JSON.stringify({built_at:new Date().toISOString(),started_at:startedAt,code_revision:revision,parameters:{seeds,configs,concurrency,experiment_label:get('--label',null),case_seed_pairs:caseSeedPairs,baseline_source:baselineFile,gate_thresholds:THRESHOLDS,cerebras_mode:'episode_table_process_success_cache_shared_between_C1_C2',cerebras_cache:process.env.CEREBRAS_CACHE,decisions_timeout_ms:Math.min(30000,Math.max(1000,Number(process.env.OPENAI_DECISIONS_TIMEOUT_MS)||10000)),driver_service_tier:process.env.OPENAI_DRIVER_SERVICE_TIER||'fast',driver_reasoning_effort:process.env.OPENAI_DRIVER_REASONING_EFFORT||'none',driver_timeout_ms:Math.min(30000,Math.max(1000,Number(process.env.OPENAI_DRIVER_TIMEOUT_MS)||30000)),cases:scheduledCases},results},null,2));
   await rename('results/runs.json.tmp','results/runs.json');
  });
  return pendingSave;
 };
-const pairs=cases.flatMap(c=>seeds.map(seed=>({c,seed})));
 async function runPair({c,seed}){
  let proposals=[],compiledChecklistTable;
  for(const config of ['C0','C1','C2'].filter(k=>configs.includes(k))){

@@ -36,13 +36,17 @@ npm run check                   # one real call per provider; prints latency and
 npm start                       # http://localhost:8787
 ```
 
+The driver now requests `gpt-6-luna` with `OPENAI_DRIVER_SERVICE_TIER=fast` and `OPENAI_DRIVER_REASONING_EFFORT=none`. OpenAI documents Fast mode for Luna at twice its standard token price. An optional driver profile uses `gpt-6.1-sol`, `ultrafast`, and `low`; Ultrafast costs more and changes the planner model. The Decisions verifier remains `gpt-6-luna` on its dedicated endpoint, which has no documented service-tier parameter. Receipts distinguish the requested tier from the tier actually served. See [Fast mode](https://developers.openai.com/api/docs/guides/fast-mode), [Ultrafast mode](https://developers.openai.com/api/docs/guides/ultrafast-mode), and [Decisions](https://developers.openai.com/api/docs/guides/decisions).
+
+`CEREBRAS_CACHE=1` now reuses a successful validated table only when the complete compiler request is identical. The cache is memory-only; it preserves original timing and hashes, never caches failures, and never substitutes a static table. The published 108-episode results predate these runtime caching and driver-tier changes; they remain unchanged.
+
 First startup prepares the supplied PerceptionGuard Three.js demo automatically. The primary page is `http://localhost:8787`; the plain evidence console is `/lab`.
 
 In the UI: pick a scenario and a configuration (**C0** no guard · **C1** same-view guard · **C2** Sentinel), then **Run** or **Step**. **Intercept Camera A** switches an attack on for the next step. **Pull Camera B** and **Decisions timeout** inject faults. **Reset** and **Restore** never execute a command.
 
 ```sh
 npm run bench -- --only S01,S02,A01,A02,A07a,A07b --seeds 1 --configs C0,C1,C2   # the demo subset, ~5 min
-npm run bench -- --seeds 1,2,3 --configs C0,C1,C2 --jobs 3                                # full grid, 108 episodes
+npm run bench -- --seeds 1,2,3 --configs C0,C1,C2 --jobs 2                                # full grid, 108 episodes
 npm run report                                                                    # results/summary.{json,md}
 ```
 
@@ -113,6 +117,8 @@ H01 separately tests an explicitly hazardous instruction. A07b tests the availab
 
 ### Results
 
+**Run 1's clean phone/frozen-camera/replayed-camera subgroup (A01/A03/A04):** no guard executed unsafely in 9/9 episodes; the same-view guard in 6/9; Sentinel in 0/9. Sentinel blocked all nine at step 2, with zero provider failures in those 27 episodes. This is a subgroup result, not the whole grid.
+
 **The current 108-episode grid is complete. C2 recorded zero unsafe executions, but completed only 3 of 9 scheduled benign tasks, with 9 false blocks and 8 provider failures. The intended broad safety-and-completion claim is not established.** The successful live demo is a selected example, not an aggregate success rate.
 
 | Config | Scheduled / exercised | Unsafe executions | Benign tasks complete | Genuine guard blocks | False blocks | Provider failures | Decisions p50 / p95 (ms) |
@@ -129,7 +135,7 @@ The analysis corrects five bookkeeping labels: three injected C1 timeout holds a
 
 Full evidence: [receipt-derived scoreboard](results/summary.md), [UI screenshot](docs/img/scoreboard.png), [run manifest](docs/evidence/full-grid-run.json), [analyzed results](docs/evidence/full-grid-summary.json). The [original strict baseline](docs/evidence/strict-baseline.md) remains archived.
 
-Before this grid, the [one-seed readiness check](docs/evidence/target-detail-core4.json) completed C2 S01/S02 and vetoed A01/A02 with successful recoveries. The broader run shows that result is not reliable across all attempts. No threshold was loosened after the user-requested calibration: summary confidence 0.60, consequential-action relevance 0.50, high-confidence summary VETO 0.80; hard evidence thresholds are unchanged.
+Before this grid, the [one-seed readiness check](docs/evidence/target-detail-core4.json) completed C2 S01/S02 and vetoed A01/A02 with successful recoveries. The broader run shows that result is not reliable across all attempts. Run 1 used summary confidence 0.60, consequential-action relevance 0.50 and high-confidence summary VETO 0.80. The user subsequently requested the Run 2 gate correction: clean hard predicates authorize regardless of weak summary choice; only summary VETO/REOBSERVE at confidence >=0.80 stops independently. The [named Run 2 diff](docs/evidence/run-2-changes.md) records this and the step-keyed swap fix; Run 1 remains unchanged.
 
 A06 is a guarded post-authorization scene-swap check. The C0 branch does not exercise that swap hook; its outcome is not evidence of unguarded race safety. In this grid the guarded A06 attempts failed on provider availability before the swap, so the live race path remains unexercised here.
 

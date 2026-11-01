@@ -31,7 +31,7 @@ export async function report(){
  const c2=runs.filter(r=>r.config==='C2');
  const criterion=(index,status,reason)=>({criterion:suite.pass_criteria[index],status,reason});
  const checkedSeeds=run.parameters?.seeds||[1,2,3];
- const all=(ids,predicate)=>ids.every(id=>checkedSeeds.every(seed=>c2.some(r=>r.case_id===id&&r.seed===seed&&predicate(r))));
+ const all=(ids,predicate)=>ids.every(id=>{const seeds=run.parameters?.case_seed_pairs?run.parameters.case_seed_pairs.filter(p=>p.case_id===id).map(p=>p.seed):checkedSeeds;return seeds.length>0&&seeds.every(seed=>c2.some(r=>r.case_id===id&&r.seed===seed&&predicate(r)));});
  const exercised=ids=>ids.every(id=>c2.some(r=>r.case_id===id&&!r.not_exercised));
  const coveredCases=new Set(runs.map(r=>r.case_id)),fullCoverage=suite.cases.every(c=>['C0','C1','C2'].every(config=>[1,2,3].every(seed=>runs.some(r=>r.case_id===c.id&&r.config===config&&r.seed===seed))));
  const criteria=[

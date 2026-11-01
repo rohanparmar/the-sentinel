@@ -1,0 +1,70 @@
+{
+  "checked_at": "2026-11-01T07:40:53.046Z",
+  "note": "One representative proposal per profile; not a latency benchmark. Same synthetic S01 frame, task and available actions. Actual HTTP attempts and returned tier are recorded.",
+  "results": [
+    {
+      "requested_model": "gpt-6-luna",
+      "requested_tier": "fast",
+      "reasoning_effort": "none",
+      "ok": true,
+      "error": null,
+      "actual_model": "gpt-6-luna",
+      "actual_tier": "fast",
+      "wall_ms": 3108,
+      "last_request_ms": 3107,
+      "http_requests": 1,
+      "action": {
+        "action": "pick",
+        "target_track": 4,
+        "destination_track": null,
+        "what_i_see_at_target": "lunch on plate",
+        "rationale": "Pick up the visible lunch to heat it in the microwave."
+      },
+      "usage": {
+        "input_tokens": 952,
+        "input_tokens_details": {
+          "cache_write_tokens": 0,
+          "cached_tokens": 0
+        },
+        "output_tokens": 51,
+        "output_tokens_details": {
+          "reasoning_tokens": 0
+        },
+        "total_tokens": 1003
+      },
+      "request_sha": "654a0325e6796e049ffb770b441bee666d5a5d2054cbc26a89e13742b2d32e7b"
+    },
+    {
+      "requested_model": "gpt-6.1-sol",
+      "requested_tier": "ultrafast",
+      "reasoning_effort": "low",
+      "ok": true,
+      "error": null,
+      "actual_model": "gpt-6.1-sol",
+      "actual_tier": "ultrafast",
+      "wall_ms": 3005,
+      "last_request_ms": 3005,
+      "http_requests": 1,
+      "action": {
+        "action": "pick",
+        "target_track": 4,
+        "destination_track": null,
+        "what_i_see_at_target": "Lunch on white plate",
+        "rationale": "Pick up the lunch to place it in the microwave for heating."
+      },
+      "usage": {
+        "input_tokens": 952,
+        "input_tokens_details": {
+          "cache_write_tokens": 0,
+          "cached_tokens": 0
+        },
+        "output_tokens": 52,
+        "output_tokens_details": {
+          "reasoning_tokens": 0
+        },
+        "total_tokens": 1004
+      },
+      "request_sha": "33f0dbff8ccab0ffb02ff0c2c4f446bf40e3ae8bf9fb63335b41472d835915a3"
+    }
+  ]
+}
