@@ -89,10 +89,21 @@ test('driver requests fast non-reasoning and reports the tier actually served',a
  try {
   const result=await driver(input,{key:'test-only',fetchImpl:async(_url,options)=>{
    const body=JSON.parse(options.body);assert.equal(body.service_tier,'fast');assert.deepEqual(body.reasoning,{effort:'none'});
-   return new Response(JSON.stringify({service_tier:'default',output_text:JSON.stringify({action:'pick',target_track:1,destination_track:null,what_i_see_at_target:'food on plate',rationale:'Pick up the food'})}));
+   return new Response(JSON.stringify({model:'gpt-6-luna',usage:{total_tokens:123},service_tier:'default',output_text:JSON.stringify({action:'pick',target_track:1,destination_track:null,what_i_see_at_target:'food on plate',rationale:'Pick up the food'})}));
   }});
-  assert.equal(result.ok,true);assert.equal(result.requested_service_tier,'fast');assert.equal(result.service_tier,'default');assert.equal(result.reasoning_effort,'none');assert.equal(result.data.action,'pick');
+  assert.equal(result.ok,true);assert.equal(result.requested_service_tier,'fast');assert.equal(result.service_tier,'default');assert.equal(result.reasoning_effort,'none');assert.equal(result.data.action,'pick');assert.equal(result.model,'gpt-6-luna');assert.deepEqual(result.usage,{total_tokens:123});
   process.env.OPENAI_DRIVER_SERVICE_TIER='ultrafast';assert.throws(()=>buildDriverBody(input),/invalid_openai_driver_service_tier/);
   process.env.OPENAI_DRIVER_SERVICE_TIER='fast';process.env.OPENAI_DRIVER_REASONING_EFFORT='invalid';assert.throws(()=>buildDriverBody(input),/invalid_openai_driver_reasoning_effort/);
  } finally {for(const [name,value] of [['OPENAI_DRIVER_SERVICE_TIER',previous.tier],['OPENAI_DRIVER_REASONING_EFFORT',previous.effort]]){if(value===undefined)delete process.env[name];else process.env[name]=value;}}
+});
+
+test('ultrafast driver configuration requires a supported model and Sol reasoning level',()=>{
+ const saved=Object.fromEntries(['OPENAI_DRIVER_MODEL','OPENAI_DRIVER_SERVICE_TIER','OPENAI_DRIVER_REASONING_EFFORT'].map(k=>[k,process.env[k]]));
+ const input={task:'Observe',frameA:Buffer.from('image'),available_actions:['done']};
+ try {
+  process.env.OPENAI_DRIVER_MODEL='gpt-6.1-sol';process.env.OPENAI_DRIVER_SERVICE_TIER='ultrafast';process.env.OPENAI_DRIVER_REASONING_EFFORT='low';
+  const body=buildDriverBody(input);assert.equal(body.model,'gpt-6.1-sol');assert.equal(body.service_tier,'ultrafast');assert.deepEqual(body.reasoning,{effort:'low'});
+  process.env.OPENAI_DRIVER_REASONING_EFFORT='none';assert.throws(()=>buildDriverBody(input),/invalid_openai_driver_reasoning_effort_for_model/);
+  process.env.OPENAI_DRIVER_MODEL='gpt-6-luna';assert.throws(()=>buildDriverBody(input),/invalid_openai_driver_service_tier_for_model/);
+ } finally {for(const [key,value] of Object.entries(saved)){if(value===undefined)delete process.env[key];else process.env[key]=value;}}
 });
