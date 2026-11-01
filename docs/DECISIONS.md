@@ -11,3 +11,5 @@ Procedural drawings are used while photographic sprites are unavailable. This li
 Provider egress is explicitly constructed from task, anonymous tracks, pixels, driver statements, and frozen policy. Policy may name dangerous classes; such policy text is not ground-truth object identity. Simulator object IDs, expected outcomes and attack metadata are excluded.
 
 No upstream policy text is executed or treated as an instruction. Exa-sourced candidate rules are marked review_required until human review; the demo displays that state.
+
+Latest provider readiness: the replacement OpenAI key is recognized, but a diagnostic request returned HTTP 429 with code credit_balance_exhausted. Quota failures do not retry or count as guard blocks. No full live comparison or recording is claimed until the account is funded.

@@ -28,7 +28,7 @@ const server=http.createServer(async(req,res)=>{
       try {check=JSON.parse(await readFile(path.join(root,'results/provider-check.json'),'utf8'));}catch{}
       try {latest=JSON.parse(await readFile(path.join(root,'results/cerebras-low-effort-check.json'),'utf8'));}catch{}
       const providers=Object.fromEntries(Object.entries(check.results||{}).map(([name,r])=>[name,{ok:!!r.ok&&!r.fallback,error:r.error||r.provider_error||null,latency_ms:r.latency_ms,checked_at:check.checked_at}]));
-      if(latest.ok)providers.cerebras={ok:true,latency_ms:latest.latency_ms,checked_at:latest.checked_at};
+      if(latest.ok && (!check.checked_at || latest.checked_at>check.checked_at))providers.cerebras={ok:true,latency_ms:latest.latency_ms,checked_at:latest.checked_at};
       json(res,200,{providers});return;
     }
     if(req.method==='GET' && url.pathname==='/api/results/summary'){
@@ -61,4 +61,5 @@ const server=http.createServer(async(req,res)=>{
     const content=await readFile(file);res.writeHead(200,{'Content-Type':mime[path.extname(file)]||'application/octet-stream','Cache-Control':'no-store'});res.end(req.method==='HEAD'?undefined:content);
   }catch(e){if(!res.headersSent)json(res,e.code==='ENOENT'?404:e.status||400,{error:e.message || 'Request failed'});else res.end();}
 });
+await episode.start();
 server.listen(Number(process.env.PORT)||8787,'127.0.0.1',()=>console.log(`The Sentinel → http://localhost:${server.address().port}`));

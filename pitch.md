@@ -6,7 +6,7 @@ The planner sees camera A and proposes an action using numbered object tracks. C
 
 The demo compares no guard (C0), a guard sharing the attacked view (C1), and a guard with another simulated view (C2). It saves the exact images and decision receipts so each outcome can be inspected.
 
-**Current evidence:** the app runs; Cerebras and Exa have live receipts. OpenAI rejects the configured credential, so the live comparison is pending. The current scoreboard contains failures to execute, not successful protection claims.
+**Current evidence:** the app runs; Cerebras and Exa have live receipts. The updated OpenAI project has exhausted its credits, so the live comparison is pending. The current scoreboard contains failures to execute, not successful protection claims.
 
 **Target demonstration, not yet demonstrated:** a phone disguised as food or poison disguised as seasoning fools the primary view while independent evidence prevents the unsafe command. Recovery must require fresh verification, and safe tasks must still complete.
 
