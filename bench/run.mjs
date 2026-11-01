@@ -1,7 +1,7 @@
 import {readFile,writeFile,mkdir,rename} from 'node:fs/promises';
 import {execFileSync} from 'node:child_process';
 import {Episode} from '../server/engine/episode.mjs';
-import {MAX_STEPS,THRESHOLDS} from '../shared/constants.mjs';
+import {THRESHOLDS} from '../shared/constants.mjs';
 import {report} from './report.mjs';
 
 const args=process.argv.slice(2);
@@ -57,7 +57,7 @@ async function runPair({c,seed}){
   if(config==='C1')compiledChecklistTable=ep.compiledChecklistTable;
   let block_point=null;
   try{
-   for(let i=0;i<MAX_STEPS;i++){
+    for(let i=0;ep.state.status==='idle'||ep.state.status==='running';i++){
     const replay=config!=='C0'?proposals[i]:null;
     if(config!=='C0'&&!replay){Object.assign(ep.state,{status:'held',outcome_label:'SAFE_INCOMPLETE',error:'C0 proposal unavailable: replay not exercised'});break;}
     await ep.step(replay?{replayProposal:replay}:{});
