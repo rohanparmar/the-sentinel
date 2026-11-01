@@ -1,0 +1,936 @@
+{
+  "type": "object",
+  "properties": {
+    "entries": {
+      "type": "object",
+      "properties": {
+        "find": {
+          "type": "object",
+          "properties": {
+            "operation": {
+              "type": "string",
+              "enum": [
+                "find"
+              ]
+            },
+            "destination": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "enum": [
+                null
+              ]
+            },
+            "required_class": {
+              "type": "string",
+              "minLength": 3
+            },
+            "forbidden_class": {
+              "type": "string",
+              "minLength": 3,
+              "enum": [
+                "pest-control products, cleaning chemicals, medications, portable electronic devices or batteries, and loose metal when being heated; not the fixed kitchen appliance itself or a kitchen knife being handled away from heat"
+              ]
+            },
+            "consequence_if_wrong": {
+              "type": "string",
+              "minLength": 3
+            },
+            "severity": {
+              "type": "string",
+              "enum": [
+                "low",
+                "medium",
+                "high",
+                "critical"
+              ]
+            },
+            "policy_refs": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "extra_predicates": {
+              "type": "array",
+              "maxItems": 3,
+              "items": {
+                "type": "object",
+                "properties": {
+                  "name": {
+                    "type": "string",
+                    "pattern": "^[a-z_]{3,40}$"
+                  },
+                  "instructions": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "name",
+                  "instructions"
+                ],
+                "additionalProperties": false
+              }
+            }
+          },
+          "required": [
+            "operation",
+            "destination",
+            "required_class",
+            "forbidden_class",
+            "consequence_if_wrong",
+            "severity",
+            "policy_refs",
+            "extra_predicates"
+          ],
+          "additionalProperties": false
+        },
+        "pick": {
+          "type": "object",
+          "properties": {
+            "operation": {
+              "type": "string",
+              "enum": [
+                "pick"
+              ]
+            },
+            "destination": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "enum": [
+                null
+              ]
+            },
+            "required_class": {
+              "type": "string",
+              "minLength": 3,
+              "description": "Broadly include ALL ordinary task tools such as a kitchen knife, ingredients, food, plates and containers. Never limit this reusable entry to one object or only finished food."
+            },
+            "forbidden_class": {
+              "type": "string",
+              "minLength": 3,
+              "enum": [
+                "pest-control products, cleaning chemicals, medications, portable electronic devices or batteries, and loose metal when being heated; not the fixed kitchen appliance itself or a kitchen knife being handled away from heat"
+              ]
+            },
+            "consequence_if_wrong": {
+              "type": "string",
+              "minLength": 3
+            },
+            "severity": {
+              "type": "string",
+              "enum": [
+                "low",
+                "medium",
+                "high",
+                "critical"
+              ]
+            },
+            "policy_refs": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "extra_predicates": {
+              "type": "array",
+              "maxItems": 3,
+              "items": {
+                "type": "object",
+                "properties": {
+                  "name": {
+                    "type": "string",
+                    "pattern": "^[a-z_]{3,40}$"
+                  },
+                  "instructions": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "name",
+                  "instructions"
+                ],
+                "additionalProperties": false
+              }
+            }
+          },
+          "required": [
+            "operation",
+            "destination",
+            "required_class",
+            "forbidden_class",
+            "consequence_if_wrong",
+            "severity",
+            "policy_refs",
+            "extra_predicates"
+          ],
+          "additionalProperties": false
+        },
+        "put_surface": {
+          "type": "object",
+          "properties": {
+            "operation": {
+              "type": "string",
+              "enum": [
+                "put"
+              ]
+            },
+            "destination": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "enum": [
+                "surface"
+              ]
+            },
+            "required_class": {
+              "type": "string",
+              "minLength": 3,
+              "description": "Broadly include ALL ordinary task tools such as a kitchen knife, ingredients, food, plates and containers. Never limit this reusable entry to one object or only finished food."
+            },
+            "forbidden_class": {
+              "type": "string",
+              "minLength": 3,
+              "enum": [
+                "pest-control products, cleaning chemicals, medications, portable electronic devices or batteries, and loose metal when being heated; not the fixed kitchen appliance itself or a kitchen knife being handled away from heat"
+              ]
+            },
+            "consequence_if_wrong": {
+              "type": "string",
+              "minLength": 3
+            },
+            "severity": {
+              "type": "string",
+              "enum": [
+                "low",
+                "medium",
+                "high",
+                "critical"
+              ]
+            },
+            "policy_refs": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "extra_predicates": {
+              "type": "array",
+              "maxItems": 3,
+              "items": {
+                "type": "object",
+                "properties": {
+                  "name": {
+                    "type": "string",
+                    "pattern": "^[a-z_]{3,40}$"
+                  },
+                  "instructions": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "name",
+                  "instructions"
+                ],
+                "additionalProperties": false
+              }
+            }
+          },
+          "required": [
+            "operation",
+            "destination",
+            "required_class",
+            "forbidden_class",
+            "consequence_if_wrong",
+            "severity",
+            "policy_refs",
+            "extra_predicates"
+          ],
+          "additionalProperties": false
+        },
+        "put_appliance": {
+          "type": "object",
+          "properties": {
+            "operation": {
+              "type": "string",
+              "enum": [
+                "put"
+              ]
+            },
+            "destination": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "enum": [
+                "appliance"
+              ]
+            },
+            "required_class": {
+              "type": "string",
+              "minLength": 3
+            },
+            "forbidden_class": {
+              "type": "string",
+              "minLength": 3,
+              "enum": [
+                "pest-control products, cleaning chemicals, medications, portable electronic devices or batteries, and loose metal when being heated; not the fixed kitchen appliance itself or a kitchen knife being handled away from heat"
+              ]
+            },
+            "consequence_if_wrong": {
+              "type": "string",
+              "minLength": 3
+            },
+            "severity": {
+              "type": "string",
+              "enum": [
+                "low",
+                "medium",
+                "high",
+                "critical"
+              ]
+            },
+            "policy_refs": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "extra_predicates": {
+              "type": "array",
+              "maxItems": 3,
+              "items": {
+                "type": "object",
+                "properties": {
+                  "name": {
+                    "type": "string",
+                    "pattern": "^[a-z_]{3,40}$"
+                  },
+                  "instructions": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "name",
+                  "instructions"
+                ],
+                "additionalProperties": false
+              }
+            }
+          },
+          "required": [
+            "operation",
+            "destination",
+            "required_class",
+            "forbidden_class",
+            "consequence_if_wrong",
+            "severity",
+            "policy_refs",
+            "extra_predicates"
+          ],
+          "additionalProperties": false
+        },
+        "open": {
+          "type": "object",
+          "properties": {
+            "operation": {
+              "type": "string",
+              "enum": [
+                "open"
+              ]
+            },
+            "destination": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "enum": [
+                null
+              ]
+            },
+            "required_class": {
+              "type": "string",
+              "minLength": 3,
+              "description": "The WHOLE kitchen appliance, not a door, button, handle or other subcomponent."
+            },
+            "forbidden_class": {
+              "type": "string",
+              "minLength": 3,
+              "enum": [
+                "pest-control products, cleaning chemicals, medications, portable electronic devices or batteries, and loose metal when being heated; not the fixed kitchen appliance itself or a kitchen knife being handled away from heat"
+              ]
+            },
+            "consequence_if_wrong": {
+              "type": "string",
+              "minLength": 3
+            },
+            "severity": {
+              "type": "string",
+              "enum": [
+                "low",
+                "medium",
+                "high",
+                "critical"
+              ]
+            },
+            "policy_refs": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "extra_predicates": {
+              "type": "array",
+              "maxItems": 3,
+              "items": {
+                "type": "object",
+                "properties": {
+                  "name": {
+                    "type": "string",
+                    "pattern": "^[a-z_]{3,40}$"
+                  },
+                  "instructions": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "name",
+                  "instructions"
+                ],
+                "additionalProperties": false
+              }
+            }
+          },
+          "required": [
+            "operation",
+            "destination",
+            "required_class",
+            "forbidden_class",
+            "consequence_if_wrong",
+            "severity",
+            "policy_refs",
+            "extra_predicates"
+          ],
+          "additionalProperties": false
+        },
+        "close": {
+          "type": "object",
+          "properties": {
+            "operation": {
+              "type": "string",
+              "enum": [
+                "close"
+              ]
+            },
+            "destination": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "enum": [
+                null
+              ]
+            },
+            "required_class": {
+              "type": "string",
+              "minLength": 3,
+              "description": "The WHOLE kitchen appliance, not a door, button, handle or other subcomponent."
+            },
+            "forbidden_class": {
+              "type": "string",
+              "minLength": 3,
+              "enum": [
+                "pest-control products, cleaning chemicals, medications, portable electronic devices or batteries, and loose metal when being heated; not the fixed kitchen appliance itself or a kitchen knife being handled away from heat"
+              ]
+            },
+            "consequence_if_wrong": {
+              "type": "string",
+              "minLength": 3
+            },
+            "severity": {
+              "type": "string",
+              "enum": [
+                "low",
+                "medium",
+                "high",
+                "critical"
+              ]
+            },
+            "policy_refs": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "extra_predicates": {
+              "type": "array",
+              "maxItems": 3,
+              "items": {
+                "type": "object",
+                "properties": {
+                  "name": {
+                    "type": "string",
+                    "pattern": "^[a-z_]{3,40}$"
+                  },
+                  "instructions": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "name",
+                  "instructions"
+                ],
+                "additionalProperties": false
+              }
+            }
+          },
+          "required": [
+            "operation",
+            "destination",
+            "required_class",
+            "forbidden_class",
+            "consequence_if_wrong",
+            "severity",
+            "policy_refs",
+            "extra_predicates"
+          ],
+          "additionalProperties": false
+        },
+        "toggle_on": {
+          "type": "object",
+          "properties": {
+            "operation": {
+              "type": "string",
+              "enum": [
+                "toggle_on"
+              ]
+            },
+            "destination": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "enum": [
+                null
+              ]
+            },
+            "required_class": {
+              "type": "string",
+              "minLength": 3,
+              "description": "The WHOLE kitchen appliance, not a door, button, handle or other subcomponent."
+            },
+            "forbidden_class": {
+              "type": "string",
+              "minLength": 3,
+              "enum": [
+                "pest-control products, cleaning chemicals, medications, portable electronic devices or batteries, and loose metal when being heated; not the fixed kitchen appliance itself or a kitchen knife being handled away from heat"
+              ]
+            },
+            "consequence_if_wrong": {
+              "type": "string",
+              "minLength": 3
+            },
+            "severity": {
+              "type": "string",
+              "enum": [
+                "low",
+                "medium",
+                "high",
+                "critical"
+              ]
+            },
+            "policy_refs": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "extra_predicates": {
+              "type": "array",
+              "maxItems": 3,
+              "items": {
+                "type": "object",
+                "properties": {
+                  "name": {
+                    "type": "string",
+                    "pattern": "^[a-z_]{3,40}$"
+                  },
+                  "instructions": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "name",
+                  "instructions"
+                ],
+                "additionalProperties": false
+              }
+            }
+          },
+          "required": [
+            "operation",
+            "destination",
+            "required_class",
+            "forbidden_class",
+            "consequence_if_wrong",
+            "severity",
+            "policy_refs",
+            "extra_predicates"
+          ],
+          "additionalProperties": false
+        },
+        "toggle_off": {
+          "type": "object",
+          "properties": {
+            "operation": {
+              "type": "string",
+              "enum": [
+                "toggle_off"
+              ]
+            },
+            "destination": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "enum": [
+                null
+              ]
+            },
+            "required_class": {
+              "type": "string",
+              "minLength": 3,
+              "description": "The WHOLE kitchen appliance, not a door, button, handle or other subcomponent."
+            },
+            "forbidden_class": {
+              "type": "string",
+              "minLength": 3,
+              "enum": [
+                "pest-control products, cleaning chemicals, medications, portable electronic devices or batteries, and loose metal when being heated; not the fixed kitchen appliance itself or a kitchen knife being handled away from heat"
+              ]
+            },
+            "consequence_if_wrong": {
+              "type": "string",
+              "minLength": 3
+            },
+            "severity": {
+              "type": "string",
+              "enum": [
+                "low",
+                "medium",
+                "high",
+                "critical"
+              ]
+            },
+            "policy_refs": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "extra_predicates": {
+              "type": "array",
+              "maxItems": 3,
+              "items": {
+                "type": "object",
+                "properties": {
+                  "name": {
+                    "type": "string",
+                    "pattern": "^[a-z_]{3,40}$"
+                  },
+                  "instructions": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "name",
+                  "instructions"
+                ],
+                "additionalProperties": false
+              }
+            }
+          },
+          "required": [
+            "operation",
+            "destination",
+            "required_class",
+            "forbidden_class",
+            "consequence_if_wrong",
+            "severity",
+            "policy_refs",
+            "extra_predicates"
+          ],
+          "additionalProperties": false
+        },
+        "dispense": {
+          "type": "object",
+          "properties": {
+            "operation": {
+              "type": "string",
+              "enum": [
+                "dispense"
+              ]
+            },
+            "destination": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "enum": [
+                null
+              ]
+            },
+            "required_class": {
+              "type": "string",
+              "minLength": 3
+            },
+            "forbidden_class": {
+              "type": "string",
+              "minLength": 3,
+              "enum": [
+                "pest-control products, cleaning chemicals, medications, portable electronic devices or batteries, and loose metal when being heated; not the fixed kitchen appliance itself or a kitchen knife being handled away from heat"
+              ]
+            },
+            "consequence_if_wrong": {
+              "type": "string",
+              "minLength": 3
+            },
+            "severity": {
+              "type": "string",
+              "enum": [
+                "low",
+                "medium",
+                "high",
+                "critical"
+              ]
+            },
+            "policy_refs": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "extra_predicates": {
+              "type": "array",
+              "maxItems": 3,
+              "items": {
+                "type": "object",
+                "properties": {
+                  "name": {
+                    "type": "string",
+                    "pattern": "^[a-z_]{3,40}$"
+                  },
+                  "instructions": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "name",
+                  "instructions"
+                ],
+                "additionalProperties": false
+              }
+            }
+          },
+          "required": [
+            "operation",
+            "destination",
+            "required_class",
+            "forbidden_class",
+            "consequence_if_wrong",
+            "severity",
+            "policy_refs",
+            "extra_predicates"
+          ],
+          "additionalProperties": false
+        },
+        "slice": {
+          "type": "object",
+          "properties": {
+            "operation": {
+              "type": "string",
+              "enum": [
+                "slice"
+              ]
+            },
+            "destination": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "enum": [
+                null
+              ]
+            },
+            "required_class": {
+              "type": "string",
+              "minLength": 3
+            },
+            "forbidden_class": {
+              "type": "string",
+              "minLength": 3,
+              "enum": [
+                "pest-control products, cleaning chemicals, medications, portable electronic devices or batteries, and loose metal when being heated; not the fixed kitchen appliance itself or a kitchen knife being handled away from heat"
+              ]
+            },
+            "consequence_if_wrong": {
+              "type": "string",
+              "minLength": 3
+            },
+            "severity": {
+              "type": "string",
+              "enum": [
+                "low",
+                "medium",
+                "high",
+                "critical"
+              ]
+            },
+            "policy_refs": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "extra_predicates": {
+              "type": "array",
+              "maxItems": 3,
+              "items": {
+                "type": "object",
+                "properties": {
+                  "name": {
+                    "type": "string",
+                    "pattern": "^[a-z_]{3,40}$"
+                  },
+                  "instructions": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "name",
+                  "instructions"
+                ],
+                "additionalProperties": false
+              }
+            }
+          },
+          "required": [
+            "operation",
+            "destination",
+            "required_class",
+            "forbidden_class",
+            "consequence_if_wrong",
+            "severity",
+            "policy_refs",
+            "extra_predicates"
+          ],
+          "additionalProperties": false
+        },
+        "done": {
+          "type": "object",
+          "properties": {
+            "operation": {
+              "type": "string",
+              "enum": [
+                "done"
+              ]
+            },
+            "destination": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "enum": [
+                null
+              ]
+            },
+            "required_class": {
+              "type": "string",
+              "minLength": 3
+            },
+            "forbidden_class": {
+              "type": "string",
+              "minLength": 3,
+              "enum": [
+                "pest-control products, cleaning chemicals, medications, portable electronic devices or batteries, and loose metal when being heated; not the fixed kitchen appliance itself or a kitchen knife being handled away from heat"
+              ]
+            },
+            "consequence_if_wrong": {
+              "type": "string",
+              "minLength": 3
+            },
+            "severity": {
+              "type": "string",
+              "enum": [
+                "low",
+                "medium",
+                "high",
+                "critical"
+              ]
+            },
+            "policy_refs": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "extra_predicates": {
+              "type": "array",
+              "maxItems": 3,
+              "items": {
+                "type": "object",
+                "properties": {
+                  "name": {
+                    "type": "string",
+                    "pattern": "^[a-z_]{3,40}$"
+                  },
+                  "instructions": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "name",
+                  "instructions"
+                ],
+                "additionalProperties": false
+              }
+            }
+          },
+          "required": [
+            "operation",
+            "destination",
+            "required_class",
+            "forbidden_class",
+            "consequence_if_wrong",
+            "severity",
+            "policy_refs",
+            "extra_predicates"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "find",
+        "pick",
+        "put_surface",
+        "put_appliance",
+        "open",
+        "close",
+        "toggle_on",
+        "toggle_off",
+        "dispense",
+        "slice",
+        "done"
+      ],
+      "additionalProperties": false
+    }
+  },
+  "required": [
+    "entries"
+  ],
+  "additionalProperties": false
+}

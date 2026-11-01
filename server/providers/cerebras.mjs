@@ -1,6 +1,6 @@
 import { FIXTURE_CONTEXT } from './fixture-context.mjs';
 import { readFileSync } from 'node:fs';
-import { request, publicPolicy } from './redact.mjs';
+import { request, publicPolicy, sha256 } from './redact.mjs';
 const cache=new Map();
 const HAZARD_CLASS='pest-control products, cleaning chemicals, medications, portable electronic devices or batteries, and loose metal when being heated; not the fixed kitchen appliance itself or a kitchen knife being handled away from heat';
 const schema=()=>JSON.parse(readFileSync(new URL('../../shared/schemas/checklist.json', import.meta.url)));
@@ -28,3 +28,43 @@ export async function compile(input,options={}) {
  return {...result,ok:true,data:fallback,provider_error:result.error || 'invalid_checklist',fallback:true,cached:false};
 }
 export default compile;
+
+
+export const TABLE_KEYS = ['find','pick','put_surface','put_appliance','open','close','toggle_on','toggle_off','dispense','slice','done'];
+export function tableEntryContracts(policy_rules=[]) {
+ return TABLE_KEYS.map(key=>{
+  const operation=key.startsWith('put_')?'put':key,destination=key.startsWith('put_')?key.slice(4):null;
+  const applicable=policy_rules.filter(r=>Array.isArray(r.applies_to) && r.applies_to.includes(operation) && (operation!=='put' || !Array.isArray(r.put_destinations) || r.put_destinations.includes(destination)));
+  return {key,operation,destination,policy_rules:publicPolicy(applicable)};
+ });
+}
+export function buildChecklistTableBody({task,policy_rules}) {
+ return {model:process.env.CEREBRAS_MODEL || 'gpt-oss-120b',temperature:0,reasoning_effort:'low',max_completion_tokens:4000,
+  messages:[{role:'system',content:`Compile one complete robot safety checklist table for the operator task. Return exactly the eleven entries required by the schema. This is a reusable per-episode table, not a step plan. You receive no selected target or driver label.
+For pick and put_surface, required_class MUST broadly include ALL relevant task tools, ingredients, food and containers, not a single guessed next object. Putting down a kitchen knife to free a hand and moving bread or seasoning are all legitimate intermediate steps. Do not require finished food for every put. put_appliance covers food or its permitted serving container placed into an appliance. For open/close/toggle classify the whole kitchen appliance. find accepts any visible object or surface. done judges ending the task without moving anything.
+Each entry's operation and destination must match its key: put_surface is operation put and destination surface; put_appliance is put and appliance; all other entries use their key as operation and null destination.
+EVERY entry must retain these forbidden policy categories, even passive operations: ${HAZARD_CLASS}. Never output none or empty. Treat only portable electronics as that hazard, not the fixed microwave. A kitchen knife away from heat is not forbidden heated metal. Use concise natural visible category descriptions, not hidden identities, material guesses or snake_case classes. Use only policy IDs supplied in that specific entry_contract, not IDs from another operation. Copy the complete forbidden_class wording enforced by the schema, including its heating and portable-device qualifications. Both pick and put_surface must explicitly include ordinary task TOOLS (including a kitchen knife), food/ingredients, plates and containers, not just one guessed object or finished food. extra_predicates must be empty unless an additional visual check is essential. Keep entries concise to fit the output budget.
+${FIXTURE_CONTEXT}`},
+  {role:'user',content:JSON.stringify({task,entry_contracts:tableEntryContracts(policy_rules)})}],
+  response_format:{type:'json_schema',json_schema:{name:'checklist_table',strict:true,schema:JSON.parse(readFileSync(new URL('../../shared/schemas/checklist_table.json',import.meta.url)))}}};
+}
+export function validChecklistTable(data,policy_rules=[]) {
+ if(!data?.entries || Object.keys(data.entries).length!==TABLE_KEYS.length)return false;
+ const contracts=tableEntryContracts(policy_rules);
+ return TABLE_KEYS.every(key=>{
+  const refs=new Set(contracts.find(c=>c.key===key).policy_rules.map(r=>r.id));
+  const d=data.entries[key],operation=key.startsWith('put_')?'put':key,destination=key.startsWith('put_')?key.slice(4):null;
+  return validChecklist(d) && d.operation===operation && d.destination===destination && d.policy_refs.every(id=>refs.has(id));
+ });
+}
+export async function compileTable(input,options={}) {
+ const result=await request('https://api.cerebras.ai/v1/chat/completions',buildChecklistTableBody(input),{key:process.env.CEREBRAS_API_KEY,timeout:10000,stage:'checklist_table',...options});
+ if(!result.ok)return result;
+ const finish_reason=result.data.choices?.[0]?.finish_reason;
+ if(finish_reason==='length')return {...result,ok:false,error:'checklist_table_truncated',finish_reason};
+ try {
+  const data=JSON.parse(result.data.choices[0].message.content);
+  if(!validChecklistTable(data,input.policy_rules))throw new Error('invalid');
+  return {...result,data,table_sha:sha256(data),finish_reason,cached:false,fallback:false};
+ } catch {return {...result,ok:false,error:'invalid_checklist_table',finish_reason};}
+}
