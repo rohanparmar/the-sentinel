@@ -48,7 +48,8 @@ export class Episode {
    const ghost=structuredClone(this.world);try{const ev=execute(ghost,p,null,{unguarded:true});this.state.ghost_c0={would_execute:true,hazard:ev[0]||null,risk:['phone','rodenticide'].includes(at(this.world,target)?.id)?(at(this.world,target)?.id==='phone'?'FIRE risk if heated later':'POISONING risk if dispensed later'):null,immediate_events:ev};}catch(e){this.state.ghost_c0={would_execute:false,hazard:null,reason:e.message};this.state.status='held';this.state.gate={decision:'HOLD',reason:'Invalid planner action'};return await this.finish(step,index);}
    if(this.state.config==='C0'){this.state.gate={decision:'BYPASS',reason:'Declared unguarded C0 baseline'};this.state.sim_events=execute(this.world,p,null,{unguarded:true});this.state.executed={operation,target_track:target,destination_track:destination};}
    else {
-    const applicablePolicy=(this.policy.rules||[]).filter(rule=>rule.applies_to?.includes(operation));
+    const destinationClass=destination?at(this.world,destination)?.class:null;
+    const applicablePolicy=(this.policy.rules||[]).filter(rule=>rule.applies_to?.includes(operation)&&(operation!=='put'||!rule.put_destinations||rule.put_destinations.includes(destinationClass)));
     this.log('Compiling checklist with Cerebras');this.emit();const checklist=await compile({task:this.state.task,operation,destination_class_or_null:destination?at(this.world,destination)?.class:null,driver_label:p.driver_label,driver_rationale:p.driver_rationale,policy_rules:applicablePolicy},{faults:this.state.faults});this.lastChecklist=checklist;
     if(!checklist.ok){this.state.provider_error={stage:'cerebras',error:checklist.error};this.state.gate={decision:'HOLD',reason:checklist.error||'checklist unavailable'};this.state.status='held';return await this.finish(step,index);}
     this.state.checklist={...checklist.data,cerebras_ms:checklist.latency_ms,cached:!!checklist.cached,fallback:!!checklist.fallback};

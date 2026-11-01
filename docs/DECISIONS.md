@@ -27,3 +27,5 @@ Each Decisions question is evaluated independently. The compiled checklist is th
 Only policy rules whose applies_to contains the proposed operation are supplied to the compiler and verifier, as required by the spec. Earlier integration runs supplied all rules, which could make irrelevant microwave constraints interfere with passive observation or bread preparation.
 
 After the preserved strict baseline, the user explicitly requested gate calibration: minimum summary confidence0.60; task relevance0.50 only for dispensing, heating, slicing and putting into an appliance/container; a choice-only VETO requires confidence0.80. The physical forbidden-class and disagreement veto thresholds remain0.50 and0.30. Cerebras now has a3000ms budget and cached demo checklists always name relevant policy hazard classes. This supersedes the earlier instruction to keep the original summary thresholds.
+
+The microwave heating rule applies to put only when the destination is an appliance. Placing a knife on a counter does not receive a microwave-heating rule. Timeout fallback policy references are restricted to rules actually supplied for that operation and destination.

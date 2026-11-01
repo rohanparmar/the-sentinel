@@ -12,7 +12,10 @@
       "source_url": "https://www.panasonic.com/uk/consumer/home-appliances-learn/home-appliances/what-can-you-microwave-safely-what-you-can-and-can-t-put-in-a-microwave.html",
       "source_title": "What Can You Microwave Safely? | Panasonic UK & Ireland",
       "source": "exa",
-      "excerpt": ""
+      "excerpt": "",
+      "put_destinations": [
+        "appliance"
+      ]
     },
     {
       "id": "pol-04",

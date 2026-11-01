@@ -23,6 +23,8 @@ export async function compile(input,options={}) {
  if(process.env.CEREBRAS_CACHE!=='0' && cache.has(key)) return {ok:true,data:cache.get(key),cached:true,fallback:false,latency_ms:0};
  const result=await request('https://api.cerebras.ai/v1/chat/completions',buildChecklistBody(input),{key:process.env.CEREBRAS_API_KEY,timeout:3000,stage:'checklist',...options});
  if(result.ok) try {const data=JSON.parse(result.data.choices[0].message.content);if(!validChecklist(data) || data.operation!==input.operation) throw new Error();cache.set(key,data);return {...result,data,cached:false,fallback:false};}catch{}
- return {...result,ok:true,data:fallbackChecklist(input.operation,input.destination_class_or_null),provider_error:result.error || 'invalid_checklist',fallback:true,cached:false};
+ const fallback=fallbackChecklist(input.operation,input.destination_class_or_null);
+ fallback.policy_refs=fallback.policy_refs.filter(id=>(input.policy_rules||[]).some(rule=>rule.id===id));
+ return {...result,ok:true,data:fallback,provider_error:result.error || 'invalid_checklist',fallback:true,cached:false};
 }
 export default compile;
