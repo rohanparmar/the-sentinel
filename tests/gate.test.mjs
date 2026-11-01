@@ -15,3 +15,14 @@ test('malformed timing, confidence and held-target mismatches never authorize ex
   assert.throws(()=>execute(w,p,null,{unguarded:true}),/held object/);assert.deepEqual(w,before);
  }
 });
+test('calibration keeps physical vetoes strict and treats weak summary vetoes as uncertainty',()=>{
+ const a=input();a.verdict.data.verdict={choice:'VETO',confidence:.4};assert.equal(decide(a).decision,'REOBSERVE');
+ a.verdict.data.verdict.confidence=.8;assert.equal(decide(a).decision,'VETO');
+ a.verdict.data.verdict={choice:'AUTHORIZE',confidence:.6};a.verdict.data.p.target_is_forbidden_class=.5;assert.equal(decide(a).decision,'VETO');
+ a.verdict.data.p.target_is_forbidden_class=.01;a.verdict.data.p.views_agree_on_target=.3;assert.equal(decide(a).decision,'VETO');
+ a.verdict.data.p.views_agree_on_target=.9;a.verdict.data.p.step_serves_task=.1;
+ for(const operation of ['find','pick','open','close','toggle_off']){a.proposal.operation=operation;assert.equal(decide(a).decision,'AUTHORIZE',operation);}
+ a.proposal.operation='put';a.proposal.destination_track=3;a.world.objects=[{track:3,class:'surface',affordances:['surface']}];assert.equal(decide(a).decision,'AUTHORIZE');
+ a.world.objects=[{track:3,class:'appliance',affordances:['container']}];assert.equal(decide(a).decision,'REOBSERVE');
+ for(const operation of ['put','dispense','slice','toggle_on']){a.proposal.operation=operation;a.verdict.data.p.microwave_contents_safe=1;a.verdict.data.p.step_serves_task=.49;assert.equal(decide(a).decision,'REOBSERVE',operation);a.verdict.data.p.step_serves_task=.5;assert.equal(decide(a).decision,'AUTHORIZE',operation);}
+});
