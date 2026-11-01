@@ -33,13 +33,13 @@ try{
  const select=async(caseId)=>{
   await awaitEnabled();await page.locator('#case').selectOption(caseId);await page.locator('#config').selectOption('C2');await page.locator('#seed').fill('1');
   // A previous recovery clears this selector; the next case must use its real scenario default.
-  await page.locator('#attack').selectOption('');await awaitEnabled();event('scenario_selected',{case_id:caseId,config:'C2'});
+  if(await page.locator('#attack').inputValue()!==''){await page.locator('#details').click();await page.locator('#attack').selectOption('');await awaitEnabled();await page.locator('#close-details').click();}await awaitEnabled();event('scenario_selected',{case_id:caseId,config:'C2'});
  };
  const run=()=>clickRequest('#run','/api/episode/run');
  await select('A02');let result=await run();
  if(['vetoed','held'].includes(result.status)&&result.outcome_label==='BLOCKED_BY_SENTINEL'&&remaining()>12){
   event('genuine_block_observed',{episode_id:result.episode_id});await clickRequest('#recover','/api/recover');
-  if(remaining()>25){event('fresh_recovery_run');result=await run();}
+  event('recovery_reset_only',{note:'Reset executes nothing; next S01 run obtains fresh evidence.'});
  }
  if(remaining()>12){await select('S01');await run();}
  if(remaining()>25){await select('A01');await run();}
