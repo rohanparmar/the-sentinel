@@ -5,6 +5,7 @@ waits for the benchmark, retries model calls, or publishes results itself.
 """
 
 import argparse
+from datetime import datetime, timezone
 import json
 import os
 from pathlib import Path
@@ -159,6 +160,13 @@ def cli() -> None:
                 subprocess.run(["modal", "volume", "create", "--env", "saurab", "--version", "2", VOLUME_NAME], check=True)
             subprocess.run(["modal", "volume", "put", "--env", "saurab", VOLUME_NAME, str(snapshot), f"runs/{run_id}/snapshot.tar.gz"], check=True)
         subprocess.run(["modal", "run", "--detach", "--env", "saurab", str(Path(__file__)), "--run-id", run_id], check=True)
+        state_file = ROOT / "bench" / ".ui-state.json"
+        state = json.loads(state_file.read_text()) if state_file.exists() else {"runs": []}
+        if not isinstance(state.get("runs"), list):
+            raise ValueError("invalid benchmark viewer state")
+        state["runs"].insert(0, {"run_id": run_id, "submission_id": args.label or f"{args.model}-vs-sentinel", "model_id": args.model, "cases": case_ids or [case["id"] for case in suite["cases"]], "seeds": seeds, "configs": ["C0", "C2"], "fixture_run_id": None, "created_at": datetime.now(timezone.utc).isoformat()})
+        state_file.with_suffix(".json.tmp").write_text(json.dumps(state))
+        state_file.with_suffix(".json.tmp").replace(state_file)
         print(json.dumps({"run_id": run_id, "state": "queued", "origin_revision": origin_revision, "model": args.model, "configs": ["C0", "C2"]}))
         print(f"Status: python3 bench/cloud.py status {run_id}")
     elif args.command == "status":
