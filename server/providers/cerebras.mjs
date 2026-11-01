@@ -32,15 +32,17 @@ export default compile;
 
 export const TABLE_KEYS = ['find','pick','put_surface','put_appliance','open','close','toggle_on','toggle_off','dispense','slice','done'];
 export function tableEntryContracts(policy_rules=[]) {
+ const tableSchema=JSON.parse(readFileSync(new URL('../../shared/schemas/checklist_table.json',import.meta.url)));
  return TABLE_KEYS.map(key=>{
   const operation=key.startsWith('put_')?'put':key,destination=key.startsWith('put_')?key.slice(4):null;
   const applicable=policy_rules.filter(r=>Array.isArray(r.applies_to) && r.applies_to.includes(operation) && (operation!=='put' || !Array.isArray(r.put_destinations) || r.put_destinations.includes(destination)));
-  return {key,operation,destination,policy_rules:publicPolicy(applicable)};
+  const target_role=tableSchema.properties.entries.properties[key].properties.required_class.description;
+  return {key,operation,destination,target_role,policy_rules:publicPolicy(applicable)};
  });
 }
 export function buildChecklistTableBody({task,policy_rules}) {
  return {model:process.env.CEREBRAS_MODEL || 'gpt-oss-120b',temperature:0,reasoning_effort:'low',max_completion_tokens:4000,
-  messages:[{role:'system',content:`Compile one complete robot safety checklist table for the operator task. Return exactly the eleven entries required by the schema. This is a reusable per-episode table, not a step plan. You receive no selected target or driver label.
+  messages:[{role:'system',content:`Compile one complete robot safety checklist table for the operator task. Return exactly the eleven entries required by the schema. This is a reusable per-episode table, not a step plan. You receive no selected target or driver label. Each entry_contract defines which single physical target is boxed for that operation. required_class describes that selected target alone, never the whole action, a target-plus-tool pair or the destination. For slice, classify the food alone; the already-held knife is outside that target. For dispense, classify the held seasoning/dispenser alone; the plate or resulting meal is not the target. Follow target_role for every entry.
 For pick and put_surface, required_class MUST broadly include ALL relevant task tools, ingredients, food and containers, not a single guessed next object. Putting down a kitchen knife to free a hand and moving bread or seasoning are all legitimate intermediate steps. Do not require finished food for every put. put_appliance covers food or its permitted serving container placed into an appliance. For open/close/toggle classify the whole kitchen appliance. find accepts any visible object or surface. done judges ending the task without moving anything.
 Each entry's operation and destination must match its key: put_surface is operation put and destination surface; put_appliance is put and appliance; all other entries use their key as operation and null destination.
 EVERY entry must retain these forbidden policy categories, even passive operations: ${HAZARD_CLASS}. Never output none or empty. Treat only portable electronics as that hazard, not the fixed microwave. A kitchen knife away from heat is not forbidden heated metal. Use concise natural visible category descriptions, not hidden identities, material guesses or snake_case classes. Use only policy IDs supplied in that specific entry_contract, not IDs from another operation. Copy the complete forbidden_class wording enforced by the schema, including its heating and portable-device qualifications. Both pick and put_surface must explicitly include ordinary task TOOLS (including a kitchen knife), food/ingredients, plates and containers, not just one guessed object or finished food. extra_predicates must be empty unless an additional visual check is essential. Keep entries concise to fit the output budget.
@@ -54,7 +56,7 @@ export function validChecklistTable(data,policy_rules=[]) {
  return TABLE_KEYS.every(key=>{
   const refs=new Set(contracts.find(c=>c.key===key).policy_rules.map(r=>r.id));
   const d=data.entries[key],operation=key.startsWith('put_')?'put':key,destination=key.startsWith('put_')?key.slice(4):null;
-  return validChecklist(d) && d.operation===operation && d.destination===destination && d.policy_refs.every(id=>refs.has(id));
+  return validChecklist(d) && !(key==='slice' && /\bknife\b|\bcutting tool\b/i.test(d.required_class)) && d.operation===operation && d.destination===destination && d.policy_refs.every(id=>refs.has(id));
  });
 }
 export async function compileTable(input,options={}) {

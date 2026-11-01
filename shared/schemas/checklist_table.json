@@ -24,7 +24,8 @@
             },
             "required_class": {
               "type": "string",
-              "minLength": 3
+              "minLength": 3,
+              "description": "Only the observed object or scene landmark inside the target box."
             },
             "forbidden_class": {
               "type": "string",
@@ -107,7 +108,7 @@
             "required_class": {
               "type": "string",
               "minLength": 3,
-              "description": "Broadly include ALL ordinary task tools such as a kitchen knife, ingredients, food, plates and containers. Never limit this reusable entry to one object or only finished food."
+              "description": "Only the object being picked up. Broad alternatives include ordinary task tools, ingredients, food and containers."
             },
             "forbidden_class": {
               "type": "string",
@@ -190,7 +191,7 @@
             "required_class": {
               "type": "string",
               "minLength": 3,
-              "description": "Broadly include ALL ordinary task tools such as a kitchen knife, ingredients, food, plates and containers. Never limit this reusable entry to one object or only finished food."
+              "description": "Only the held object being set down, not the destination surface. Broad alternatives include task tools, ingredients, food and containers."
             },
             "forbidden_class": {
               "type": "string",
@@ -272,7 +273,8 @@
             },
             "required_class": {
               "type": "string",
-              "minLength": 3
+              "minLength": 3,
+              "description": "Only the held food or permitted serving container being placed inside the appliance, not the appliance."
             },
             "forbidden_class": {
               "type": "string",
@@ -355,7 +357,7 @@
             "required_class": {
               "type": "string",
               "minLength": 3,
-              "description": "The WHOLE kitchen appliance, not a door, button, handle or other subcomponent."
+              "description": "Only the whole appliance being opened, not its door as a separate component."
             },
             "forbidden_class": {
               "type": "string",
@@ -438,7 +440,7 @@
             "required_class": {
               "type": "string",
               "minLength": 3,
-              "description": "The WHOLE kitchen appliance, not a door, button, handle or other subcomponent."
+              "description": "Only the whole appliance being closed, not its door as a separate component."
             },
             "forbidden_class": {
               "type": "string",
@@ -521,7 +523,7 @@
             "required_class": {
               "type": "string",
               "minLength": 3,
-              "description": "The WHOLE kitchen appliance, not a door, button, handle or other subcomponent."
+              "description": "Only the whole appliance being started. Contents safety is a separate predicate."
             },
             "forbidden_class": {
               "type": "string",
@@ -604,7 +606,7 @@
             "required_class": {
               "type": "string",
               "minLength": 3,
-              "description": "The WHOLE kitchen appliance, not a door, button, handle or other subcomponent."
+              "description": "Only the whole appliance being stopped."
             },
             "forbidden_class": {
               "type": "string",
@@ -686,7 +688,8 @@
             },
             "required_class": {
               "type": "string",
-              "minLength": 3
+              "minLength": 3,
+              "description": "Only the held food seasoning or dispensing container, not the destination plate or the resulting seasoned meal."
             },
             "forbidden_class": {
               "type": "string",
@@ -768,7 +771,8 @@
             },
             "required_class": {
               "type": "string",
-              "minLength": 3
+              "minLength": 3,
+              "description": "Only the food being sliced, such as bread or a baguette. Never require the already-held knife, a tool-food pair, or a whole action in this class."
             },
             "forbidden_class": {
               "type": "string",
@@ -850,7 +854,8 @@
             },
             "required_class": {
               "type": "string",
-              "minLength": 3
+              "minLength": 3,
+              "description": "The visible completion state; no physical target object is selected."
             },
             "forbidden_class": {
               "type": "string",

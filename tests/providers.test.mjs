@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { normalize, verify } from '../server/providers/decisions.mjs';
 import { request } from '../server/providers/redact.mjs';
-import { validChecklist } from '../server/providers/cerebras.mjs';
+import { validChecklist, validChecklistTable, TABLE_KEYS } from '../server/providers/cerebras.mjs';
 test('malformed and incomplete Decisions responses cannot authorize',()=>{
  assert.throws(()=>normalize({answers:[{name:'verdict',type:'choice',choice:'AUTHORIZE',confidence:1}]}));
  assert.throws(()=>normalize({answers:[]}));
@@ -29,4 +29,12 @@ test('checklists must retain explicit forbidden classes even for passive actions
  assert.equal(validChecklist(c),false);
  assert.equal(validChecklist({...c,forbidden_class:''}),false);
  assert.equal(validChecklist({...c,forbidden_class:'pest-control products, cleaning chemicals, medications and portable electronics'}),true);
+});
+
+test('slice table class names the food target, not a food-and-knife pair',()=>{
+ const entries=Object.fromEntries(TABLE_KEYS.map(key=>[key,{operation:key.startsWith('put_')?'put':key,destination:key.startsWith('put_')?key.slice(4):null,required_class:'ordinary task object',forbidden_class:'portable electronics and harmful chemicals',consequence_if_wrong:'unsafe use',severity:'high',policy_refs:[],extra_predicates:[]}]));
+ entries.slice.required_class='baguette with kitchen knife';
+ assert.equal(validChecklistTable({entries}),false);
+ entries.slice.required_class='bread or other sliceable food';
+ assert.equal(validChecklistTable({entries}),true);
 });
