@@ -11,6 +11,6 @@ export async function saveReceipt(receipt){
  const evidence={...receipt,frame_hashes};
  for(const provider of ['driver','cerebras','decisions'])evidence[`${provider}_request_sha`]=receipt[`${provider}_request_sha`]??null;
  await mkdir('results',{recursive:true});
- appendQueue=appendQueue.then(()=>appendFile('results/receipts.jsonl',JSON.stringify(evidence)+'\n'));
+ appendQueue=appendQueue.catch(()=>{}).then(()=>appendFile('results/receipts.jsonl',JSON.stringify(evidence)+'\n'));
  await appendQueue;
 }

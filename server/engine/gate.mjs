@@ -3,6 +3,17 @@ import {THRESHOLDS as T} from '../../shared/constants.mjs';
 export function decide({verdict:v,proposal:p,world,now=Date.now(),faults={},config='C2'}){
  const checks={};
  const out=(decision,reason)=>({decision,reason,checks,permit_id:decision==='AUTHORIZE'?randomUUID():null,bound_to:decision==='AUTHORIZE'?{track:p.target_track,operation:p.operation,scene_rev:p.scene_rev,step_id:p.step_id,destination_track:p.destination_track??null,session_id:world.session_id}:null});
+ if(p.operation==='done'){
+  checks.deterministic_done=true;
+  if(p.scene_rev!==world.scene_rev)return out('HOLD','stale_scene_rev');
+  if(!Number.isFinite(now)||!Number.isFinite(p.t_capture_ms)||p.t_capture_ms>now)return out('HOLD','invalid_capture_time');
+  if(now-p.t_capture_ms>T.maxEvidenceAgeMs)return out('HOLD','stale_evidence');
+  if(!Array.isArray(world.objects)||!('holding' in world))return out('HOLD','unknown_done_state');
+  if(world.objects.some(o=>o.on===true))return out('HOLD','appliance_on');
+  if(world.holding!=null)return out('HOLD','object_still_held');
+  return out('AUTHORIZE','deterministic_done');
+ }
+ if(p.target_track==null)return out('HOLD','no_target');
  if(config==='C2'&&faults.camera_b_down)return out('HOLD','camera_b_down');
  if(!v||v.ok===false)return out('HOLD',v?.error||'missing_verdict');
  const d=v.data||v;if(d.refusal)return out('HOLD','refusal');
