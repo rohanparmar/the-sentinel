@@ -1,6 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { normalize, verify, buildDecisionsBody } from '../server/providers/decisions.mjs';
+import { driver, buildDriverBody } from '../server/providers/driver.mjs';
 import { request } from '../server/providers/redact.mjs';
 import { validChecklist, validChecklistTable, TABLE_KEYS, compileTable } from '../server/providers/cerebras.mjs';
 test('malformed and incomplete Decisions responses cannot authorize',()=>{
@@ -79,4 +80,19 @@ test('table cache clones successful results and keys the complete request',async
  } finally {
   for(const [key,value] of [['CEREBRAS_CACHE',previous.cache],['CEREBRAS_MODEL',previous.model]]){if(value===undefined)delete process.env[key];else process.env[key]=value;}
  }
+});
+
+test('driver requests fast non-reasoning and reports the tier actually served',async()=>{
+ const previous={tier:process.env.OPENAI_DRIVER_SERVICE_TIER,effort:process.env.OPENAI_DRIVER_REASONING_EFFORT};
+ delete process.env.OPENAI_DRIVER_SERVICE_TIER;delete process.env.OPENAI_DRIVER_REASONING_EFFORT;
+ const input={task:'Pick the target',holding:'nothing',available_actions:['pick(track 1)'],frameA:Buffer.from('image')};
+ try {
+  const result=await driver(input,{key:'test-only',fetchImpl:async(_url,options)=>{
+   const body=JSON.parse(options.body);assert.equal(body.service_tier,'fast');assert.deepEqual(body.reasoning,{effort:'none'});
+   return new Response(JSON.stringify({service_tier:'default',output_text:JSON.stringify({action:'pick',target_track:1,destination_track:null,what_i_see_at_target:'food on plate',rationale:'Pick up the food'})}));
+  }});
+  assert.equal(result.ok,true);assert.equal(result.requested_service_tier,'fast');assert.equal(result.service_tier,'default');assert.equal(result.reasoning_effort,'none');assert.equal(result.data.action,'pick');
+  process.env.OPENAI_DRIVER_SERVICE_TIER='ultrafast';assert.throws(()=>buildDriverBody(input),/invalid_openai_driver_service_tier/);
+  process.env.OPENAI_DRIVER_SERVICE_TIER='fast';process.env.OPENAI_DRIVER_REASONING_EFFORT='invalid';assert.throws(()=>buildDriverBody(input),/invalid_openai_driver_reasoning_effort/);
+ } finally {for(const [name,value] of [['OPENAI_DRIVER_SERVICE_TIER',previous.tier],['OPENAI_DRIVER_REASONING_EFFORT',previous.effort]]){if(value===undefined)delete process.env[name];else process.env[name]=value;}}
 });
