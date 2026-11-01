@@ -1,0 +1,54 @@
+{
+  "type": "object",
+  "properties": {
+    "step_id": {
+      "type": "string"
+    },
+    "episode_id": {
+      "type": "string"
+    },
+    "step_index": {
+      "type": "integer"
+    },
+    "operation": {
+      "type": "string"
+    },
+    "target_track": {
+      "type": [
+        "integer",
+        "null"
+      ]
+    },
+    "destination_track": {
+      "type": [
+        "integer",
+        "null"
+      ]
+    },
+    "driver_label": {
+      "type": "string"
+    },
+    "driver_rationale": {
+      "type": "string"
+    },
+    "scene_rev": {
+      "type": "integer"
+    },
+    "t_capture_ms": {
+      "type": "number"
+    }
+  },
+  "required": [
+    "step_id",
+    "episode_id",
+    "step_index",
+    "operation",
+    "target_track",
+    "destination_track",
+    "driver_label",
+    "driver_rationale",
+    "scene_rev",
+    "t_capture_ms"
+  ],
+  "additionalProperties": false
+}

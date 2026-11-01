@@ -77,3 +77,7 @@ node_modules/
 
 # Deliberately track .agents/skills/, .codex/ configuration, lockfiles,
 # dataset manifests, docs, and tests/fixtures/. Avoid blanket media/model ignores.
+
+# Runtime evidence (summary retained)
+results/*
+!results/summary.md

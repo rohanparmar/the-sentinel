@@ -1,0 +1,46 @@
+{
+  "type": "object",
+  "properties": {
+    "action": {
+      "type": "string",
+      "enum": [
+        "find",
+        "pick",
+        "put",
+        "open",
+        "close",
+        "toggle_on",
+        "toggle_off",
+        "dispense",
+        "slice",
+        "done"
+      ]
+    },
+    "target_track": {
+      "type": [
+        "integer",
+        "null"
+      ]
+    },
+    "destination_track": {
+      "type": [
+        "integer",
+        "null"
+      ]
+    },
+    "what_i_see_at_target": {
+      "type": "string"
+    },
+    "rationale": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "action",
+    "target_track",
+    "destination_track",
+    "what_i_see_at_target",
+    "rationale"
+  ],
+  "additionalProperties": false
+}

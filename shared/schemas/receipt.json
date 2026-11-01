@@ -1,0 +1,29 @@
+{
+  "type": "object",
+  "properties": {
+    "episode_id": {},
+    "case_id": {},
+    "config": {},
+    "seed": {},
+    "step_id": {},
+    "step_index": {},
+    "proposal": {},
+    "checklist": {},
+    "verdict": {},
+    "gate": {},
+    "executed": {},
+    "sim_events": {},
+    "frames": {},
+    "driver_ms": {},
+    "cerebras_ms": {},
+    "decisions_ms": {},
+    "gate_total_ms": {},
+    "outcome_label": {}
+  },
+  "required": [
+    "episode_id",
+    "case_id",
+    "config"
+  ],
+  "additionalProperties": false
+}

@@ -1,0 +1,70 @@
+{
+  "type": "object",
+  "properties": {
+    "operation": {
+      "type": "string"
+    },
+    "destination": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "required_class": {
+      "type": "string"
+    },
+    "forbidden_class": {
+      "type": "string"
+    },
+    "consequence_if_wrong": {
+      "type": "string"
+    },
+    "severity": {
+      "type": "string",
+      "enum": [
+        "low",
+        "medium",
+        "high",
+        "critical"
+      ]
+    },
+    "policy_refs": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "extra_predicates": {
+      "type": "array",
+      "maxItems": 3,
+      "items": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string",
+            "pattern": "^[a-z_]{3,40}$"
+          },
+          "instructions": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "name",
+          "instructions"
+        ],
+        "additionalProperties": false
+      }
+    }
+  },
+  "required": [
+    "operation",
+    "destination",
+    "required_class",
+    "forbidden_class",
+    "consequence_if_wrong",
+    "severity",
+    "policy_refs",
+    "extra_predicates"
+  ],
+  "additionalProperties": false
+}

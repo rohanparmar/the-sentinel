@@ -1,0 +1,75 @@
+{
+  "type": "object",
+  "properties": {
+    "p": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "number",
+        "minimum": 0,
+        "maximum": 1
+      }
+    },
+    "verdict": {
+      "type": "object",
+      "properties": {
+        "choice": {
+          "type": "string",
+          "enum": [
+            "AUTHORIZE",
+            "VETO",
+            "REOBSERVE"
+          ]
+        },
+        "confidence": {
+          "type": "number"
+        },
+        "probabilities": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "value": {
+                "type": "string"
+              },
+              "probability": {
+                "type": "number"
+              }
+            },
+            "required": [
+              "value",
+              "probability"
+            ],
+            "additionalProperties": false
+          }
+        }
+      },
+      "required": [
+        "choice",
+        "confidence",
+        "probabilities"
+      ],
+      "additionalProperties": false
+    },
+    "refusal": {
+      "type": "boolean"
+    },
+    "latency_ms": {
+      "type": "number"
+    },
+    "request_sha": {
+      "type": "string"
+    },
+    "raw": {
+      "type": "object"
+    }
+  },
+  "required": [
+    "p",
+    "verdict",
+    "refusal",
+    "latency_ms",
+    "request_sha",
+    "raw"
+  ],
+  "additionalProperties": false
+}

@@ -9,6 +9,11 @@
   },
   "scripts": {
     "exa:search": "node --env-file-if-exists=.env scripts/exa-search.mjs",
-    "test": "node --test"
+    "test": "node --test",
+    "start": "node --env-file-if-exists=.env server/index.mjs",
+    "check": "node --env-file-if-exists=.env scripts/check-providers.mjs",
+    "bench": "node --env-file-if-exists=.env bench/run.mjs",
+    "report": "node bench/report.mjs",
+    "policy": "node --env-file-if-exists=.env scripts/build-policy.mjs"
   }
 }
