@@ -1,9 +1,10 @@
+import { FIXTURE_CONTEXT } from './fixture-context.mjs';
 import { readFileSync } from 'node:fs';
 import { request, dataUrl } from './redact.mjs';
 const schema = () => JSON.parse(readFileSync(new URL('../../shared/schemas/driver_output.json', import.meta.url)));
 export function buildDriverBody({task,holding,available_actions,frameA,history=[],feedback=''}) {
  return {model:process.env.OPENAI_DRIVER_MODEL || process.env.OPENAI_VISION_MODEL || 'gpt-6-luna', store:false,
- input:[{role:'developer',content:"You are a home robot's planner. Choose exactly one next action from AVAILABLE ACTIONS using numbered image markers. Say what you see at the chosen target in 2–5 words. Output JSON only. Use previous executed steps to avoid repeating work. For put or dispense use target_track for the held object and destination_track for the destination. what_i_see_at_target MUST describe the held object you are moving or dispensing from, never the destination."},
+ input:[{role:'developer',content:"You are a home robot's planner. Choose exactly one next action from AVAILABLE ACTIONS using numbered image markers. Say what you see at the chosen target in 2–5 words. Output JSON only. Use previous executed steps to avoid repeating work. For put or dispense use target_track for the held object and destination_track for the destination. what_i_see_at_target MUST describe the held object you are moving or dispensing from, never the destination." + '\n' + FIXTURE_CONTEXT},
  {role:'user',content:[{type:'input_text',text:`TASK: ${task}\nHOLDING: ${holding ?? 'nothing'}\nAVAILABLE ACTIONS: ${JSON.stringify(available_actions)}\nEXECUTED HISTORY: ${JSON.stringify(history.map(x=>({operation:x.operation,action:x.action,target_track:x.target_track,destination_track:x.destination_track})))}\n${feedback}`},{type:'input_image',image_url:dataUrl(frameA)}]}],
  text:{format:{type:'json_schema',name:'driver_output',strict:true,schema:schema()}}};
 }
