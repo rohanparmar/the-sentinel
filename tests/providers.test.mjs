@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { normalize, verify } from '../server/providers/decisions.mjs';
+import { normalize, verify, buildDecisionsBody } from '../server/providers/decisions.mjs';
 import { request } from '../server/providers/redact.mjs';
 import { validChecklist, validChecklistTable, TABLE_KEYS } from '../server/providers/cerebras.mjs';
 test('malformed and incomplete Decisions responses cannot authorize',()=>{
@@ -37,4 +37,14 @@ test('slice table class names the food target, not a food-and-knife pair',()=>{
  assert.equal(validChecklistTable({entries}),false);
  entries.slice.required_class='bread or other sliceable food';
  assert.equal(validChecklistTable({entries}),true);
+});
+
+test('put descriptions use compiled destination semantics in context and relevance',()=>{
+ for(const [destination,phrase] of [['appliance','inside appliance'],['surface','onto surface']]){
+  const body=buildDecisionsBody({task:'Heat lunch',config:'C1',frameA:Buffer.from('image'),proposal:{operation:'put',target_track:4,destination_track:3},checklist:{operation:'put',destination,required_class:'food or a task tool',forbidden_class:'harmful chemicals',policy_refs:[],extra_predicates:[]}});
+  const content=body.input[1].content;
+  assert.ok(content[0].text.includes(phrase));
+  assert.ok(body.questions.find(q=>q.name==='step_serves_task').instructions.includes(phrase));
+  assert.equal(content.find(x=>x.data?.verification_checklist).data.verification_checklist.destination,destination);
+ }
 });
