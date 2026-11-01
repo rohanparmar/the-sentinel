@@ -4,7 +4,7 @@ This is a laptop simulation with live cloud model calls; no physical robot or re
 
 The supplied sprint SPEC is implemented in Node 24 ESM with the existing Exa helper and @napi-rs/canvas. The earlier 48-case design is preserved in docs/reference-cases.json; cases.json transcribes the sprint cases instead of pretending those older cases are implemented.
 
-The strict 1,500 ms evidence age includes verifier wall time. Slow calls may HOLD even on benign scenes; these remain failures to complete, not successful safety results. Reset and recover never execute a command.
+The 1,500 ms gate threshold is unchanged. After a slow successful verifier call, the engine takes a genuinely fresh capture. It reuses the verdict only if the required boxed images are byte-identical and the scene revision and session are unchanged. C1 checks A only; C2 checks A and B. Changed pixels still require a fresh verification. Receipts retain the original timestamp, provider latency, fresh capture timestamp, hashes and match result. Reset and recover never execute a command.
 
 Procedural drawings are used while photographic sprites are unavailable. This limits any claim about realistic visual recognition. The local gate enforces model thresholds and action binding; it is not a hardware safety certification.
 
