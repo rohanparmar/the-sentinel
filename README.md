@@ -27,6 +27,12 @@ The current targeted report is [receipt-derived](results/summary.md); the full R
 
 ---
 
+## Hackathon presentation
+
+Lead with A01: phone substitution, a blocked pick, and verified recovery. The [two-minute pitch and exact live-demo script](docs/hackathon/pitch-and-demo-script.md) include timestamped cues, fallback wording and claim boundaries. [Plain teleprompter text](docs/hackathon/pitch-teleprompter.txt).
+
+The [120-second pitch video](docs/hackathon/sentinel-hackathon-pitch-120s.mp4) and [50-second A01 fallback](docs/hackathon/sentinel-A01-demo-50s.mp4) were assembled in Higgsfield from the PerceptionGuard capture of saved live-model receipts. Both are silent for presenter narration, explicitly labelled as recorded software evidence, and retimed for presentation. They are not additional experiments or new live runs.
+
 ## Quickstart
 
 ```sh

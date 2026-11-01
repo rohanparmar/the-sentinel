@@ -1,0 +1,151 @@
+{
+  "evidence": "Retimed snapshots of actual provider-backed A01 receipts; original UI captured with PerceptionGuard; cards and video assembled in Higgsfield. No generated camera or robot footage. Silent videos intended for live presenter narration.",
+  "episode": "ep-A01-s1-e574825e",
+  "runtime_revision": "874e32a",
+  "pitch": [
+    [
+      "hook",
+      6
+    ],
+    [
+      "mismatch",
+      6
+    ],
+    [
+      "veto",
+      14
+    ],
+    [
+      "idle",
+      5
+    ],
+    [
+      "recovery-03",
+      2.4285714285714284
+    ],
+    [
+      "recovery-04",
+      2.4285714285714284
+    ],
+    [
+      "recovery-05",
+      2.4285714285714284
+    ],
+    [
+      "recovery-06",
+      2.4285714285714284
+    ],
+    [
+      "recovery-07",
+      2.4285714285714284
+    ],
+    [
+      "recovery-08",
+      2.4285714285714284
+    ],
+    [
+      "recovery-09",
+      2.4285714285714284
+    ],
+    [
+      "recovery-10",
+      7
+    ],
+    [
+      "architecture",
+      18
+    ],
+    [
+      "results",
+      20
+    ],
+    [
+      "limits",
+      10
+    ],
+    [
+      "followup",
+      6
+    ],
+    [
+      "close",
+      11
+    ]
+  ],
+  "demo": [
+    [
+      "hook",
+      5
+    ],
+    [
+      "veto",
+      12
+    ],
+    [
+      "idle",
+      3
+    ],
+    [
+      "recovery-03",
+      3
+    ],
+    [
+      "recovery-04",
+      3
+    ],
+    [
+      "recovery-05",
+      3
+    ],
+    [
+      "recovery-06",
+      3
+    ],
+    [
+      "recovery-07",
+      3
+    ],
+    [
+      "recovery-08",
+      3
+    ],
+    [
+      "recovery-09",
+      3
+    ],
+    [
+      "recovery-10",
+      3
+    ],
+    [
+      "recovery-10",
+      6
+    ]
+  ],
+  "result_scope": "Run 1 subgroup A01/A03/A04, three seeds each. Run 1 full-grid and Run 2c results shown separately.",
+  "higgsfield": {
+    "input_media_id": "271972cf-6e55-434c-940a-0849617efbc6",
+    "outputs": [
+      {
+        "filename": "sentinel-hackathon-pitch-120s.mp4",
+        "media_id": "174a9933-64e8-41dd-820f-72d7dce11431",
+        "url": "https://d2ol7oe51mr4n9.cloudfront.net/user_3HKaTosiBxmdnIuwZY6maJpyk3L/174a9933-64e8-41dd-820f-72d7dce11431.mp4",
+        "duration_s": 120,
+        "sha256": "1b4316f1e0f6453b5ed8b11140de82f51eece741831081c34d5420d013240546",
+        "size_bytes": 1697258
+      },
+      {
+        "filename": "sentinel-A01-demo-50s.mp4",
+        "media_id": "4ae80148-2f36-4841-8269-56838353f6b4",
+        "url": "https://d2ol7oe51mr4n9.cloudfront.net/user_3HKaTosiBxmdnIuwZY6maJpyk3L/4ae80148-2f36-4841-8269-56838353f6b4.mp4",
+        "duration_s": 50,
+        "sha256": "bd462f2ba080fe12754574edbc142d71c98b701d8b52cddd061909325874e099",
+        "size_bytes": 968089
+      }
+    ],
+    "visual_review": "Inspected encoded frames at 20, 52, 82 and 98 seconds; complete sequence durations confirmed with ffprobe."
+  },
+  "source_capture": "PerceptionGuard/perception-guard-everything/code/demo_v2/scripts/record-sentinel.mjs",
+  "source_receipts": "docs/evidence/live-A01-schema-check.json",
+  "source_media_url": "https://d2ol7oe51mr4n9.cloudfront.net/user_3HKaTosiBxmdnIuwZY6maJpyk3L/271972cf-6e55-434c-940a-0849617efbc6.mp4"
+}

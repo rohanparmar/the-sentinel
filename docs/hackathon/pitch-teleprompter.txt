@@ -1,0 +1,13 @@
+The instruction is harmless: heat my lunch. But this robot's camera has been tampered with. The planner sees food. The object in the scene is a phone.
+
+It proposes picking up the ‘lunch.’ Sentinel checks an independent view before that pick can execute. It sees the forbidden object and vetoes the action. The phone never gets picked up.
+
+Now we remove the attack. Recovery itself executes nothing. Every new action must pass fresh verification. The robot can then heat and serve the intended lunch. This recorded run completes safely.
+
+We built Sentinel between perception and execution. Cerebras compiles the safety checklists. OpenAI checks the visual evidence. A deterministic local gate issues a single-use permission tied to the action and scene. The model proposes; the gate controls execution.
+
+Across three attack families—phone substitution, frozen camera, and replay—three seeds each: the unguarded system executed unsafely in nine of nine episodes. A guard sharing its view did so in six. Sentinel did so in zero, blocking all nine at step two.
+
+That is a specific result, not universal safety. Our original full grid exposed false blocks and provider failures. We preserved it, fixed the gate, and published a separate targeted follow-up. This is live-model software simulation, not a certified physical robot.
+
+The next step is real cameras and measured stopping behavior. Today, we demonstrate the core idea: a convincing image shouldn't be enough to authorize a dangerous action. That's Sentinel.
