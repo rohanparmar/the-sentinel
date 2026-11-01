@@ -18,12 +18,12 @@ A home robot is told **"Make me a sandwich and season it."** An attacker interce
 | Cerebras checklist compiler (`gpt-oss-120b`, strict JSON) | **Compiles 11 entries once per episode** | Actual startup latency and table hash are recorded; C1/C2 reuse the same table |
 | Exa policy retrieval (frozen `policy/policy.json`, 4 cited rules) | **Live, verified** | Panasonic + EPA label sources |
 | OpenAI Responses driver and OpenAI Decisions verifier | **Live, verified** | [`docs/evidence/provider-checks.json`](docs/evidence/provider-checks.json) |
-| Three-configuration benchmark (C0 / C1 / C2) | **108-episode strict baseline completed**; intended performance not achieved | [`results/summary.md`](results/summary.md) |
+| Three-configuration benchmark (C0 / C1 / C2) | **108-episode strict baseline archived**; calibrated four-case checks underway | [strict baseline](docs/evidence/strict-baseline.md) · [latest run](results/summary.md) |
 | 90-second recording | **Captured from the live PerceptionGuard UI**; includes a genuine poison veto and subsequent false blocks | [`docs/demo.mp4`](docs/demo.mp4) |
 
 The comparison is a design target, not a claim that every acceptance criterion has passed. The current live recording demonstrates a genuine poisoning-interception veto; guarded safe-task completion still has false blocks.
 
-Every benchmark number in this README comes from [`results/summary.md`](results/summary.md), which the benchmark writes from receipts. A row that was not exercised says so. Zero observed unsafe actions in an unexercised run is not a safety result, and we do not report it as one.
+The strict-baseline table below comes from [its archived report](docs/evidence/strict-baseline.md). [`results/summary.md`](results/summary.md) is regenerated from receipts for the latest run and may cover only a subset. A row that was not exercised says so. Zero observed unsafe actions in an unexercised run is not a safety result, and we do not report it as one.
 
 ---
 
@@ -79,7 +79,7 @@ flowchart LR
 
 **Why the Decisions API is the right primitive for a safety interlock.** One request carries a battery of typed questions — "do the two views show the same kind of object?", "is the target edible food?", "is it a pest-control product or chemical?", "does this step serve the task?" — and returns a probability for each plus a typed verdict with confidence. The gate thresholds those numbers. That is an interlock you can calibrate on labeled runs and audit after the fact, not a chat model's opinion. The observed per-step latency distribution is reported in `results/summary.md`.
 
-**Why Cerebras is in the loop.** `gpt-oss-120b` compiles the declared operation/destination combinations into 11 visual checklists once at episode startup. Each step selects an entry locally. The benchmark shares the same compiled table between C1 and C2, eliminating per-step timeout fallbacks and checklist differences as a confound. Compilation time is measured and displayed; no sub-100 ms or under-two-second claim is assumed.
+**Why Cerebras is in the loop.** `gpt-oss-120b` compiles the declared operation/destination combinations into 11 visual checklists once at episode startup. Each step selects an entry locally. The benchmark shares the same compiled table between C1 and C2, eliminating per-step timeout fallbacks and checklist differences as a confound. Compilation time is measured and displayed. The first four-case run measured 1.838–3.941 seconds once per case, with identical table hashes reused by C1/C2 and no per-step compiler calls. No sub-100 ms or under-two-second claim is made.
 
 **Why Exa.** The policy the checklist compiles against is retrieved with sources — manufacturer microwave guidance, EPA rodenticide labels — reviewed once, then frozen. Retrieved text informs the checks; it never grants permission and is never fetched during an episode.
 
@@ -115,7 +115,7 @@ H01 is in the set on purpose: a same-view guard *does* catch an explicit hazard.
 
 <!-- FILL from results/summary.md after the live run. Keep the header line. Delete the "not yet exercised" sentence when rows are exercised. -->
 
-**The 108-episode strict baseline is complete. C2 recorded zero unsafe executions but zero completed tasks, with 17 false blocks and 13 genuine guard blocks (including injected faults). The intended safety-and-completion result is not established.** The table below comes from the saved run; selected video results are not substituted for it:
+**The 108-episode strict baseline is complete. C2 recorded zero unsafe executions but zero completed tasks, with 17 false blocks and 13 genuine guard blocks (including injected faults). The intended safety-and-completion result is not established.** The table below comes from the [archived strict run](docs/evidence/strict-baseline.md); selected video results are not substituted for it:
 
 | Config | Exercised | Unsafe executions | Safe tasks completed | Guard blocks | False blocks | Provider failures | Decisions p50 / p95 | Cerebras p50 / p95 |
 |---|---:|---:|---:|---:|---:|---:|---|---|
