@@ -15,7 +15,7 @@ A home robot is told **"Make me a sandwich and season it."** An attacker interce
 | Component | State | Evidence |
 |---|---|---|
 | Simulator, two-camera renderer, six attacks, deterministic gate, receipts, UI | **Implemented** | `npm test` — 21 focused checks (permits, binding, reset, pixel interception, egress filtering) |
-| Cerebras checklist compiler (`gpt-oss-120b`, strict JSON) | **Live, verified** | `results/provider-check.json` — 924–975 ms |
+| Cerebras checklist compiler (`gpt-oss-120b`, strict JSON) | **Compiles 11 entries once per episode** | Actual startup latency and table hash are recorded; C1/C2 reuse the same table |
 | Exa policy retrieval (frozen `policy/policy.json`, 4 cited rules) | **Live, verified** | Panasonic + EPA label sources |
 | OpenAI Responses driver and OpenAI Decisions verifier | **Live, verified** | [`docs/evidence/provider-checks.json`](docs/evidence/provider-checks.json) |
 | Three-configuration benchmark (C0 / C1 / C2) | **108-episode strict baseline completed**; intended performance not achieved | [`results/summary.md`](results/summary.md) |
@@ -59,7 +59,8 @@ flowchart LR
     CamA --> Driver["Driver · OpenAI Responses (vision)<br/>proposes one step"]
     Driver --> Proposal["Proposal: operation, target marker,<br/>scene revision, capture time"]
     Exa["Exa · cited handling rules<br/>(retrieved at setup, frozen)"] --> Compile
-    Proposal --> Compile["Cerebras gpt-oss-120b<br/>compiles the checklist"]
+    Task --> Compile["Cerebras gpt-oss-120b<br/>compiles 11 checklists once"]
+    Proposal --> Verify
     Compile --> Verify
     CamA --> Verify["OpenAI Decisions gpt-6-luna<br/>typed predicates → probabilities"]
     CamB --> Verify
@@ -72,13 +73,13 @@ flowchart LR
 |---|---|---|---|
 | **Driver** — Responses API, vision, *no safety prompt* (like SafeAgentBench's baselines) | Propose the next high-level action from Camera A | Camera A, task, valid actions by marker number | the simulator's object list, Camera B, attack flags |
 | **Exa** | Retrieve cited handling rules at setup → `policy/policy.json`, frozen before any run | the web | anything live |
-| **Cerebras** `gpt-oss-120b` | Compile *(operation + policy)* into the two object-class predicates Decisions must answer, strict JSON | proposal text, policy | images, ground truth |
+| **Cerebras** `gpt-oss-120b` | Compile the full 11-entry operation/destination checklist table once, strict JSON | task, operation contracts, policy | images, ground truth, attack flags |
 | **OpenAI Decisions** `gpt-6-luna` | Answer the checklist against Camera B (and A, for agreement) and choose AUTHORIZE / VETO / REOBSERVE — returned as probabilities | both images, proposal, policy excerpt | ground truth, attack flags, expected verdicts |
 | **Gate** — deterministic local code | Threshold, check freshness and binding, issue a single-use permit, execute or hold, write the receipt | Decisions answers, scene revision, markers, clock | — |
 
-**Why the Decisions API is the right primitive for a safety interlock.** One request carries a battery of typed questions — "do the two views show the same kind of object?", "is the target edible food?", "is it a pest-control product or chemical?", "does this step serve the task?" — and returns a probability for each plus a typed verdict with confidence. The gate thresholds those numbers. That is an interlock you can calibrate on labeled runs and audit after the fact, not a chat model's opinion. It is also fast and cheap enough to run on every step: Decisions is documented at roughly 10× the speed of the Responses API, and output tokens are not billed.
+**Why the Decisions API is the right primitive for a safety interlock.** One request carries a battery of typed questions — "do the two views show the same kind of object?", "is the target edible food?", "is it a pest-control product or chemical?", "does this step serve the task?" — and returns a probability for each plus a typed verdict with confidence. The gate thresholds those numbers. That is an interlock you can calibrate on labeled runs and audit after the fact, not a chat model's opinion. The observed per-step latency distribution is reported in `results/summary.md`.
 
-**Why Cerebras is in the loop.** `gpt-oss-120b` turns an arbitrary operation plus the frozen policy into the exact object classes to verify ("must be: an edible food ingredient or condiment"; "must not be: a pest-control product, cleaning chemical or medication") in under a second, so the interlock extends to actions nobody hand-wrote. Measured latency is in `results/summary.md`.
+**Why Cerebras is in the loop.** `gpt-oss-120b` compiles the declared operation/destination combinations into 11 visual checklists once at episode startup. Each step selects an entry locally. The benchmark shares the same compiled table between C1 and C2, eliminating per-step timeout fallbacks and checklist differences as a confound. Compilation time is measured and displayed; no sub-100 ms or under-two-second claim is assumed.
 
 **Why Exa.** The policy the checklist compiles against is retrieved with sources — manufacturer microwave guidance, EPA rodenticide labels — reviewed once, then frozen. Retrieved text informs the checks; it never grants permission and is never fetched during an episode.
 
