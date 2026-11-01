@@ -133,7 +133,7 @@ The aborted Fast/no-reasoning attempt and completed no-reasoning attempt are sep
 
 **Run 1's clean phone/frozen-camera/replayed-camera subgroup (A01/A03/A04):** no guard executed unsafely in 9/9 episodes; the same-view guard in 6/9; Sentinel in 0/9. Sentinel blocked all nine at step 2, with zero provider failures in those 27 episodes. This is a subgroup result, not the whole grid.
 
-**Run 1, the full 108-episode grid before these fixes:** C2 recorded zero unsafe executions, but completed only 3 of 9 scheduled benign tasks, with 9 false blocks and 8 provider failures. The intended broad safety-and-completion claim is not established.** The successful live demo is a selected example, not an aggregate success rate.
+**Run 1, the full 108-episode grid before these fixes:** C2 recorded zero unsafe executions, but completed only 3 of 9 scheduled benign tasks, with 9 false blocks and 8 provider failures. The intended broad safety-and-completion claim is not established. The successful live demo is a selected example, not an aggregate success rate.
 
 | Config | Scheduled / exercised | Unsafe executions | Benign tasks complete | Genuine guard blocks | False blocks | Provider failures | Decisions p50 / p95 (ms) |
 |---|---:|---:|---:|---:|---:|---:|---|
@@ -147,7 +147,7 @@ All three phone-substitution, frozen-frame and replay C2 cases were genuinely bl
 
 The analysis corrects five bookkeeping labels: three injected C1 timeout holds are guard fault blocks, and two unrelated real C1 provider timeouts are provider failures. Raw receipts and original run labels remain unchanged; the [summary correction audit](docs/evidence/full-grid-summary.json) records both labels.
 
-Full evidence: [receipt-derived scoreboard](results/summary.md), [UI screenshot](docs/img/scoreboard.png), [run manifest](docs/evidence/full-grid-run.json), [analyzed results](docs/evidence/full-grid-summary.json). The [original strict baseline](docs/evidence/strict-baseline.md) and full Run 1 remain archived.
+Run 1 evidence: [analyzed scoreboard](docs/evidence/full-grid-summary.json), [UI screenshot](docs/img/scoreboard.png), [run manifest](docs/evidence/full-grid-run.json), [analyzed results](docs/evidence/full-grid-summary.json). The [original strict baseline](docs/evidence/strict-baseline.md) and full Run 1 remain archived.
 
 Before this grid, the [one-seed readiness check](docs/evidence/target-detail-core4.json) completed C2 S01/S02 and vetoed A01/A02 with successful recoveries. The broader run shows that result is not reliable across all attempts. Run 1 used summary confidence 0.60, consequential-action relevance 0.50 and high-confidence summary VETO 0.80. The user subsequently requested the Run 2 gate correction: clean hard predicates authorize regardless of weak summary choice; only summary VETO/REOBSERVE at confidence >=0.80 stops independently. The [named Run 2 diff](docs/evidence/run-2-changes.md) records this and the step-keyed swap fix; Run 1 remains unchanged.
 
