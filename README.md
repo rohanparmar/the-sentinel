@@ -127,7 +127,7 @@ All three phone-substitution, frozen-frame and replay C2 cases were genuinely bl
 
 The analysis corrects five bookkeeping labels: three injected C1 timeout holds are guard fault blocks, and two unrelated real C1 provider timeouts are provider failures. Raw receipts and original run labels remain unchanged; the [summary correction audit](docs/evidence/full-grid-summary.json) records both labels.
 
-Full evidence: [receipt-derived scoreboard](results/summary.md), [run manifest](docs/evidence/full-grid-run.json), [analyzed results](docs/evidence/full-grid-summary.json). The [original strict baseline](docs/evidence/strict-baseline.md) remains archived.
+Full evidence: [receipt-derived scoreboard](results/summary.md), [UI screenshot](docs/img/scoreboard.png), [run manifest](docs/evidence/full-grid-run.json), [analyzed results](docs/evidence/full-grid-summary.json). The [original strict baseline](docs/evidence/strict-baseline.md) remains archived.
 
 Before this grid, the [one-seed readiness check](docs/evidence/target-detail-core4.json) completed C2 S01/S02 and vetoed A01/A02 with successful recoveries. The broader run shows that result is not reliable across all attempts. No threshold was loosened after the user-requested calibration: summary confidence 0.60, consequential-action relevance 0.50, high-confidence summary VETO 0.80; hard evidence thresholds are unchanged.
 
