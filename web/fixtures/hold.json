@@ -1,0 +1,1 @@
+{"episode_id":"fixture-hold","status":"held","config":"C2","frames":{},"faults":{"camera_b_down":true},"gate":{"decision":"HOLD","reason":"camera_b_down"},"executed":null,"log":[]}
