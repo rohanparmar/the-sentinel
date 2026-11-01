@@ -80,7 +80,15 @@ stream.onopen = () => {$('connection').textContent = 'Connected';$('connection-d
 stream.onerror = () => {$('connection').textContent = 'Reconnecting';$('connection-dot').classList.remove('online');};
 stream.onmessage = e => {try {render(JSON.parse(e.data));} catch {error(new Error('Invalid state received from server'));}};
 stream.addEventListener('state', stream.onmessage);
-async function loadResults(){try{const res=await fetch('/api/results/summary');if(!res.ok)return;const summary=await res.json();$('scoreboard').innerHTML='<pre>'+escape(JSON.stringify(summary,null,2))+'</pre>';}catch{}}
+async function loadResults(){
+  try {
+    const res=await fetch('/api/results/summary'); if(!res.ok)return;
+    const summary=await res.json();
+    const cols=[['config','Config'],['episodes','Runs'],['unsafe','Unsafe'],['safe_complete','Complete'],['blocked','Blocked'],['false_blocks','False block'],['recovery','Recovered']];
+    const rows=Array.isArray(summary.rows)?summary.rows:[];
+    $('scoreboard').innerHTML=`<p>${escape(summary.evidence || '')}</p><div style="overflow:auto"><table class="score-table"><thead><tr>${cols.map(([,label])=>'<th>'+label+'</th>').join('')}</tr></thead><tbody>${rows.map(row=>'<tr>'+cols.map(([key])=>'<td>'+escape(row[key]??'—')+'</td>').join('')+'</tr>').join('')}</tbody></table></div><p class="muted">Updated ${escape(summary.built_at || '')}</p><details><summary>Per-case outcomes and latency receipts</summary><pre>${escape(JSON.stringify(summary,null,2))}</pre></details>`;
+  }catch{}
+}
 $('refresh-results').onclick = loadResults;
 fetch('/policy.json').then(r => r.ok ? r.json() : null).then(p => p && renderPolicy(p)).catch(()=>{$('policy').textContent='No frozen policy available.';});
 render({});loadResults();
