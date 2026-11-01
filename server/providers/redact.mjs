@@ -15,7 +15,7 @@ export const publicPolicy = rules => (Array.isArray(rules) ? rules : []).map(r =
   applies_to: Array.isArray(r.applies_to) ? r.applies_to.filter(x => typeof x === 'string') : [],
 }));
 export const dataUrl = png => typeof png === 'string' ? png : `data:image/png;base64,${png.toString('base64')}`;
-export async function request(url, body, { key, signal, timeout = 4000, stage, forbiddenTerms = [], allowedTerms = [] } = {}) {
+export async function request(url, body, { key, signal, timeout = 4000, stage, forbiddenTerms = [], allowedTerms = [], fetchImpl = globalThis.fetch } = {}) {
   const start = performance.now();
   let request_sha;
   try {
@@ -25,12 +25,18 @@ export async function request(url, body, { key, signal, timeout = 4000, stage, f
     const deadline = AbortSignal.timeout(timeout);
     const combined = signal ? AbortSignal.any([signal, deadline]) : deadline;
     for (let attempt = 0; attempt < 2; attempt++) {
-      const response = await fetch(url, {method:'POST', headers:{Authorization:`Bearer ${key}`, 'Content-Type':'application/json'}, body:JSON.stringify(safe), redirect:'error', signal:combined});
-      if ((response.status === 429 || response.status >= 500) && attempt === 0) { await response.body?.cancel(); await new Promise(r=>setTimeout(r,400)); continue; }
-      if (!response.ok) { await response.body?.cancel(); throw new Error(`http_${response.status}`); }
+      const response = await fetchImpl(url, {method:'POST', headers:{Authorization:`Bearer ${key}`, 'Content-Type':'application/json'}, body:JSON.stringify(safe), redirect:'error', signal:combined});
+      if (!response.ok) {
+        // Read only machine codes; upstream messages may echo credentials or inputs.
+        const data = await response.json().catch(() => null);
+        const quotaCodes = ['insufficient_quota', 'credit_balance_exhausted'];
+        if (quotaCodes.includes(data?.error?.code) || quotaCodes.includes(data?.error?.type)) throw new Error('quota_exhausted');
+        if ((response.status === 429 || response.status >= 500) && attempt === 0) { await new Promise(r=>setTimeout(r,400)); continue; }
+        throw new Error(`http_${response.status}`);
+      }
       return {ok:true,data:await response.json(),latency_ms:Math.round(performance.now()-start),request_sha};
     }
   } catch (error) {
-    return {ok:false,error:/abort|timeout/i.test(error.name) ? 'timeout' : /^(http_\d+|missing_api_key|egress_rejected:)/.test(error.message) ? error.message : 'network_or_response_error',latency_ms:Math.round(performance.now()-start),request_sha};
+    return {ok:false,error:/abort|timeout/i.test(error.name) ? 'timeout' : /^(http_\d+|quota_exhausted|missing_api_key|egress_rejected:)/.test(error.message) ? error.message : 'network_or_response_error',latency_ms:Math.round(performance.now()-start),request_sha};
   }
 }

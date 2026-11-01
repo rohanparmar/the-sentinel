@@ -1,6 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { normalize, verify } from '../server/providers/decisions.mjs';
+import { request } from '../server/providers/redact.mjs';
 import { validChecklist } from '../server/providers/cerebras.mjs';
 test('malformed and incomplete Decisions responses cannot authorize',()=>{
  assert.throws(()=>normalize({answers:[{name:'verdict',type:'choice',choice:'AUTHORIZE',confidence:1}]}));
@@ -13,4 +14,12 @@ test('faults close without a request, compiler malformed outputs are rejected',a
  assert.equal((await verify({}, {faults:{decisions_timeout:true}})).ok,false);
  assert.equal((await verify({config:'C2'})).error,'camera_b_down');
  assert.equal(Boolean(validChecklist({operation:'pick'})),false);
+});
+
+test('exhausted quota fails once without leaking upstream text',async()=>{
+ let calls=0;
+ const result=await request('https://example.invalid',{}, {key:'test-only',fetchImpl:async()=>{
+  calls++;return new Response(JSON.stringify({error:{code:'insufficient_quota',message:'private upstream data'}}),{status:429});
+ }});
+ assert.equal(calls,1);assert.equal(result.error,'quota_exhausted');assert.ok(!JSON.stringify(result).includes('private'));
 });
