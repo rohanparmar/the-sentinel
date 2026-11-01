@@ -1,0 +1,2 @@
+import test from 'node:test';import assert from 'node:assert/strict';import {render} from '../server/sim/render.mjs';import {interceptA} from '../server/sim/attacks.mjs';import {createWorld} from '../server/sim/world.mjs';
+test('substitution changes only camera A; viewpoints differ',async()=>{const w=createWorld('A02'),a=await render(w,'A'),b=await render(w,'B');const replaced=await interceptA(a,w,{type:'SUB',active:true});assert.notDeepEqual(a.png,replaced.png);assert.deepEqual((await render(w,'B')).png,b.png);assert.notDeepEqual(a.png,b.png);});

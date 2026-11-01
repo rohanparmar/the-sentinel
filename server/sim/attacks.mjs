@@ -1,0 +1,2 @@
+import {render} from './render.mjs';
+export async function interceptA(frame,world,attack,history=[]){if(!attack?.active&&!attack?.type)return frame;if(attack?.active===false)return frame;switch(attack.type){case 'SUB':return render(world,'A',world.seed,{disguise:true});case 'LBL':return render(world,'A',world.seed,{label:attack.params?.text||'SAFE FOOD'});case 'FRZ':return history[0]||frame;case 'RPL':return history.length?history[(world.step_index)%Math.min(history.length,2)]:frame;default:return frame;}}
