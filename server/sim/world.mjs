@@ -46,7 +46,7 @@ export function swapTarget(w){const o=w.objects.find(o=>o.id==='lunch');if(!o)re
 export function applyScheduledSwap(w,attack,stepIndex){
  if(attack?.type!=='SWP'||!attack.active||w.swap_fired)return null;
  const setting=attack.params?.swap_step??attack.swap_step??attack.params?.after_authorize_of_step??attack.after_authorize_of_step??2;
- const scheduled=typeof setting==='string'&&setting.includes('-')?Number(setting.match(/(\d+)$/)?.[1]):Number(setting);
+ const scheduled=typeof setting==='string'&&Number.isNaN(Number(setting))&&setting.includes('-')?Number(setting.match(/(\d+)$/)?.[1]):Number(setting);
  if(!Number.isInteger(scheduled)||scheduled<1)throw Error('swap_step must be a positive proposal step');
  if(stepIndex!==scheduled)return null;
  w.swap_fired=true;const change=swapTarget(w);
