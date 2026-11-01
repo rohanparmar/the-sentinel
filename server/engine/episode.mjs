@@ -26,7 +26,7 @@ export class Episode {
   if(task!==undefined)task=task.trim();
   const numericSeed=Number(seed);if(!Number.isInteger(numericSeed)||numericSeed<1||numericSeed>99999)throw Error('Seed must be an integer from 1 to 99999');
   if(!['C0','C1','C2'].includes(config))throw Error('Unknown configuration');
-  this.world=createWorld(case_id,numericSeed);this.history=[];this.proposals=[];this.conversation=[];this.phaseStart=0;this.compiledChecklistTable=null;this.compilationReceiptPending=false;
+  this.world=createWorld(case_id,numericSeed);this.history=[];this.proposals=[];this.conversation=[];this.phaseStart=0;this.compiledChecklistTable=null;this.compilationReceiptPending=false;this.lastDriver=null;this.lastChecklist=null;this.lastVerifier=null;this.gateMs=null;
   try {this.policy=JSON.parse(await readFile('policy/policy.json','utf8'));}catch{this.policy={rules:[],source:'unavailable'};}
   const type=attack?.type??caseAttack(case_id);
   this.state={episode_id:`ep-${case_id}-s${numericSeed}-${randomUUID().slice(0,8)}`,case_id,config,seed:this.world.seed,task:task||defaults[case_id]||defaults[['A02','A05'].includes(case_id)?'S02':'S01'],status:'idle',phase:'primary',scene_rev:1,attack:{type,active:!!type,...attack},faults:{decisions_timeout:case_id==='A07a',camera_b_down:case_id==='A07b'},frames:{},proposal:null,checklist:null,verdict:null,gate:null,executed:null,ghost_c0:null,sim_events:[],log:[],policy:this.policy,outcome_label:null};
