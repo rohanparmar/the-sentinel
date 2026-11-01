@@ -1,4 +1,5 @@
 import http from 'node:http';
+import { existsSync } from 'node:fs';
 import { readFile, realpath } from 'node:fs/promises';
 import { fileURLToPath } from 'node:url';
 import path from 'node:path';
@@ -51,7 +52,11 @@ const server=http.createServer(async(req,res)=>{
     }
     if(req.method!=='GET' && req.method!=='HEAD'){json(res,405,{error:'Method not allowed'});return;}
     let relative;
-    if(url.pathname==='/')relative='web/index.html';
+    const demoRoot='PerceptionGuard/perception-guard-everything/code/demo_v2/dist';
+    if(url.pathname==='/')relative=existsSync(path.join(root,demoRoot,'sentinel.html'))?demoRoot+'/sentinel.html':'web/index.html';
+    else if(url.pathname==='/lab')relative='web/index.html';
+    else if(/^\/(assets|sentinel-frames)\/[a-zA-Z0-9_./-]+$/.test(url.pathname))relative=demoRoot+url.pathname;
+    else if(url.pathname==='/data/sentinel-replay.json')relative=demoRoot+url.pathname;
     else if(url.pathname==='/policy.json')relative='policy/policy.json';
     else if(/^\/web\/[a-zA-Z0-9_./-]+$/.test(url.pathname))relative=url.pathname.slice(1);
     else if(/^\/frames\/[a-zA-Z0-9_.-]+\.png$/.test(url.pathname))relative='results'+url.pathname;
