@@ -1,0 +1,26 @@
+{
+  "checked_at": "2026-11-01T06:22:15.811Z",
+  "scope": "One representative live call per provider; preflight evidence only.",
+  "providers": {
+    "decisions": {
+      "ok": true,
+      "latency_ms": 2295,
+      "request_sha": "0e54946ab961ec1430831ccc5ae918ef06519b24464a5dee1ff9fd96d026d4d0"
+    },
+    "cerebras": {
+      "ok": true,
+      "latency_ms": 871,
+      "request_sha": "25d11b6412035a7094161c0f98dc96586b8f6937f590ab1effd615a32257ebd8",
+      "fallback": false
+    },
+    "responses": {
+      "ok": true,
+      "latency_ms": 3353,
+      "request_sha": "8421d29513756430e522be5c0ada5f8a3ead292bf8ec7c37911ce61d5519b983"
+    },
+    "exa": {
+      "ok": true,
+      "latency_ms": 817
+    }
+  }
+}
