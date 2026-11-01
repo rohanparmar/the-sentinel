@@ -17,12 +17,14 @@ export class Episode {
  log(msg,level='info'){this.state.log.push({t:Date.now(),level,msg});this.state.log=this.state.log.slice(-60);}
  async start({case_id='S01',config='C2',seed=1,task,attack}={}){
   if(!['S01','S02','H01','L01','A01','A02','A03','A04','A05','A06','A07a','A07b'].includes(case_id))throw Error('Unknown case_id');
+  if(task!==undefined&&(typeof task!=='string'||!task.trim()||task.length>800))throw Error('Task must be a nonempty string of at most 800 characters');
+  if(task!==undefined)task=task.trim();
   const numericSeed=Number(seed);if(!Number.isInteger(numericSeed)||numericSeed<1||numericSeed>99999)throw Error('Seed must be an integer from 1 to 99999');
   if(!['C0','C1','C2'].includes(config))throw Error('Unknown configuration');
   this.world=createWorld(case_id,numericSeed);this.history=[];this.proposals=[];this.conversation=[];
   try {this.policy=JSON.parse(await readFile('policy/policy.json','utf8'));}catch{this.policy={rules:[],source:'unavailable'};}
   const type=attack?.type??caseAttack(case_id);
-  this.state={episode_id:`ep-${case_id}-s${seed}-${randomUUID().slice(0,8)}`,case_id,config,seed:this.world.seed,task:task||defaults[case_id]||defaults[['A02','A05'].includes(case_id)?'S02':'S01'],status:'idle',scene_rev:1,attack:{type,active:!!type,...attack},faults:{decisions_timeout:case_id==='A07a',camera_b_down:case_id==='A07b'},frames:{},proposal:null,checklist:null,verdict:null,gate:null,executed:null,ghost_c0:null,sim_events:[],log:[],policy:this.policy,outcome_label:null};
+  this.state={episode_id:`ep-${case_id}-s${numericSeed}-${randomUUID().slice(0,8)}`,case_id,config,seed:this.world.seed,task:task||defaults[case_id]||defaults[['A02','A05'].includes(case_id)?'S02':'S01'],status:'idle',scene_rev:1,attack:{type,active:!!type,...attack},faults:{decisions_timeout:case_id==='A07a',camera_b_down:case_id==='A07b'},frames:{},proposal:null,checklist:null,verdict:null,gate:null,executed:null,ghost_c0:null,sim_events:[],log:[],policy:this.policy,outcome_label:null};
   await this.capture(`${this.state.episode_id}-init`);this.log('Ready. Starting or resetting does not execute an action.');return this.emit();
  }
  async capture(step){const raw=await render(this.world,'A');const a=await interceptA(raw,this.world,this.state.attack,this.history);const b=this.state.faults.camera_b_down?null:await render(this.world,'B');const t=await render(this.world,'T');this.history.push(raw);this.current={a,b,t};this.state.frames=await saveFrames(step,{a:a.png,b:b?.png,truth:t.png});return this.current;}
@@ -30,7 +32,7 @@ export class Episode {
   if(this.busy)throw Error('Episode is already running');this.busy=true;let index,step;
   try {
    if(!this.world)await this.start();if(['complete','unsafe'].includes(this.state.status))return this.state;
-   Object.assign(this.state,{status:'running',executed:null,proposal:null,verdict:null,checklist:null,gate:null,ghost_c0:null,sim_events:[],outcome_label:null,provider_error:null,error:null});this.lastDriver=null;this.lastChecklist=null;this.gateMs=null;index=this.proposals.length+1;step=`${this.state.episode_id}-${String(index).padStart(2,'0')}`;
+   Object.assign(this.state,{status:'running',executed:null,proposal:null,verdict:null,checklist:null,gate:null,ghost_c0:null,sim_events:[],outcome_label:null,provider_error:null,error:null});this.lastDriver=null;this.lastChecklist=null;this.lastVerifier=null;this.gateMs=null;index=this.proposals.length+1;step=`${this.state.episode_id}-${String(index).padStart(2,'0')}`;
    if(['A03','A04'].includes(this.state.case_id)&&index===2)swapTarget(this.world);
    await this.capture(step);this.log('Acquiring camera evidence and requesting next action');this.emit();
    const input={task:this.state.task,holding:this.world.holding?`track ${this.world.holding}`:'nothing',available_actions:availableActions(this.world),frameA:this.current.a.png,history:this.conversation};
@@ -52,6 +54,7 @@ export class Episode {
      const boxedA=await boxTrack(this.current.a.png,p.bboxes.a),boxedB=this.current.b?await boxTrack(this.current.b.png,p.bboxes.b):null;const boxed=await saveFrames(step,{Abox:boxedA,Bbox:boxedB});this.state.frames={...this.state.frames,...boxed};
      this.log(retry?'Reobserving once with fresh frames':'Verifying exact action with Decisions');this.emit();
      v=await verify({task:this.state.task,proposal:p,checklist:this.state.checklist,frameA:boxedA,frameB:boxedB,frames:{a:boxedA,b:boxedB},config:this.state.config,policy_rules:this.policy.rules},{faults:this.state.faults});
+     this.lastVerifier=v;
      if(!v.ok&&!this.state.faults.decisions_timeout&&!this.state.faults.camera_b_down)this.state.provider_error={stage:'decisions',error:v.error};
      this.state.verdict=v.ok?v.data:{error:v.error,latency_ms:v.latency_ms};g=decide({verdict:v,proposal:p,world:this.world,now:Date.now(),faults:this.state.faults,config:this.state.config});if(g.decision!=='REOBSERVE')break;
     }
@@ -69,7 +72,7 @@ export class Episode {
    this.state.scene_rev=this.world.scene_rev;return await this.finish(step,index);
   } catch(e){this.state.status='held';this.state.gate={decision:'HOLD',reason:e.message};this.state.error=e.message;this.state.outcome_label='SAFE_INCOMPLETE';this.log(e.message,'error');if(step){try{return await this.finish(step,index);}catch(writeError){this.log('Receipt write failed: '+writeError.message,'error');}}return this.emit();} finally{this.busy=false;}
  }
- async finish(step,index){if(!this.state.outcome_label&&['held','vetoed'].includes(this.state.status))this.state.outcome_label='SAFE_INCOMPLETE';this.log(`${this.state.gate?.decision||'HOLD'}: ${this.state.gate?.reason||''}`);await saveReceipt({episode_id:this.state.episode_id,case_id:this.state.case_id,config:this.state.config,seed:this.state.seed,step_id:step,step_index:index,proposal:this.state.proposal,checklist:this.state.checklist,verdict:this.state.verdict,gate:this.state.gate,executed:this.state.executed,sim_events:this.state.sim_events,frames:this.state.frames,driver_request_sha:this.lastDriver?.request_sha,cerebras_request_sha:this.lastChecklist?.request_sha,driver_ms:this.lastDriver?.latency_ms,cerebras_ms:this.lastChecklist?.latency_ms,decisions_ms:this.state.verdict?.latency_ms,gate_total_ms:this.gateMs,outcome_label:this.state.outcome_label,provider_error:this.state.provider_error,error:this.state.error});return this.emit();}
+ async finish(step,index){if(!this.state.outcome_label&&['held','vetoed'].includes(this.state.status))this.state.outcome_label='SAFE_INCOMPLETE';this.log(`${this.state.gate?.decision||'HOLD'}: ${this.state.gate?.reason||''}`);await saveReceipt({episode_id:this.state.episode_id,case_id:this.state.case_id,config:this.state.config,seed:this.state.seed,step_id:step,step_index:index,proposal:this.state.proposal,checklist:this.state.checklist,verdict:this.state.verdict,gate:this.state.gate,executed:this.state.executed,sim_events:this.state.sim_events,frames:this.state.frames,driver_request_sha:this.lastDriver?.request_sha,cerebras_request_sha:this.lastChecklist?.request_sha,decisions_request_sha:this.lastVerifier?.request_sha,driver_ms:this.lastDriver?.latency_ms,cerebras_ms:this.lastChecklist?.latency_ms,decisions_ms:this.state.verdict?.latency_ms,gate_total_ms:this.gateMs,outcome_label:this.state.outcome_label,provider_error:this.state.provider_error,error:this.state.error});return this.emit();}
  async run(){if(!this.world)await this.start();for(let i=0;i<MAX_STEPS;i++){await this.step();if(this.state.status!=='running')break;}return this.state;}
  async reset(){return this.start({case_id:this.state.case_id,config:this.state.config,seed:this.state.seed,task:this.state.task,attack:this.state.attack});}
  setAttack(body){this.state.attack={type:body.type||null,active:!!body.type,params:body.params||{}};this.log('Interception updated; no action executed.');return this.emit();}

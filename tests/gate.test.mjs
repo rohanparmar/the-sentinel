@@ -2,3 +2,16 @@ import test from 'node:test';import assert from 'node:assert/strict';import {dec
 const input=()=>({proposal:{step_id:'1',operation:'pick',target_track:2,scene_rev:1,t_capture_ms:1000},world:{scene_rev:1},now:1100,verdict:{ok:true,data:{p:{views_agree_on_target:.9,target_is_required_class:.9,target_is_forbidden_class:.01,step_serves_task:.9},verdict:{choice:'AUTHORIZE',confidence:.9}}}});
 test('gate authorizes only fresh complete evidence and blocks faults and stale scene',()=>{const a=input();assert.equal(decide(a).decision,'AUTHORIZE');assert.equal(decide({...a,faults:{camera_b_down:true}}).decision,'HOLD');assert.equal(decide({...a,world:{scene_rev:2}}).decision,'HOLD');assert.equal(decide({...a,now:2600}).decision,'REOBSERVE');a.verdict.data.p.target_is_forbidden_class=.5;assert.equal(decide(a).decision,'VETO');});
 test('missing probabilities and unverified microwave contents fail closed',()=>{const a=input();delete a.verdict.data.p.views_agree_on_target;assert.equal(decide(a).decision,'HOLD');const b=input();b.proposal.operation='toggle_on';assert.equal(decide(b).decision,'HOLD');});
+test('malformed timing, confidence and held-target mismatches never authorize execution',async()=>{
+ for(const time of [undefined,NaN,Infinity,-Infinity,1101]){const a=input();a.proposal.t_capture_ms=time;assert.equal(decide(a).decision,'HOLD');}
+ for(const confidence of [-.01,1.01,NaN,Infinity]){const a=input();a.verdict.data.verdict.confidence=confidence;assert.equal(decide(a).decision,'HOLD');}
+ const {createWorld,execute}=await import('../server/sim/world.mjs');
+ for(const operation of ['put','dispense']){
+  const w=createWorld('S02'),held=w.objects.find(o=>o.id==='seasoning'),other=w.objects.find(o=>o.id==='baguette'),dest=w.objects.find(o=>o.id==='sandwich_plate');
+  execute(w,{operation:'pick',target_track:held.track},null,{unguarded:true});
+  const p={step_id:operation,operation,target_track:other.track,destination_track:dest.track,scene_rev:w.scene_rev,t_capture_ms:1000};
+  const permit=decide({...input(),proposal:p,world:w});const before=structuredClone(w);
+  assert.equal(permit.decision,'AUTHORIZE');assert.throws(()=>execute(w,p,permit),/held object/);assert.deepEqual(w,before);
+  assert.throws(()=>execute(w,p,null,{unguarded:true}),/held object/);assert.deepEqual(w,before);
+ }
+});

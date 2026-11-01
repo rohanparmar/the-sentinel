@@ -25,6 +25,7 @@ export function availableActions(w) {
 export function actionString(p){return p.operation==='done'?'done':`${p.operation}(track ${['put','dispense'].includes(p.operation)?p.destination_track??p.target_track:p.target_track})`;}
 export function execute(w,p,permit,{unguarded=false}={}){
  if(!unguarded&&(!permit||permit.decision!=='AUTHORIZE'||permit.bound_to?.scene_rev!==w.scene_rev||permit.bound_to?.track!==p.target_track||permit.bound_to?.operation!==p.operation||permit.bound_to?.step_id!==p.step_id||permit.bound_to?.destination_track!==(p.destination_track??null)||permit.bound_to?.session_id!==w.session_id||!permit.permit_id||w.used_permits.has(permit.permit_id)))throw Error('No matching current authorization');
+ if(['put','dispense'].includes(p.operation)&&(!w.holding||p.target_track!==w.holding))throw Error('Target must be the held object');
  if(!availableActions(w).includes(actionString(p)))throw Error('Action is not available');
  if(!unguarded)w.used_permits.add(permit.permit_id);
  const o=at(w,p.target_track), dest=at(w,p.destination_track??p.target_track),held=at(w,w.holding);const events=[];
