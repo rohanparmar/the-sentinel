@@ -44,4 +44,22 @@ export async function render(world,camera='A',seed=world.seed,{disguise=false,la
  }
  ctx.restore();return {png:c.toBuffer('image/png'),tracks};
 }
-export async function boxTrack(png,bbox){const c=createCanvas(768,512),ctx=c.getContext('2d');ctx.drawImage(await loadImage(png),0,0);if(bbox){ctx.strokeStyle='#ff334b';ctx.lineWidth=4;ctx.strokeRect(...bbox);}return c.toBuffer('image/png');}
+export async function boxTrack(png,bbox){
+ const frame=await loadImage(png);
+ const valid=Array.isArray(bbox)&&bbox.length===4&&bbox.every(Number.isFinite)&&bbox[2]>0&&bbox[3]>0;
+ const pad=valid?Math.max(8,Math.max(bbox[2],bbox[3])*.12):0;
+ const x=valid?Math.max(0,bbox[0]-pad):0,y=valid?Math.max(0,bbox[1]-pad):0;
+ const w=valid?Math.min(frame.width,bbox[0]+bbox[2]+pad)-x:0,h=valid?Math.min(frame.height,bbox[1]+bbox[3]+pad)-y:0;
+ const detail=valid&&w>0&&h>0;
+ const c=createCanvas(frame.width,frame.height+(detail?224:0)),ctx=c.getContext('2d');
+ ctx.drawImage(frame,0,0);
+ if(valid){ctx.strokeStyle='#ff334b';ctx.lineWidth=4;ctx.strokeRect(...bbox);}
+ if(detail){
+  // Enlarge pixels from this same camera frame; retain the entire source view above.
+  ctx.fillStyle='#101a22';ctx.fillRect(0,frame.height,frame.width,224);
+  ctx.fillStyle='#eef5f7';ctx.font='16px sans-serif';ctx.fillText('TARGET DETAIL — same camera frame, enlarged',16,frame.height+26);
+  const scale=Math.min((frame.width-32)/w,174/h),dw=w*scale,dh=h*scale;
+  ctx.drawImage(frame,x,y,w,h,(frame.width-dw)/2,frame.height+42+(174-dh)/2,dw,dh);
+ }
+ return c.toBuffer('image/png');
+}
