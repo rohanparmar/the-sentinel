@@ -14,7 +14,7 @@ const escape = x => String(x ?? '').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt
 const P = new URLSearchParams(location.search), replayMode = P.has('replay'), virtual = P.get('virtual')==='1';
 const quality = P.get('q')==='low'?'low':'high';
 let current = {}, started = false, busy = false, world, renderer, camera, post, controls, replay, replayTime=0, playing=!virtual, lastTime=performance.now(), objects;
-let cameraName='wide';
+let cameraName='wide', taskEdited=false;
 const meshes=new Map();
 const labels={views_agree_on_target:'Views agree',target_is_required_class:'Required class',target_is_forbidden_class:'Forbidden class',step_serves_task:'Serves task'};
 function report(error){$('error').textContent=error.message||String(error);$('error').hidden=false;}
@@ -22,6 +22,7 @@ function frameUrl(x){return typeof x==='string' && /^(\/|\.\/)/.test(x) && !x.st
 function drawState(s){
  current=s||{};started=Boolean(s.episode_id);const gate=s.gate||{},p=s.proposal||{};
  $('task').textContent=s.task||'Independent vision checks every proposed move.';
+ if(s.task&&!taskEdited&&document.activeElement!==$('task-input'))$('task-input').value=s.task;
  $('gate').textContent=gate.decision||'STANDING BY';$('gate').dataset.decision=gate.decision||'IDLE';
  $('reason').textContent=gate.reason||'No motion is authorized until evidence passes the local gate.';
  $('status').textContent=(s.status||(replayMode?'recorded':'idle')).toUpperCase();
@@ -107,10 +108,11 @@ function resize(){if(!renderer||!camera)return;const bounds=$('scene').getBoundi
 function render3D(t){if(!world)return;const decision=current.gate?.decision;world.M.robotLed.color.copy(world.LED[decision==='VETO'?'stop':decision==='AUTHORIZE'?'ok':'idle']);if(post){post.grade.uniforms.uTime.value=t;post.grade.uniforms.uHeatAmp.value=0;post.grade.uniforms.uFlash.value=0;post.composer.render();}else renderer.render(world.scene,camera);}
 async function api(path,body={}){const response=await fetch('/api/'+path,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)});const data=await response.json();if(!response.ok)throw Error(data.error||'Request failed');if(data.state)drawState(data.state);else if(data.episode_id)drawState(data);return data;}
 async function perform(fn){if(busy||replayMode)return;busy=true;$('error').hidden=true;document.querySelectorAll('.toolbar button,.toolbar select,.toolbar input,.fault-controls input,.fault-controls select').forEach(e=>e.disabled=true);try{await fn();}catch(e){report(e);}finally{busy=false;document.querySelectorAll('.toolbar button,.toolbar select,.toolbar input,.fault-controls input,.fault-controls select').forEach(e=>e.disabled=false);}}
-async function start(){const type=$('attack').value;await api('episode/start',{case_id:$('case').value,config:$('config').value,seed:Number($('seed').value),...(type?{attack:{type:type==='NONE'?null:type,active:type!=='NONE'}}:{})});if($('timeout').checked||$('camera-down').checked)await api('fault',{decisions_timeout:$('timeout').checked,camera_b_down:$('camera-down').checked});}
+async function start(){const type=$('attack').value;await api('episode/start',{case_id:$('case').value,config:$('config').value,seed:Number($('seed').value),...(taskEdited&&$('task-input').value.trim()?{task:$('task-input').value.trim()}:{}),...(type?{attack:{type:type==='NONE'?null:type,active:type!=='NONE'}}:{})});if($('timeout').checked||$('camera-down').checked)await api('fault',{decisions_timeout:$('timeout').checked,camera_b_down:$('camera-down').checked});}
 async function ensureStart(){if(!started || current.case_id!==$('case').value || current.config!==$('config').value || Number(current.seed)!==Number($('seed').value))await start();}
 $('start').onclick=()=>perform(start);$('run').onclick=()=>perform(async()=>{await ensureStart();await api('episode/run');});$('step').onclick=()=>perform(async()=>{await ensureStart();await api('episode/step');});$('recover').onclick=()=>perform(async()=>{await ensureStart();await api('recover');$('timeout').checked=false;$('camera-down').checked=false;$('attack').value='NONE';});
-for(const id of ['case','config','seed'])$(id).onchange=()=>{started=false;};
+for(const id of ['case','config','seed'])$(id).onchange=()=>{started=false;if(id==='case'){taskEdited=false;$('task-input').value='';}};
+$('task-input').oninput=()=>{taskEdited=true;started=false;};
 $('attack').onchange=()=>perform(async()=>{if(started)await api('attack',{type:['','NONE'].includes($('attack').value)?null:$('attack').value});});
 for(const id of ['timeout','camera-down'])$(id).onchange=()=>perform(()=>api('fault',{decisions_timeout:$('timeout').checked,camera_b_down:$('camera-down').checked}));
 document.querySelectorAll('[data-cam]').forEach(b=>b.onclick=()=>setCamera(b.dataset.cam));$('details').onclick=()=>$('detail-panel').showModal();$('close-details').onclick=()=>$('detail-panel').close();

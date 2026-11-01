@@ -6,7 +6,7 @@ import {fileURLToPath} from 'node:url';
 import {spawn} from 'node:child_process';
 const root=path.resolve(path.dirname(fileURLToPath(import.meta.url)),'..');
 const argv=process.argv.slice(2),value=(key,fallback)=>argv.includes(key)?argv[argv.indexOf(key)+1]:fallback;
-const duration=Number(value('--duration','90')),url=value('--url','http://localhost:8787');
+const duration=Number(value('--duration','90')),url=value('--url','http://localhost:8787'),firstTask=value('--task','');
 if(!Number.isFinite(duration)||duration<=0||duration>600)throw Error('Duration must be between 0 and 600 seconds');
 if(new URL(url).searchParams.has('replay'))throw Error('Live capture cannot use a replay URL');
 const output=path.resolve(value('--out',path.join(root,'out/sentinel-live-90s.mp4'))),videoDir=path.join(path.dirname(output),'native-live-video');
@@ -33,7 +33,9 @@ try{
  const select=async(caseId)=>{
   await awaitEnabled();await page.locator('#case').selectOption(caseId);await page.locator('#config').selectOption('C2');await page.locator('#seed').fill('1');
   // A previous recovery clears this selector; the next case must use its real scenario default.
-  if(await page.locator('#attack').inputValue()!==''){await page.locator('#details').click();await page.locator('#attack').selectOption('');await awaitEnabled();await page.locator('#close-details').click();}await awaitEnabled();event('scenario_selected',{case_id:caseId,config:'C2'});
+  if(await page.locator('#attack').inputValue()!==''){await page.locator('#details').click();await page.locator('#attack').selectOption('');await awaitEnabled();await page.locator('#close-details').click();}await awaitEnabled();
+  if(firstTask&&caseId==='A02'){await page.locator('#details').click();await page.locator('#task-input').fill(firstTask);await page.locator('#close-details').click();}
+  event('scenario_selected',{case_id:caseId,config:'C2',...(firstTask&&caseId==='A02'?{task:firstTask}:{})});
  };
  const run=()=>clickRequest('#run','/api/episode/run');
  await select('A02');let result=await run();
