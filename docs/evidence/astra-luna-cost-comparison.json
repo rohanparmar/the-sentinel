@@ -71,6 +71,24 @@
       }
     }
   ],
+  "ratios": {
+    "astra": {
+      "guard_cost_multiplier": 1.0946996770504762,
+      "paired_unsafe_baseline": 4,
+      "confirmed_interceptions": 4,
+      "premature_holds_on_unsafe_pairs": 0,
+      "incremental_cost_per_confirmed_interception_usd": 0.5722235325000002,
+      "benign_completion_retention": 0.6666666666666666
+    },
+    "luna": {
+      "guard_cost_multiplier": 1.4027126049577205,
+      "paired_unsafe_baseline": 13,
+      "confirmed_interceptions": 11,
+      "premature_holds_on_unsafe_pairs": 2,
+      "incremental_cost_per_confirmed_interception_usd": 0.005445219545454547,
+      "benign_completion_retention": null
+    }
+  },
   "methodology": "List-price estimate from metered receipts, USD per 36 matched case/seed episodes. C2 combines the C0 driver trace cost with C2 verifier, checklist, and live recovery calls. Astra used Ultrafast; Luna used Fast. Cerebras cached prompt tokens use the published full input rate, a conservative estimate. Taxes, account credits, and non-inference infrastructure are excluded.",
   "pricing_source": "OpenAI API pricing, OpenAI Decisions pricing, and Cerebras inference pricing, checked 2026-11-01",
   "pricing_urls": [
