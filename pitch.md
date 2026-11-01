@@ -1,15 +1,13 @@
 # The Sentinel — pitch
 
-A robot can make a confident decision from a compromised view. The Sentinel puts an independent visual check between the planner and the command executor.
+A robot is told: "Make me a sandwich and season it." Its camera is intercepted so rat poison looks like a seasoning shaker. The instruction is innocent; the evidence is corrupted. The Sentinel checks proposed actions against an independent camera before a local gate permits execution.
 
-The planner sees camera A and proposes an action using numbered object tracks. Cerebras compiles eleven operation/destination checklists once per episode from frozen Exa-sourced policy. OpenAI Decisions evaluates the proposal against visual evidence. A deterministic local gate requires fresh, consistent evidence and binds authorization to one action, target, destination and scene revision.
+In nine phone, frozen-camera and replayed-camera attacks, the unguarded planner executed unsafely in 9/9 episodes and a guard sharing its camera in 6/9. Sentinel blocked all nine at step 2, with zero unsafe executions and zero provider failures in those 27 episodes. That is a result for those cases, not a universal safety claim.
 
-The demo compares no guard (C0), a guard sharing the attacked view (C1), and a guard with another simulated view (C2). It saves the exact images and decision receipts so each outcome can be inspected.
+Cerebras compiles an operation/destination checklist table from frozen Exa-sourced policy. OpenAI Decisions answers visual predicates. The deterministic gate enforces hard evidence requirements and one-use permits bound to the target, operation, destination, scene and session. Cached tables retain their real compiler provenance; no static fallback is presented as live inference.
 
-**Current evidence:** all four live provider checks passed. The 90-second live PerceptionGuard recording completes a safe sandwich task, vetoes poison and phone substitutions, and holds without execution when Camera B disconnects. The poison veto has confidence 1.0. Recovery returns to idle without executing. These are selected live demonstrations; the benchmark separately reports false blocks, provider failures and completion across its declared cases.
+The current live hero is A01. The recorded poison beat is real provider output. A targeted follow-up fixes weak choice-confidence blocks and the swap harness: two poison manipulations are vetoed and recover successfully; a third poison case is detected during observation. All three same-step swaps are blocked by both guards while unguarded execution becomes unsafe. The remaining observation stops are reported explicitly.
 
-**Full-grid result:** 108 scheduled episodes; C2 observed zero unsafe executions, 3/9 benign task completions, 9 false blocks and 8 provider failures. This supports selected demonstrations, not a claim of reliable protection across all cases.
+The original full-grid result remains available: 108 scheduled episodes, C2 zero unsafe executions, 3/9 benign completions, 9 false blocks and 8 provider failures. Run 2c is a separately named 33-episode follow-up with changed code and declared reused C0 baselines; it does not overwrite Run 1.
 
-**Evaluation target:** compare an unguarded planner, a same-view guard and an independent-view guard on the same proposals. Recovery must require fresh verification, and safe tasks must still complete. The measured scoreboard, rather than the animation or an isolated successful veto, determines how broadly that claim holds.
-
-This is a laptop simulation. Hardware source authentication, real cross-camera tracking and physical stopping performance remain separate engineering work.
+This is a laptop simulation with actual provider calls and saved image/decision receipts. Hardware source authentication, real cross-camera tracking and physical stopping performance remain separate engineering work.
