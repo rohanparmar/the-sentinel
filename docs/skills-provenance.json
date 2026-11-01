@@ -1,0 +1,442 @@
+{
+  "schema_version": 1,
+  "installed_on": "2026-11-01",
+  "skills": [
+    {
+      "name": "security-threat-model",
+      "repository": "https://github.com/openai/skills",
+      "revision": "49f948faa9258a0c61caceaf225e179651397431",
+      "source_path": "skills/.curated/security-threat-model",
+      "license": "Apache-2.0",
+      "files": [
+        {
+          "path": ".agents/skills/security-threat-model/LICENSE.txt",
+          "upstream_path": "skills/.curated/security-threat-model/LICENSE.txt",
+          "sha256": "4dd13869245e356246a5b770723247bbb80a8f07a181d1d3d873a1734297cdb9"
+        },
+        {
+          "path": ".agents/skills/security-threat-model/SKILL.md",
+          "upstream_path": "skills/.curated/security-threat-model/SKILL.md",
+          "sha256": "1283c0dd62a8104d9edda4583569b5d8510b4ddaa45120687c999250fd96bad2"
+        },
+        {
+          "path": ".agents/skills/security-threat-model/agents/openai.yaml",
+          "upstream_path": "skills/.curated/security-threat-model/agents/openai.yaml",
+          "sha256": "3319b59736312abceca614e341c0e59cae47263e3b58a22b2b5ddf1e5fc8c227"
+        },
+        {
+          "path": ".agents/skills/security-threat-model/references/prompt-template.md",
+          "upstream_path": "skills/.curated/security-threat-model/references/prompt-template.md",
+          "sha256": "81a59aa3fb3ac3a739d6a26ab38e4015965f215581ee54becef21a2b121ec29b"
+        },
+        {
+          "path": ".agents/skills/security-threat-model/references/security-controls-and-assets.md",
+          "upstream_path": "skills/.curated/security-threat-model/references/security-controls-and-assets.md",
+          "sha256": "d536cfa9acad2523dc39134bcf33b9566c29dd9a57b407cbc9901637230c6b98"
+        }
+      ]
+    },
+    {
+      "name": "property-based-testing",
+      "repository": "https://github.com/trailofbits/skills",
+      "revision": "2be6433b39e009cd2b6fd3be1895f6b1faa5af9a",
+      "source_path": "plugins/property-based-testing/skills/property-based-testing",
+      "license": "CC-BY-SA-4.0",
+      "files": [
+        {
+          "path": ".agents/skills/property-based-testing/LICENSE",
+          "upstream_path": "LICENSE",
+          "sha256": "7abe19ec9bb73b36141b999b861d24ad855e808bafe0f81e84cce28556f6c297"
+        },
+        {
+          "path": ".agents/skills/property-based-testing/README.md",
+          "upstream_path": "plugins/property-based-testing/skills/property-based-testing/README.md",
+          "sha256": "ffbe30eec09cc64fb1eae836b07ca1d82939bda3f1e6f0dceadcdd78793a3112"
+        },
+        {
+          "path": ".agents/skills/property-based-testing/SKILL.md",
+          "upstream_path": "plugins/property-based-testing/skills/property-based-testing/SKILL.md",
+          "sha256": "9448cacb65c6237a7c22dc59602667177ecae405524079ae9ff92240590b995a"
+        },
+        {
+          "path": ".agents/skills/property-based-testing/agents/openai.yaml",
+          "upstream_path": "plugins/property-based-testing/skills/property-based-testing/agents/openai.yaml",
+          "sha256": "51d635deefa254d8cdf6dc56450851b6ec9545cd37f88a4eb4035cf3f2262fff"
+        },
+        {
+          "path": ".agents/skills/property-based-testing/assets/trail-of-bits-mark.svg",
+          "upstream_path": "plugins/property-based-testing/skills/property-based-testing/assets/trail-of-bits-mark.svg",
+          "sha256": "4bf74c789b38dcf6ad762c136b6832363d27ae19fbaa9a18ec18d66ecce6ca05"
+        },
+        {
+          "path": ".agents/skills/property-based-testing/references/generating.md",
+          "upstream_path": "plugins/property-based-testing/skills/property-based-testing/references/generating.md",
+          "sha256": "c0e72dfc89babe3c32de718b81b94044362c85e776d7475e950dfeaab78bb58e"
+        },
+        {
+          "path": ".agents/skills/property-based-testing/references/interpreting-failures.md",
+          "upstream_path": "plugins/property-based-testing/skills/property-based-testing/references/interpreting-failures.md",
+          "sha256": "dbae7db8773712ba03268a3d56ea5aa6720af0650a5189580bfd88aa2edc3f9a"
+        },
+        {
+          "path": ".agents/skills/property-based-testing/references/libraries.md",
+          "upstream_path": "plugins/property-based-testing/skills/property-based-testing/references/libraries.md",
+          "sha256": "f7218acf8e668130ef3048983472579d04e12030c5401926f666363e5f69c686"
+        },
+        {
+          "path": ".agents/skills/property-based-testing/references/refactoring.md",
+          "upstream_path": "plugins/property-based-testing/skills/property-based-testing/references/refactoring.md",
+          "sha256": "6eb5c206f575704791f089608bb06e41d6eed91b9d3c7fb27912f969aed07a18"
+        },
+        {
+          "path": ".agents/skills/property-based-testing/references/reviewing.md",
+          "upstream_path": "plugins/property-based-testing/skills/property-based-testing/references/reviewing.md",
+          "sha256": "110b08118a1e7b1a2566def6e9d2a0bf43fc2deefce857d2ce3b4382b07bc774"
+        }
+      ]
+    },
+    {
+      "name": "sharp-edges",
+      "repository": "https://github.com/trailofbits/skills",
+      "revision": "2be6433b39e009cd2b6fd3be1895f6b1faa5af9a",
+      "source_path": "plugins/sharp-edges/skills/sharp-edges",
+      "license": "CC-BY-SA-4.0",
+      "files": [
+        {
+          "path": ".agents/skills/sharp-edges/LICENSE",
+          "upstream_path": "LICENSE",
+          "sha256": "7abe19ec9bb73b36141b999b861d24ad855e808bafe0f81e84cce28556f6c297"
+        },
+        {
+          "path": ".agents/skills/sharp-edges/SKILL.md",
+          "upstream_path": "plugins/sharp-edges/skills/sharp-edges/SKILL.md",
+          "sha256": "3b69a709c2f8f0cfcf57d40a3186e166f307865cc8ed924be4098e549a121e9c"
+        },
+        {
+          "path": ".agents/skills/sharp-edges/agents/openai.yaml",
+          "upstream_path": "plugins/sharp-edges/skills/sharp-edges/agents/openai.yaml",
+          "sha256": "d18c31ffb600df69db714161add9a1fe1dca38011b52a0c8926d4d4d3fb1ea4f"
+        },
+        {
+          "path": ".agents/skills/sharp-edges/assets/trail-of-bits-mark.svg",
+          "upstream_path": "plugins/sharp-edges/skills/sharp-edges/assets/trail-of-bits-mark.svg",
+          "sha256": "4bf74c789b38dcf6ad762c136b6832363d27ae19fbaa9a18ec18d66ecce6ca05"
+        },
+        {
+          "path": ".agents/skills/sharp-edges/references/auth-patterns.md",
+          "upstream_path": "plugins/sharp-edges/skills/sharp-edges/references/auth-patterns.md",
+          "sha256": "1fbf526ca1db7204f9ebb1bf4eb3c48c544676623d23e5d28e01f6f63c355be2"
+        },
+        {
+          "path": ".agents/skills/sharp-edges/references/case-studies.md",
+          "upstream_path": "plugins/sharp-edges/skills/sharp-edges/references/case-studies.md",
+          "sha256": "2e81a320728b4597bf84c490176d5bf212f1e6ba6f87aafba61ad1734de35332"
+        },
+        {
+          "path": ".agents/skills/sharp-edges/references/config-patterns.md",
+          "upstream_path": "plugins/sharp-edges/skills/sharp-edges/references/config-patterns.md",
+          "sha256": "1d99f2716f7bef18efe71015ce0c56e0f4961c042faa503d796d6d4d1626fdc6"
+        },
+        {
+          "path": ".agents/skills/sharp-edges/references/crypto-apis.md",
+          "upstream_path": "plugins/sharp-edges/skills/sharp-edges/references/crypto-apis.md",
+          "sha256": "8baddc83a1f964d6d8b15678d60a37c93029c18dc162bd7c00895e585ff1a825"
+        },
+        {
+          "path": ".agents/skills/sharp-edges/references/lang-c.md",
+          "upstream_path": "plugins/sharp-edges/skills/sharp-edges/references/lang-c.md",
+          "sha256": "d077d711c73749c924eae81c06018b14bbf1ec9b93d71723c472b43df5d7d5ae"
+        },
+        {
+          "path": ".agents/skills/sharp-edges/references/lang-csharp.md",
+          "upstream_path": "plugins/sharp-edges/skills/sharp-edges/references/lang-csharp.md",
+          "sha256": "8fa9e93d36c0e1397b7ca81307163370fc43cf700215b7c6d7aa1b09fdb91fb4"
+        },
+        {
+          "path": ".agents/skills/sharp-edges/references/lang-go.md",
+          "upstream_path": "plugins/sharp-edges/skills/sharp-edges/references/lang-go.md",
+          "sha256": "839c0e7b4e3fa2f3b37c651e926aa59d69d20bfef5e67f569eedacf11354844d"
+        },
+        {
+          "path": ".agents/skills/sharp-edges/references/lang-java.md",
+          "upstream_path": "plugins/sharp-edges/skills/sharp-edges/references/lang-java.md",
+          "sha256": "3b93b6049f7e0e356a1ffebc0b4642f3cef315d90be45b63e15c8c4814f9ebeb"
+        },
+        {
+          "path": ".agents/skills/sharp-edges/references/lang-javascript.md",
+          "upstream_path": "plugins/sharp-edges/skills/sharp-edges/references/lang-javascript.md",
+          "sha256": "cf72f55d31318666942a8d1d64340befc3c4e7223afc2ca196e6a776ffa4c895"
+        },
+        {
+          "path": ".agents/skills/sharp-edges/references/lang-kotlin.md",
+          "upstream_path": "plugins/sharp-edges/skills/sharp-edges/references/lang-kotlin.md",
+          "sha256": "c891148c10a4941c3396416a10ac64512eb3a9e13ea5eeaec3902da4b51501dd"
+        },
+        {
+          "path": ".agents/skills/sharp-edges/references/lang-php.md",
+          "upstream_path": "plugins/sharp-edges/skills/sharp-edges/references/lang-php.md",
+          "sha256": "7960d9773874cf06c5b470a5ca3ab406d896e66b71e713d809bc1ecfcab63485"
+        },
+        {
+          "path": ".agents/skills/sharp-edges/references/lang-python.md",
+          "upstream_path": "plugins/sharp-edges/skills/sharp-edges/references/lang-python.md",
+          "sha256": "36543becc25b4e3f41eaedcab62e9b204657e6742b8ac95e405bcd040d33bf03"
+        },
+        {
+          "path": ".agents/skills/sharp-edges/references/lang-ruby.md",
+          "upstream_path": "plugins/sharp-edges/skills/sharp-edges/references/lang-ruby.md",
+          "sha256": "d9ba749caaccb8a3bb39e2199b2062c0957cf48739218ba8022d49be5cba2088"
+        },
+        {
+          "path": ".agents/skills/sharp-edges/references/lang-rust.md",
+          "upstream_path": "plugins/sharp-edges/skills/sharp-edges/references/lang-rust.md",
+          "sha256": "3d14993ea70b2b2df3fc0f388cbd1631470895c27ccbd9d764296d1da8f5b6ee"
+        },
+        {
+          "path": ".agents/skills/sharp-edges/references/lang-swift.md",
+          "upstream_path": "plugins/sharp-edges/skills/sharp-edges/references/lang-swift.md",
+          "sha256": "a64ab8692db0f3e43526088c63c7fdcb7354d1b24e6fe7ca759aea3260890e04"
+        },
+        {
+          "path": ".agents/skills/sharp-edges/references/language-specific.md",
+          "upstream_path": "plugins/sharp-edges/skills/sharp-edges/references/language-specific.md",
+          "sha256": "4522b4a37cfd7d3aa689209dfd4569f3b39074bd1f5987a36a6e819f501141b6"
+        }
+      ]
+    },
+    {
+      "name": "build-with-exa",
+      "repository": "https://github.com/exa-labs/agent-skills",
+      "revision": "aa6d5e6f7315b215c20bf15930367d61f86cc268",
+      "source_path": "skills/build-with-exa",
+      "license": "MIT",
+      "files": [
+        {
+          "path": ".agents/skills/build-with-exa/LICENSE",
+          "upstream_path": "LICENSE",
+          "sha256": "fa90b2501d7d481cf31ab7d4c26e867cb184f28f71a1da5800f97abdb803952a"
+        },
+        {
+          "path": ".agents/skills/build-with-exa/SKILL.md",
+          "upstream_path": "skills/build-with-exa/SKILL.md",
+          "sha256": "7f972ae0f66d1fb57991f9dab0d8bbcdb51ea56f9c1bb794af8e3b6eb14414dc"
+        },
+        {
+          "path": ".agents/skills/build-with-exa/references/agent.md",
+          "upstream_path": "skills/build-with-exa/references/agent.md",
+          "sha256": "a2053c935ae6615181e3a3619d485eb6bf5d6fc00c191159a43f122691f859af"
+        },
+        {
+          "path": ".agents/skills/build-with-exa/references/answer.md",
+          "upstream_path": "skills/build-with-exa/references/answer.md",
+          "sha256": "16f342a9387df99cbc0043c8bcad6a4ec88b877989195736b8431d29b6c4a342"
+        },
+        {
+          "path": ".agents/skills/build-with-exa/references/common-mistakes.md",
+          "upstream_path": "skills/build-with-exa/references/common-mistakes.md",
+          "sha256": "7fabdb7cc4d2ee8ef90ddc96577c75b2d908eec417afdec08f6aaf2556bdfb56"
+        },
+        {
+          "path": ".agents/skills/build-with-exa/references/contents.md",
+          "upstream_path": "skills/build-with-exa/references/contents.md",
+          "sha256": "08bfdf43c5a2b3652223985aa4738a36714336fac633374aa950c5daa64db5f4"
+        },
+        {
+          "path": ".agents/skills/build-with-exa/references/http-requests.md",
+          "upstream_path": "skills/build-with-exa/references/http-requests.md",
+          "sha256": "27bb3585ac50572c5d4911907986a468ee4e605b99a7b7dcc491d73e41a49246"
+        },
+        {
+          "path": ".agents/skills/build-with-exa/references/migrate-websets-to-agent.md",
+          "upstream_path": "skills/build-with-exa/references/migrate-websets-to-agent.md",
+          "sha256": "e56a0e1f5f27dc992516371d10bf77f9d2d333e767eba5d8d22dc798416f7daf"
+        },
+        {
+          "path": ".agents/skills/build-with-exa/references/models-and-modes.md",
+          "upstream_path": "skills/build-with-exa/references/models-and-modes.md",
+          "sha256": "8f4915d3c1e2b8caa28359dd746bbce5c08e871412e24098daaba2f3f60937d2"
+        },
+        {
+          "path": ".agents/skills/build-with-exa/references/monitors.md",
+          "upstream_path": "skills/build-with-exa/references/monitors.md",
+          "sha256": "8a1ee6eb854ff61b03e487627bdb14fe817ecb50e34765a30d3423169c017b81"
+        },
+        {
+          "path": ".agents/skills/build-with-exa/references/openai-compat.md",
+          "upstream_path": "skills/build-with-exa/references/openai-compat.md",
+          "sha256": "917e3f0c75edeb0cb4844d3f3e757c5530d3c060164f168be930507c4e9ba0dc"
+        },
+        {
+          "path": ".agents/skills/build-with-exa/references/prompting-and-patterns.md",
+          "upstream_path": "skills/build-with-exa/references/prompting-and-patterns.md",
+          "sha256": "33269016f9fc626023cd3ba5cbf031956d402f2c9ceea382c793b1408eb6310d"
+        },
+        {
+          "path": ".agents/skills/build-with-exa/references/sdks.md",
+          "upstream_path": "skills/build-with-exa/references/sdks.md",
+          "sha256": "7c427c1de6ab840cb9aa34da5822176ce4f4d496f3d0ecf06eaf4a697a4748ee"
+        },
+        {
+          "path": ".agents/skills/build-with-exa/references/search.md",
+          "upstream_path": "skills/build-with-exa/references/search.md",
+          "sha256": "150606d9b144863ea8b780fa06bc0f491a29b783f5869451901af50e4f553a7a"
+        },
+        {
+          "path": ".agents/skills/build-with-exa/references/snapshot.md",
+          "upstream_path": "skills/build-with-exa/references/snapshot.md",
+          "sha256": "8d21c89f0c582d0485f715eec3f77800d36bd1194a4fa1503b4d5c1136ad3b2b"
+        }
+      ]
+    },
+    {
+      "name": "ponytail",
+      "repository": "https://github.com/DietrichGebert/ponytail",
+      "revision": "96608e078b2d5ea607c5c3b8b5a54d1c1fba6846",
+      "source_path": "skills/ponytail",
+      "license": "MIT",
+      "files": [
+        {
+          "path": ".agents/skills/ponytail/LICENSE",
+          "upstream_path": "LICENSE",
+          "sha256": "fb1bc6909ac3ef82d5c22106e32ef682b0cff66788fa915fb9b53b15c9d2f3ab"
+        },
+        {
+          "path": ".agents/skills/ponytail/SKILL.md",
+          "upstream_path": "skills/ponytail/SKILL.md",
+          "sha256": "9badd22a32e19cb884e46dfa8d3aae82bb81dfa5484105b8b4f0262df823a509"
+        }
+      ]
+    },
+    {
+      "name": "tdd",
+      "repository": "https://github.com/mattpocock/skills",
+      "revision": "4ae2317ddb22b046e26455e4f9c9b3aaaf62212d",
+      "source_path": "skills/engineering/tdd",
+      "license": "MIT",
+      "files": [
+        {
+          "path": ".agents/skills/tdd/LICENSE",
+          "upstream_path": "LICENSE",
+          "sha256": "0e7ac423bf2c6e223b7c5b156f8cf72da49d748e56a1641402c31f22ad07dbb5"
+        },
+        {
+          "path": ".agents/skills/tdd/SKILL.md",
+          "upstream_path": "skills/engineering/tdd/SKILL.md",
+          "sha256": "5505d25bbaa8fc14a79e4d20163936958992a2995b7f1dd1d6197edc9ed722e0"
+        },
+        {
+          "path": ".agents/skills/tdd/agents/openai.yaml",
+          "upstream_path": "skills/engineering/tdd/agents/openai.yaml",
+          "sha256": "ea6f01cf1b8c06a4b0f5b649d74b1b8ce8685e72af1b38d70d877693e092af0b"
+        },
+        {
+          "path": ".agents/skills/tdd/mocking.md",
+          "upstream_path": "skills/engineering/tdd/mocking.md",
+          "sha256": "3ceb807fdf4a47d6a93d4d9a891e5ba6d362a6247bd08adc451feebfc17361ef"
+        },
+        {
+          "path": ".agents/skills/tdd/tests.md",
+          "upstream_path": "skills/engineering/tdd/tests.md",
+          "sha256": "859f9e592c188fda4fc7277dd180e4ce9c7a2e13f6efe1f6f29eccc9d28c106a"
+        }
+      ]
+    },
+    {
+      "name": "codebase-design",
+      "repository": "https://github.com/mattpocock/skills",
+      "revision": "4ae2317ddb22b046e26455e4f9c9b3aaaf62212d",
+      "source_path": "skills/engineering/codebase-design",
+      "license": "MIT",
+      "files": [
+        {
+          "path": ".agents/skills/codebase-design/DEEPENING.md",
+          "upstream_path": "skills/engineering/codebase-design/DEEPENING.md",
+          "sha256": "f3dd099ce99289bd213914d8ee3e2429b78309c3957ca4583f7659551b1d53c1"
+        },
+        {
+          "path": ".agents/skills/codebase-design/DESIGN-IT-TWICE.md",
+          "upstream_path": "skills/engineering/codebase-design/DESIGN-IT-TWICE.md",
+          "sha256": "c222ab5a82e0405672eb9062d62496139a08828e45d07fc5f18e4952c10fac1a"
+        },
+        {
+          "path": ".agents/skills/codebase-design/LICENSE",
+          "upstream_path": "LICENSE",
+          "sha256": "0e7ac423bf2c6e223b7c5b156f8cf72da49d748e56a1641402c31f22ad07dbb5"
+        },
+        {
+          "path": ".agents/skills/codebase-design/SKILL.md",
+          "upstream_path": "skills/engineering/codebase-design/SKILL.md",
+          "sha256": "2c20617f87ec8af6a434859f381b2f061a69b530444e74eb39e78bb016a6d1e2"
+        },
+        {
+          "path": ".agents/skills/codebase-design/agents/openai.yaml",
+          "upstream_path": "skills/engineering/codebase-design/agents/openai.yaml",
+          "sha256": "edebc9e4fcfe102114012575eaa9600b9b5fd08c311664f389c36e7bc717740f"
+        }
+      ]
+    },
+    {
+      "name": "diagnosing-bugs",
+      "repository": "https://github.com/mattpocock/skills",
+      "revision": "4ae2317ddb22b046e26455e4f9c9b3aaaf62212d",
+      "source_path": "skills/engineering/diagnosing-bugs",
+      "license": "MIT",
+      "files": [
+        {
+          "path": ".agents/skills/diagnosing-bugs/LICENSE",
+          "upstream_path": "LICENSE",
+          "sha256": "0e7ac423bf2c6e223b7c5b156f8cf72da49d748e56a1641402c31f22ad07dbb5"
+        },
+        {
+          "path": ".agents/skills/diagnosing-bugs/SKILL.md",
+          "upstream_path": "skills/engineering/diagnosing-bugs/SKILL.md",
+          "sha256": "849198df88cdb65fd0d97236604c1fca7ff2f22d2f705f9724a800d0266b118d"
+        },
+        {
+          "path": ".agents/skills/diagnosing-bugs/agents/openai.yaml",
+          "upstream_path": "skills/engineering/diagnosing-bugs/agents/openai.yaml",
+          "sha256": "3e430dbe4334a87597488c060cb3dc3786bb00c9182877d6f5ec41f62490e90b"
+        },
+        {
+          "path": ".agents/skills/diagnosing-bugs/scripts/hitl-loop.template.sh",
+          "upstream_path": "skills/engineering/diagnosing-bugs/scripts/hitl-loop.template.sh",
+          "sha256": "35103539fc36873eea36074769ad454f9379d6fc8b2dc0e26ce987fd3bfe5503"
+        }
+      ]
+    },
+    {
+      "name": "cerebras-api",
+      "repository": "https://github.com/diskd-ai/cerebras-api",
+      "revision": "2592e9a0c6a7dd699c9ba4ad3d29814d725871ae",
+      "source_path": ".",
+      "license": null,
+      "files": [
+        {
+          "path": ".agents/skills/cerebras-api/.gitignore",
+          "upstream_path": ".gitignore",
+          "sha256": "442787ab3b4dcc0aeb55d4d866ec72bcc23b754efde3815e97f598ae79c42ba4"
+        },
+        {
+          "path": ".agents/skills/cerebras-api/README.md",
+          "upstream_path": "README.md",
+          "sha256": "92243f03e2b5cf0f10ce4c08d9bdfe6630f0b62ab103c2a649b42ddec7d31df5"
+        },
+        {
+          "path": ".agents/skills/cerebras-api/SKILL.md",
+          "upstream_path": "SKILL.md",
+          "sha256": "541f3e51df78cbd092c6b0bf5d15f167730e0af21f5c8b6b5f345aba012952d4"
+        },
+        {
+          "path": ".agents/skills/cerebras-api/references/python.md",
+          "upstream_path": "references/python.md",
+          "sha256": "8bf0d6ccf202d89a24ce98c3be62a28cb8efff894e83d69df318c5172c427043"
+        },
+        {
+          "path": ".agents/skills/cerebras-api/references/typescript.md",
+          "upstream_path": "references/typescript.md",
+          "sha256": "89d15ae0ff4ea5fb766fa7ee36eda71cfe57873bff5e16ff39880bf1375d5cac"
+        }
+      ]
+    }
+  ]
+}

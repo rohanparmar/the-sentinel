@@ -1,4 +1,79 @@
+# OS and editor scratch files
 .DS_Store
+._*
+Thumbs.db
+*.swp
+*.swo
+*~
+.idea/
+*.code-workspace
+
+# Credentials and machine-local configuration. Commit placeholder examples only.
 .env
 .env.*
 !.env.example
+!.env.*.example
+!.env.template
+!.env.*.template
+/secrets/
+/.secrets/
+/.ssh/
+/certs/private/
+id_rsa
+id_ed25519
+
+# Python environments, bytecode, packaging, and tooling caches
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+.eggs/
+.pytest_cache/
+.hypothesis/
+.mypy_cache/
+.ruff_cache/
+.pytype/
+.tox/
+.nox/
+.coverage
+.coverage.*
+htmlcov/
+/coverage/
+/build/
+/dist/
+
+# Native / Rust builds and ROS 2 colcon output
+/target/
+/install/
+/log/
+/cmake-build-*/
+compile_commands.json
+
+# Optional JS tooling; dependency manifests and lockfiles stay tracked
+node_modules/
+.npm/
+.pnpm-store/
+
+# Local runs, captures, datasets, and weights can contain sensitive/large data.
+# Keep small, reviewed synthetic fixtures under tests/fixtures/ instead.
+/artifacts/
+/outputs/
+/runs/
+/logs/
+/captures/
+/rosbags/
+/data/raw/
+/data/recordings/
+/data/processed/
+/checkpoints/
+/models/weights/
+/wandb/
+/mlruns/
+/tmp/
+/temp/
+.ipynb_checkpoints/
+*.sock
+
+# Deliberately track .agents/skills/, .codex/ configuration, lockfiles,
+# dataset manifests, docs, and tests/fixtures/. Avoid blanket media/model ignores.

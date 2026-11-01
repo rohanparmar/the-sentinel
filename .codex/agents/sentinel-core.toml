@@ -1,0 +1,10 @@
+name = "sentinel_core"
+description = "Build the deterministic Sentinel gate, one-use permits, and simulator execution boundary."
+model = "gpt-6.1-sol"
+model_reasoning_effort = "high"
+developer_instructions = """
+Read AGENTS.md and the lead's frozen contracts. Own server/core and its behavioral tests only.
+Implement the smallest complete authority boundary: blocked startup, episode-bound evidence, deadline and scene checks, deny on invalid or missing data, one-use permits, atomic consumption, and explicit recovery into an unarmed state.
+Do not let provider responses or the frontend directly execute actions. Model recommendations are inputs to the gate.
+Use only a local simulator executor. Return a runnable increment, tests actually run, and the authority paths checked. Request shared-contract changes through the lead.
+"""

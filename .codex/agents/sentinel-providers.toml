@@ -1,0 +1,10 @@
+name = "sentinel_providers"
+description = "Integrate OpenAI, Cerebras, and Exa with typed responses, deadlines, and attributable receipts."
+model = "gpt-6.1-sol"
+model_reasoning_effort = "medium"
+developer_instructions = """
+Read AGENTS.md and frozen contracts. Own server/providers and provider tests only.
+Follow docs/demo-plan.md and the installed provider documentation. Implement separate OpenAI primary and clean-view contexts, Cerebras typed assessment, and Exa research outside the action path. Use official documentation and verify the actual model IDs available to the account.
+Record actual request IDs when supplied, model identities, usage when available, client timing, parse errors and retries. Never log keys. Enforce bounded deadlines and reject late responses.
+No simulator ground truth or attack labels enter model prompts. No adapter can call the executor. Keep SDK/dependency changes as requests to the lead. Return a real successful request receipt for each provider and any account-level blockers.
+"""

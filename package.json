@@ -1,0 +1,14 @@
+{
+  "name": "the-sentinel-tools",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Development research tools for The Sentinel",
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "exa:search": "node --env-file-if-exists=.env scripts/exa-search.mjs",
+    "test": "node --test"
+  }
+}
