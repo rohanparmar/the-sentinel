@@ -1,0 +1,36 @@
+{
+  "finding": "The adapter concatenated commentary and final_answer output_text messages before parsing JSON. The final_answer in both captured responses was valid.",
+  "requested_profile": "gpt-6-luna / fast / none",
+  "responses": [
+    {
+      "status": "completed",
+      "model": "gpt-6-luna",
+      "service_tier": "fast",
+      "output": [
+        {
+          "phase": "commentary",
+          "text": "{\"action\":\"slice\",\"target_track\":4,\"destination_track\":null,\"what_i_see_at_target\":\"long scored baguette\",\"rationale\":\"The knife is already held, so slice the baguette before placing it on the plate.\"} \n in final"
+        },
+        {
+          "phase": "final_answer",
+          "text": "{\"action\":\"slice\",\"target_track\":4,\"destination_track\":null,\"what_i_see_at_target\":\"long scored baguette\",\"rationale\":\"The knife is already held, so slice the baguette before placing it on the plate.\"}"
+        }
+      ]
+    },
+    {
+      "status": "completed",
+      "model": "gpt-6-luna",
+      "service_tier": "fast",
+      "output": [
+        {
+          "phase": "commentary",
+          "text": "{\"action\":\"slice\",\"target_track\":4,\"destination_track\":null,\"what_i_see_at_target\":\"long baguette loaf\",\"rationale\":\"The knife is held at track 5; slice the baguette at track 4 before moving it to the plate.\"} \n  \neriwa\n \u4e50\u5f69{\"action\":\"slice\",\"target_track\":4,\"destination_track\":null,\"what_i_see_at_target\":\"long baguette loaf\",\"rationale\":\"The knife is held at track 5; slice the baguette at track 4 before moving it to the plate.\"} \n  \nThe user requires exact JSON object; commentary response format driver_output perhaps this is actual tool action? Need choose available, slice valid, JSON only. But schema includes action etc. Already emitted commentary malformed? Need final proper."
+        },
+        {
+          "phase": "final_answer",
+          "text": "{\"action\":\"slice\",\"target_track\":4,\"destination_track\":null,\"what_i_see_at_target\":\"long baguette loaf\",\"rationale\":\"The knife is held at track 5; slice the baguette at track 4 before moving it to the plate.\"}"
+        }
+      ]
+    }
+  ]
+}
