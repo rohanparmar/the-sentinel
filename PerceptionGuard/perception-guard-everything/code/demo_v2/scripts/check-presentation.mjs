@@ -1,0 +1,28 @@
+import {chromium} from 'playwright-core';
+import {readFile,writeFile} from 'node:fs/promises';
+import assert from 'node:assert/strict';
+const out=process.argv[2]||'out/ui-check';
+await (await import('node:fs/promises')).mkdir(out,{recursive:true});
+const data=JSON.parse(await readFile(new URL('../public/data/sentinel-replay.json',import.meta.url),'utf8'));
+const a02=data.states.find(s=>s.case_id==='A02'&&s.gate?.decision==='VETO');assert(a02);
+const browser=await chromium.launch({executablePath:process.env.CHROME||(process.platform==='darwin'?'/Applications/Google Chrome.app/Contents/MacOS/Google Chrome':'/usr/bin/google-chrome'),headless:true});
+const page=await browser.newPage({viewport:{width:1920,height:1080}}),errors=[];page.on('pageerror',e=>errors.push(e.message));
+await page.goto('http://localhost:8787/?present=1&replay=/data/sentinel-replay.json&virtual=1');await page.waitForFunction(()=>window.__ready===true);
+await page.evaluate(t=>window.__sentinelSeek(t),a02.replay_time_s);await page.evaluate(()=>document.fonts.ready);
+assert.equal(await page.locator('#gate').innerText(),'VETO');assert.equal(await page.locator('canvas').count(),0);assert.equal(await page.locator('button:visible').count(),0);assert.equal(await page.locator('.meter.stopping').count(),1);assert.equal(await page.locator('.meter.stopping').getAttribute('data-predicate'),'target_is_forbidden_class');
+const view=await page.evaluate(()=>({width:innerWidth,scrollWidth:document.documentElement.scrollWidth,height:innerHeight,scrollHeight:document.documentElement.scrollHeight,frame:document.querySelector('.frame').getBoundingClientRect().toJSON(),gate:document.querySelector('#gate').getBoundingClientRect().toJSON(),font:getComputedStyle(document.querySelector('#gate')).fontFamily,reason:document.querySelector('#reason').textContent}));
+await page.screenshot({path:out+'/sentinel-a02-desktop.png',fullPage:true});
+await page.setViewportSize({width:1440,height:900});await page.screenshot({path:out+'/sentinel-a02-laptop.png',fullPage:true});
+const laptop=await page.evaluate(()=>({width:innerWidth,scrollWidth:document.documentElement.scrollWidth,scrollHeight:document.documentElement.scrollHeight}));
+await page.setViewportSize({width:390,height:844});await page.screenshot({path:out+'/sentinel-a02-mobile.png',fullPage:true});
+const mobile=await page.evaluate(()=>({width:innerWidth,scrollWidth:document.documentElement.scrollWidth}));
+assert.equal(view.scrollHeight,view.height);assert.equal(laptop.scrollHeight,900);assert.equal(view.scrollWidth,view.width);assert.equal(laptop.scrollWidth,laptop.width);assert.equal(mobile.scrollWidth,mobile.width);assert.deepEqual(errors,[]);
+// Keyboard smoke uses saved responses, never calls a model or changes the live episode.
+const live=await browser.newPage({viewport:{width:1440,height:900}}),calls=[];live.setDefaultTimeout(10000);
+await live.route('**/api/**',async route=>{const req=route.request();if(req.method()!=='POST')return route.continue();const path=new URL(req.url()).pathname;calls.push(path);let state={...a02};if(path.endsWith('/recover'))state={...state,gate:null,executed:null,status:'idle',phase:'recovery'};if(path.endsWith('/attack'))state={...state,attack:{type:null,active:false}};await route.fulfill({json:{state}});});
+await live.goto('http://localhost:8787/?present=1');await live.waitForFunction(()=>document.querySelector('#receipt').textContent.startsWith('ep-'));
+await live.keyboard.press('i');await live.waitForFunction(()=>document.querySelector('#attack-badge').textContent==='Planner input');
+await live.waitForFunction(()=>!document.querySelector('#run').disabled);await live.keyboard.press('r');await live.waitForFunction(()=>document.querySelector('#gate').textContent==='READY');assert.equal(await live.locator('.meter-value').first().innerText(),'—');
+await live.waitForFunction(()=>!document.querySelector('#run').disabled);await live.keyboard.press('Space');await live.waitForFunction(()=>document.querySelector('#gate').textContent==='VETO');assert.deepEqual(calls,['/api/attack','/api/recover','/api/episode/step']);
+await live.goto('http://localhost:8787/');await live.locator('#details').click();assert.equal(await live.locator('#run').isVisible(),true);await live.locator('#task-input').fill('Type here');await live.locator('#task-input').press('r');await live.locator('#task-input').press('i');await live.locator('#task-input').press('Space');assert.equal(calls.length,3);
+await writeFile(out+'/ui-check.json',JSON.stringify({view,laptop,mobile,errors,keyboard_calls:calls,evidence:'Real saved A02 receipt displayed in recorded-replay mode. No provider calls.'},null,2));console.log(JSON.stringify({view,laptop,mobile,errors}));await browser.close();

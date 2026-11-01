@@ -22,10 +22,10 @@ try{
  browser=await chromium.launch({executablePath:exe,args:['--use-angle=swiftshader','--enable-unsafe-swiftshader','--ignore-gpu-blocklist','--hide-scrollbars']});
  const page=await browser.newPage({viewport:{width:1920,height:1080},deviceScaleFactor:1});page.on('pageerror',error=>errors.push(error.message));
  const url=new URL(value('--url',`http://127.0.0.1:${server.address().port}/sentinel.html?replay=/data/sentinel-replay.json`));
- url.searchParams.set('virtual','1');url.searchParams.set('q','low');
+ url.searchParams.set('virtual','1');url.searchParams.set('present','1');url.searchParams.set('q','low');
  if(!url.searchParams.has('replay'))throw Error('Replay capture requires a labelled replay URL');
- await page.goto(url.href);await page.waitForFunction(()=>window.__ready===true,null,{timeout:120000});
- if(!await page.locator('#replay-ribbon').isVisible())throw Error('Recorded replay label is missing');
+ await page.goto(url.href);await page.waitForFunction(()=>window.__ready===true,null,{timeout:120000});await page.evaluate(()=>document.fonts.ready);
+ if(!/Recorded replay/i.test(await page.locator('#mode').innerText()))throw Error('Recorded replay label is missing');
  const timeline=await page.evaluate(()=>window.__sentinelTimeline);
  if(!timeline?.times?.length)throw Error('Exported receipt timeline is missing');
  const times=[...new Set([0,...timeline.times.filter(t=>Number.isFinite(t)&&t>0&&t<seconds)])].sort((a,b)=>a-b);

@@ -18,8 +18,8 @@ Use the timed video above for a guaranteed two-minute presentation. If the event
 
 ### Before the slot
 
-1. Open `http://localhost:8787/?record=1&q=low` at full screen. Choose **A01 · Phone disguised as lunch**, **C2 · Independent Sentinel**, seed **1**.
-2. In **Evidence & controls ↗**, leave the operator task empty, interception at **Use scenario default**, and both fault boxes unchecked. Close the panel.
+1. Open `http://localhost:8787/?present=1` full screen for the audience. Open `http://localhost:8787/` in a separate control window and click **Controls**. In that control window, choose **A01 · Phone disguised as lunch**, **C2 · Independent Sentinel**, seed **1**.
+2. In **Controls**, leave the operator task empty, interception at **Use scenario default**, and both fault boxes unchecked. Leave the control window open; it is not shown to the audience. All button cues below refer to that window.
 3. Click **New episode**. Wait for the checklist table to be ready. Do not click Run during setup. Confirm **STANDING BY** and no executed action.
 4. Preload the 120-second pitch video and the 50-second A01 evidence replay in separate local-player windows, both paused at the start. Mute both. Use the revised result card, not the older video's scoreboard.
 

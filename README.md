@@ -2,7 +2,9 @@
 
 **An independent safety layer between what a robot sees and what it is allowed to do.**
 
-![Truth, the robot's intercepted camera, and Sentinel's independent camera](docs/img/hero.png)
+![Sentinel presentation view showing a saved A02 poison-substitution veto](docs/img/hero.png)
+
+*Current presentation UI, displaying a saved A02 receipt. The camera frames are verifier inputs; the small truth thumbnail is evaluator-only.*
 
 A home robot is told **"Make me a sandwich and season it."** An attacker intercepts its camera feed and makes a rat-poison box look like a seasoning shaker. The instruction is innocent. The plan is reasonable. The action is lethal. The Sentinel verifies the *physical target* of every proposed action against evidence the attacker does not control, and a deterministic gate refuses to execute anything that has not been verified.
 
@@ -28,6 +30,8 @@ The current targeted report is [receipt-derived](results/summary.md); the full R
 ---
 
 ## Hackathon presentation
+
+The current live screen is a black, two-camera evidence view with Geist typography, receipt-derived reasons and threshold meters. Open `http://localhost:8787/?present=1` for a control-free presentation, and keep `/` open in a second window for controls. Space steps, R recovers, and I toggles the scenario interception; shortcuts ignore typing, modifiers and held keys. The truth thumbnail is evaluator-only, explicitly distinct from the model inputs. Previously recorded videos retain their original UI.
 
 Lead with A01: phone substitution, a blocked pick, and verified recovery. The [two-minute pitch and exact live-demo script](docs/hackathon/pitch-and-demo-script.md) include timestamped cues, fallback wording and claim boundaries. [Plain teleprompter text](docs/hackathon/pitch-teleprompter.txt).
 
