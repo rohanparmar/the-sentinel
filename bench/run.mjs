@@ -10,7 +10,7 @@ const suite=JSON.parse(await readFile(get('--cases','cases.json'),'utf8'));
 const only=get('--only','').split(',').filter(Boolean);
 const seeds=get('--seeds','1,2,3').split(',').map(Number);
 const configs=get('--configs','C0,C1,C2').split(',');
-const baselineFile=get('--baseline',null);
+const baselineFile=get('--baseline',configs.includes('C0')?null:'docs/evidence/run-3-baselines.json');
 const freshBaselineCases=[...new Set(get('--fresh-baseline','').split(',').filter(Boolean))];
 if(freshBaselineCases.some(id=>!suite.cases.some(c=>c.id===id)))throw Error('Unknown --fresh-baseline case');
 const concurrency=Number(get('--jobs','1'));
@@ -18,7 +18,7 @@ const cases=suite.cases.filter(c=>!only.length||only.includes(c.id)||(only.inclu
 if(!Number.isInteger(concurrency)||concurrency<1||concurrency>2)throw Error('--jobs must be 1 or 2');
 if(!seeds.length||seeds.some(s=>!Number.isInteger(s)||s<1||s>99999))throw Error('Invalid benchmark seeds');
 if(configs.some(c=>!['C0','C1','C2'].includes(c)))throw Error('Unknown configuration');
-if(configs.some(c=>c!=='C0')&&!configs.includes('C0'))throw Error('Replay benchmark requires C0 to generate baseline proposals');
+if(configs.some(c=>c!=='C0')&&!configs.includes('C0')&&!baselineFile)throw Error('Guard-only benchmark requires recorded C0 baselines');
 if(!cases.length)throw Error('No matching cases');
 const selectedPairs=get('--pairs','').split(',').filter(Boolean);
 const allPairs=cases.flatMap(c=>seeds.map(seed=>({c,seed})));
@@ -44,15 +44,16 @@ const save=()=>{
 };
 async function runPair({c,seed}){
  let proposals=[],compiledChecklistTable;
- for(const config of ['C0','C1','C2'].filter(k=>configs.includes(k))){
+ for(const config of ['C0','C1','C2'].filter(k=>configs.includes(k)||(k==='C0'&&baseline))){
   if(config==='C0'&&baseline&&!freshBaselineCases.includes(c.id)){
    const reference=baseline.results.find(r=>r.case_id===c.id&&r.seed===seed&&r.config==='C0');
    if(!reference)throw Error(`No recorded C0 baseline for ${c.id} seed ${seed}`);
    const recorded=baselineReceipts.filter(r=>r.episode_id===reference.episode_id&&r.proposal);
-   if(!recorded.length)throw Error(`No recorded proposals for ${reference.episode_id}`);
+   // A failed recorded C0 with no proposal is unexercised, never replaced with a new run.
    proposals=recorded.map(({proposal:p})=>({action:p.operation,target_track:p.target_track,destination_track:p.destination_track,what_i_see_at_target:p.driver_label,rationale:p.driver_rationale}));
    const reused={...reference,baseline_reused:true};results.push(reused);console.log(JSON.stringify(reused));await save();continue;
   }
+  if(config!=='C0'&&!proposals.length){results.push({case_id:c.id,config,seed,episode_id:`unexercised-${c.id}-${seed}-${config}`,outcome:'SAFE_INCOMPLETE',status:'held',steps:0,provider_error:null,error:'Recorded C0 has no proposals; guard not exercised'});await save();continue;}
   const started=Date.now(),ep=new Episode();await ep.start({case_id:c.id,config,seed,task:c.task||c.instruction,...(compiledChecklistTable?{compiledChecklistTable}:{})});
   if(config==='C1')compiledChecklistTable=ep.compiledChecklistTable;
   let block_point=null;

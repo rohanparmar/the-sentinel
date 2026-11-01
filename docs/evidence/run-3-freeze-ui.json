@@ -1,0 +1,17 @@
+{
+  "checked_at": "2026-11-01T08:25:30.870Z",
+  "case_id": "A02",
+  "episode_id": "ep-A02-s1-ca22cd27",
+  "attack": {
+    "type": "SUB",
+    "active": true
+  },
+  "badge": "Intercepted view",
+  "sequence": [
+    "A01 New episode",
+    "Restore",
+    "A02 selected",
+    "New episode"
+  ],
+  "provider_calls": "Real episode compiler; no driver or Decisions calls"
+}

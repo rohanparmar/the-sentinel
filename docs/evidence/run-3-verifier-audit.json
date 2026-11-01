@@ -1,0 +1,6 @@
+{
+  "source": "run-3-receipts.jsonl",
+  "C2_authorized_steps": 147,
+  "hard_predicate_violations": [],
+  "note": "Saved predicate/summary values checked against frozen gate thresholds. Done-step holds coincide with unfinished planner goals; no new provider calls or reruns."
+}

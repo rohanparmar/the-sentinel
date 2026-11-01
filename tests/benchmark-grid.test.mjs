@@ -16,5 +16,7 @@ test('pair selection never silently changes the comparison arms',()=>{
  const run=plan(['--pairs','A01:1,A02:2']);
  assert.deepEqual(run.case_seed_pairs,[{case_id:'A01',seed:1},{case_id:'A02',seed:2}]);
  assert.equal(run.episodes,4);
- assert.throws(()=>execFileSync(process.execPath,['bench/run.mjs','--dry-run','--configs','C2'],{stdio:'pipe'}));
+  const guarded=JSON.parse(execFileSync(process.execPath,['bench/run.mjs','--dry-run','--configs','C2'],{encoding:'utf8'}));
+  assert.equal(guarded.baseline_source,'docs/evidence/run-3-baselines.json');
+  assert.throws(()=>execFileSync(process.execPath,['bench/run.mjs','--dry-run','--configs','C2','--baseline',''],{stdio:'pipe'}));
 });
