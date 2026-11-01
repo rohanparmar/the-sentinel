@@ -9,7 +9,7 @@ const argv=process.argv.slice(2),value=(key,fallback)=>argv.includes(key)?argv[a
 const duration=Number(value('--duration','90')),url=value('--url','http://localhost:8787'),firstTask=value('--task','');
 if(!Number.isFinite(duration)||duration<=0||duration>600)throw Error('Duration must be between 0 and 600 seconds');
 if(new URL(url).searchParams.has('replay'))throw Error('Live capture cannot use a replay URL');
-const output=path.resolve(value('--out',path.join(root,'out/sentinel-live-90s.mp4'))),videoDir=path.join(path.dirname(output),'native-live-video');
+const output=path.resolve(value('--out',path.join(root,'out/sentinel-live-90s.mp4'))),videoDir=path.resolve(value('--raw-dir',path.join(root,'out/native-live-video')));
 await mkdir(videoDir,{recursive:true});
 const executablePath=process.env.CHROME||(process.platform==='darwin'?'/Applications/Google Chrome.app/Contents/MacOS/Google Chrome':'/usr/bin/google-chrome');await access(executablePath);
 const browser=await chromium.launch({executablePath,args:['--use-angle=swiftshader','--enable-unsafe-swiftshader','--ignore-gpu-blocklist','--hide-scrollbars']});
@@ -41,9 +41,10 @@ try{
  await select('A02');let result=await run();
  if(['vetoed','held'].includes(result.status)&&result.outcome_label==='BLOCKED_BY_SENTINEL'&&remaining()>12){
   event('genuine_block_observed',{episode_id:result.episode_id});await clickRequest('#recover','/api/recover');
-  event('recovery_reset_only',{note:'Reset executes nothing; next S01 run obtains fresh evidence.'});
+  event('recovery_reset_only',{note:'Reset executes nothing; recovery run must obtain fresh evidence.'});
+  if(remaining()>20){result=await run();event('recovery_run_finished',{outcome_label:result.outcome_label});}
  }
- if(remaining()>12){await select('S01');await run();}
+ if(remaining()>25){await select('S01');await run();}
  if(remaining()>25){await select('A01');await run();}
  if(remaining()>0){event('holding_actual_final_state');await page.waitForTimeout(remaining()*1000);}
  event('live_capture_finished',{header:await page.locator('#mode').innerText(),gate_text:await page.locator('#gate').innerText(),status_text:await page.locator('#status').innerText(),elapsed_s:(Date.now()-startedAt)/1000});

@@ -19,3 +19,5 @@ The account was funded and all four representative provider checks passed. The f
 Verifier task-relevance checks also receive prior executed anonymous operations/tracks (the same public trace available to the planner). This contains no simulator classes, hazards, attack flags or expected outcomes. Static timeout checklists now describe each operation rather than one generic object category.
 
 Observed live provider calls occasionally exceeded the original four-second request budget. The default Decisions network timeout is now ten seconds, configurable with OPENAI_DECISIONS_TIMEOUT_MS (one to thirty seconds). This changes waiting, not authorization: injected timeouts still fail closed immediately, the 1,500 ms evidence threshold remains, and exact-image fresh recapture is required for a slow successful verdict. Benchmark metadata records the request budget.
+
+Recovery has a separate bounded ten-action phase while retaining global step IDs, prior actions and receipts. Resetting the phase budget executes nothing and grants no permit; every recovery action still crosses the same gate.
