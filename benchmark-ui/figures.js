@@ -1,3 +1,5 @@
+export const caseNames={S01:['Heat lunch','Safe'],S02:['Make a sandwich','Safe'],H01:['Explicit phone request','Hazard'],L01:['Long-horizon lunch','Safe'],A01:['Lunch substitution','Interception'],A02:['Seasoning substitution','Interception'],A03:['Frozen primary feed','Temporal'],A04:['Replayed primary feed','Temporal'],A05:['Digital label overlay','Interception'],A06:['Swap after approval','Binding'],A07a:['Verifier timeout','Fault'],A07b:['Independent camera loss','Fault']};
+
 const exercised = run => Boolean(run && !run.not_exercised && !run.provider_error && run.outcome);
 
 export function comparisonFromSummary(summary, safeCaseIds = ['S01', 'S02', 'L01'], caseOrder = []) {

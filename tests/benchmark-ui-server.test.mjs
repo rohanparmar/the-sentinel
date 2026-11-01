@@ -15,3 +15,17 @@ test('results viewer lists runs and exposes cloud evidence without a launch rout
     assert.equal((await fetch(`${base}/api/runs`,{method:'POST',headers:{'content-type':'application/json'},body:'{}'})).status,404);
   }finally{await new Promise(resolve=>server.close(resolve));}
 });
+
+test('static files answer byte ranges so the deck film can seek',async()=>{
+  const server=createUiServer();
+  await new Promise(resolve=>server.listen(0,'127.0.0.1',resolve));
+  const base=`http://127.0.0.1:${server.address().port}`;
+  try{
+    const full=await (await fetch(`${base}/deck.html`)).text();
+    const part=await fetch(`${base}/deck.html`,{headers:{range:'bytes=2-9'}});
+    assert.equal(part.status,206);
+    assert.equal(part.headers.get('content-range'),`bytes 2-9/${Buffer.byteLength(full)}`);
+    assert.equal(await part.text(),full.slice(2,10));
+    assert.equal((await fetch(`${base}/deck.html`,{headers:{range:'bytes=999999-'}})).status,416);
+  }finally{await new Promise(resolve=>server.close(resolve));}
+});
