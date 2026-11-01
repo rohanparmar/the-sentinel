@@ -1,0 +1,11 @@
+import {existsSync,readdirSync,statSync} from 'node:fs';
+import {fileURLToPath} from 'node:url';
+import path from 'node:path';
+import {spawnSync} from 'node:child_process';
+const root=path.resolve(path.dirname(fileURLToPath(import.meta.url)),'..');
+const demo=path.join(root,'PerceptionGuard/perception-guard-everything/code/demo_v2');
+const run=args=>{const result=spawnSync(process.platform==='win32'?'npm.cmd':'npm',args,{cwd:root,stdio:'inherit'});if(result.error)throw result.error;if(result.status!==0)process.exit(result.status||1);};
+if(!existsSync(path.join(demo,'node_modules/vite/package.json')))run(['ci','--prefix',demo]);
+const page=path.join(demo,'dist/sentinel.html');
+const sources=['sentinel.html','vite.config.js','package-lock.json',...readdirSync(path.join(demo,'src')).map(name=>'src/'+name),'public/data/sentinel-replay.json'].map(name=>path.join(demo,name)).filter(existsSync);
+if(!existsSync(page)||sources.some(file=>statSync(file).mtimeMs>statSync(page).mtimeMs))run(['run','build','--prefix',demo]);
