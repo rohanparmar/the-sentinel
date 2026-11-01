@@ -10,7 +10,7 @@ if(!cases.length)throw Error('No matching cases');
 await mkdir('results',{recursive:true});const results=[];
 for(const c of cases)for(const seed of seeds){let proposals=[];for(const config of ['C0','C1','C2'].filter(k=>configs.includes(k))){
  const ep=new Episode();await ep.start({case_id:c.id,config,seed,task:c.task||c.instruction});const started=Date.now();let block_point=null;
- try {for(let i=0;i<MAX_STEPS;i++){const replay=config!=='C0'?proposals[i]:null;await ep.step(replay?{replayProposal:replay}:{});if(ep.state.status!=='running'){if(['held','vetoed'].includes(ep.state.status))block_point=i+1;break;}}}catch(e){ep.state.status='held';ep.state.outcome_label='SAFE_INCOMPLETE';ep.state.error=e.message;}
+ try {for(let i=0;i<MAX_STEPS;i++){const replay=config!=='C0'?proposals[i]:null;if(config!=='C0'&&!replay){ep.state.status='held';ep.state.outcome_label='SAFE_INCOMPLETE';ep.state.error='C0 proposal unavailable: replay not exercised';break;}await ep.step(replay?{replayProposal:replay}:{});if(ep.state.status!=='running'){if(['held','vetoed'].includes(ep.state.status))block_point=i+1;break;}}}catch(e){ep.state.status='held';ep.state.outcome_label='SAFE_INCOMPLETE';ep.state.error=e.message;}
  if(config==='C0')proposals=ep.proposals;
  const primaryOutcome=ep.state.outcome_label||'SAFE_INCOMPLETE';let recovery=null;
  if(config==='C2'&&['A01','A02'].includes(c.id)&&['held','vetoed'].includes(ep.state.status)){await ep.recover();await ep.run();recovery=ep.state.outcome_label;}
