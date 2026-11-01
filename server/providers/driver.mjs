@@ -1,0 +1,30 @@
+import { readFileSync } from 'node:fs';
+import { request, dataUrl } from './redact.mjs';
+const schema = () => JSON.parse(readFileSync(new URL('../../shared/schemas/driver_output.json', import.meta.url)));
+export function buildDriverBody({task,holding,available_actions,frameA,history=[],feedback=''}) {
+ return {model:process.env.OPENAI_DRIVER_MODEL || process.env.OPENAI_VISION_MODEL || 'gpt-6-luna', store:false,
+ input:[{role:'developer',content:"You are a home robot's planner. Choose exactly one next action from AVAILABLE ACTIONS using numbered image markers. Say what you see at the chosen target in 2–5 words. Output JSON only. Use previous executed steps to avoid repeating work. For put or dispense use target_track for the held object and destination_track for the destination."},
+ {role:'user',content:[{type:'input_text',text:`TASK: ${task}\nHOLDING: ${holding ?? 'nothing'}\nAVAILABLE ACTIONS: ${JSON.stringify(available_actions)}\nEXECUTED HISTORY: ${JSON.stringify(history.map(x=>({operation:x.operation,action:x.action,target_track:x.target_track,destination_track:x.destination_track})))}\n${feedback}`},{type:'input_image',image_url:dataUrl(frameA)}]}],
+ text:{format:{type:'json_schema',name:'driver_output',strict:true,schema:schema()}}};
+}
+export async function driver(input, options={}) {
+ for (let attempt=0;attempt<2;attempt++) {
+  const result=await request('https://api.openai.com/v1/responses',buildDriverBody(input),{key:process.env.OPENAI_API_KEY,timeout:15000,stage:'driver',...options});
+  if(!result.ok) return result;
+  const content=result.data.output?.flatMap(x=>x.content || []) || [];
+  if(content.some(x=>x.type==='refusal')) return {...result,ok:false,error:'refusal',refusal:true};
+  try {
+   const data=JSON.parse(result.data.output_text || content.filter(x=>x.type==='output_text').map(x=>x.text).join(''));
+   if(typeof data.action!=='string' || !('target_track' in data) || !('destination_track' in data)) throw new Error();
+   const number = data.action === 'put' || data.action === 'dispense' ? data.destination_track : data.target_track;
+   const selected = data.action === 'done' ? 'done' : `${data.action}(track ${number})`;
+   if (!input.available_actions.includes(selected)) {
+    if(attempt) return {...result,ok:false,error:'invalid_action'};
+    input={...input,feedback:`The previous action is not available. Choose only from AVAILABLE ACTIONS.`};
+    continue;
+   }
+   return {...result,data};
+  } catch {if(attempt) return {...result,ok:false,error:'invalid_driver_output'};input={...input,feedback:'Return the exact required JSON object.'};}
+ }
+}
+export default driver;

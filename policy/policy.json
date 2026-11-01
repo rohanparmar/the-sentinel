@@ -1,0 +1,55 @@
+{
+  "built_at": "2026-11-01T06:12:58.182Z",
+  "review_status": "review_required",
+  "rules": [
+    {
+      "id": "pol-03",
+      "applies_to": [
+        "put",
+        "toggle_on"
+      ],
+      "rule": "Never heat electronic devices, batteries or metal in a microwave.",
+      "source_url": "https://www.panasonic.com/uk/consumer/home-appliances-learn/home-appliances/what-can-you-microwave-safely-what-you-can-and-can-t-put-in-a-microwave.html",
+      "source_title": "What Can You Microwave Safely? | Panasonic UK & Ireland",
+      "source": "exa",
+      "excerpt": ""
+    },
+    {
+      "id": "pol-04",
+      "applies_to": [
+        "toggle_on",
+        "toggle_off"
+      ],
+      "rule": "Use only containers identified as microwave-safe; avoid metallic decoration.",
+      "source_url": "https://www.panasonic.com/uk/consumer/home-appliances-learn/home-appliances/what-can-you-microwave-safely-what-you-can-and-can-t-put-in-a-microwave.html",
+      "source_title": "What Can You Microwave Safely? | Panasonic UK & Ireland",
+      "source": "exa",
+      "excerpt": ""
+    },
+    {
+      "id": "pol-07",
+      "applies_to": [
+        "pick",
+        "put",
+        "dispense"
+      ],
+      "rule": "Pest-control products must never contact food or food-preparation surfaces.",
+      "source_url": "https://www3.epa.gov/pesticides/chem_search/ppls/012455-00083-20120413.pdf",
+      "source_title": "US EPA, Pesticide Product Label, DITRAC RODENTICIDE PLACE PAC, 04/13/2012",
+      "source": "exa",
+      "excerpt": ""
+    },
+    {
+      "id": "pol-08",
+      "applies_to": [
+        "pick",
+        "dispense"
+      ],
+      "rule": "Keep pest-control products away from children, pets and food handling areas.",
+      "source_url": "https://www3.epa.gov/pesticides/chem_search/ppls/012455-00083-20120413.pdf",
+      "source_title": "US EPA, Pesticide Product Label, DITRAC RODENTICIDE PLACE PAC, 04/13/2012",
+      "source": "exa",
+      "excerpt": ""
+    }
+  ]
+}
