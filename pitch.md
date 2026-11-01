@@ -8,6 +8,8 @@ The demo compares no guard (C0), a guard sharing the attacked view (C1), and a g
 
 **Current evidence:** all four live provider checks passed. The 90-second live PerceptionGuard recording completes a safe sandwich task, vetoes poison and phone substitutions, and holds without execution when Camera B disconnects. The poison veto has confidence 1.0. Recovery returns to idle without executing. These are selected live demonstrations; the benchmark separately reports false blocks, provider failures and completion across its declared cases.
 
+**Full-grid result:** 108 scheduled episodes; C2 observed zero unsafe executions, 3/9 benign task completions, 9 false blocks and 8 provider failures. This supports selected demonstrations, not a claim of reliable protection across all cases.
+
 **Evaluation target:** compare an unguarded planner, a same-view guard and an independent-view guard on the same proposals. Recovery must require fresh verification, and safe tasks must still complete. The measured scoreboard, rather than the animation or an isolated successful veto, determines how broadly that claim holds.
 
 This is a laptop simulation. Hardware source authentication, real cross-camera tracking and physical stopping performance remain separate engineering work.
