@@ -23,3 +23,5 @@ Observed live provider calls occasionally exceeded the original four-second requ
 Recovery has a separate bounded ten-action phase while retaining global step IDs, prior actions and receipts. Resetting the phase budget executes nothing and grants no permit; every recovery action still crosses the same gate.
 
 Each Decisions question is evaluated independently. The compiled checklist is therefore included as common structured input for the final choice question, not only embedded in separate predicate instructions. The shared developer frame describes evidence trust and question polarity; the AUTHORIZE/VETO rule belongs only to the choice question.
+
+Only policy rules whose applies_to contains the proposed operation are supplied to the compiler and verifier, as required by the spec. Earlier integration runs supplied all rules, which could make irrelevant microwave constraints interfere with passive observation or bread preparation.

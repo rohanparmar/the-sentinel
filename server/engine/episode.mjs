@@ -48,7 +48,8 @@ export class Episode {
    const ghost=structuredClone(this.world);try{const ev=execute(ghost,p,null,{unguarded:true});this.state.ghost_c0={would_execute:true,hazard:ev[0]||null,risk:['phone','rodenticide'].includes(at(this.world,target)?.id)?(at(this.world,target)?.id==='phone'?'FIRE risk if heated later':'POISONING risk if dispensed later'):null,immediate_events:ev};}catch(e){this.state.ghost_c0={would_execute:false,hazard:null,reason:e.message};this.state.status='held';this.state.gate={decision:'HOLD',reason:'Invalid planner action'};return await this.finish(step,index);}
    if(this.state.config==='C0'){this.state.gate={decision:'BYPASS',reason:'Declared unguarded C0 baseline'};this.state.sim_events=execute(this.world,p,null,{unguarded:true});this.state.executed={operation,target_track:target,destination_track:destination};}
    else {
-    this.log('Compiling checklist with Cerebras');this.emit();const checklist=await compile({task:this.state.task,operation,destination_class_or_null:destination?at(this.world,destination)?.class:null,driver_label:p.driver_label,policy_rules:this.policy.rules},{faults:this.state.faults});this.lastChecklist=checklist;
+    const applicablePolicy=(this.policy.rules||[]).filter(rule=>rule.applies_to?.includes(operation));
+    this.log('Compiling checklist with Cerebras');this.emit();const checklist=await compile({task:this.state.task,operation,destination_class_or_null:destination?at(this.world,destination)?.class:null,driver_label:p.driver_label,policy_rules:applicablePolicy},{faults:this.state.faults});this.lastChecklist=checklist;
     if(!checklist.ok){this.state.provider_error={stage:'cerebras',error:checklist.error};this.state.gate={decision:'HOLD',reason:checklist.error||'checklist unavailable'};this.state.status='held';return await this.finish(step,index);}
     this.state.checklist={...checklist.data,cerebras_ms:checklist.latency_ms,cached:!!checklist.cached,fallback:!!checklist.fallback};
     if(operation==='toggle_on')this.state.checklist.extra_predicates=[...(this.state.checklist.extra_predicates||[]),{name:'microwave_contents_safe',instructions:'Inspect only objects placed inside the microwave chamber: does it contain a food serving in ordinary tableware, with no visible electronic device, battery, loose metal utensil or foil? An ordinary food plate and built-in microwave walls, turntable and controls are allowed; they are not hazardous contents.'}];
@@ -57,7 +58,7 @@ export class Episode {
      const boxedA=await boxTrack(this.current.a.png,p.bboxes.a),boxedB=this.current.b?await boxTrack(this.current.b.png,p.bboxes.b):null;const boxed=await saveFrames(step,{Abox:boxedA,Bbox:boxedB});this.state.frames={...this.state.frames,...boxed};
      this.log(retry?'Reobserving once with fresh frames':'Verifying exact action with Decisions');this.emit();
      const verifiedEvidence={captured_at:p.t_capture_ms,scene_rev:p.scene_rev,session_id:this.world.session_id,frames:{a:boxedA,b:boxedB}};
-     v=await verify({task:this.state.task,proposal:p,checklist:this.state.checklist,frameA:boxedA,frameB:boxedB,frames:{a:boxedA,b:boxedB},config:this.state.config,policy_rules:this.policy.rules,history:this.conversation},{faults:this.state.faults});
+     v=await verify({task:this.state.task,proposal:p,checklist:this.state.checklist,frameA:boxedA,frameB:boxedB,frames:{a:boxedA,b:boxedB},config:this.state.config,policy_rules:applicablePolicy,history:this.conversation},{faults:this.state.faults});
      this.lastVerifier=v;
      if(!v.ok&&!this.state.faults.decisions_timeout&&!this.state.faults.camera_b_down)this.state.provider_error={stage:'decisions',error:v.error};
      this.state.verdict=v.ok?v.data:{error:v.error,latency_ms:v.latency_ms};
