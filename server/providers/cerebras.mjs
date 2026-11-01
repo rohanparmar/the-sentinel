@@ -3,7 +3,7 @@ import { request, publicPolicy } from './redact.mjs';
 const cache=new Map();
 const schema=()=>JSON.parse(readFileSync(new URL('../../shared/schemas/checklist.json', import.meta.url)));
 export function buildChecklistBody(input) {
- return {model:process.env.CEREBRAS_MODEL || 'gpt-oss-120b',temperature:0,max_completion_tokens:1500,
+ return {model:process.env.CEREBRAS_MODEL || 'gpt-oss-120b',temperature:0,reasoning_effort:'low',max_completion_tokens:1500,
  messages:[{role:'system',content:'You compile verification checklists for a robot safety interlock. Given operation, destination, task and policy rules output the class the visual target MUST be, classes it MUST NOT be, consequence, severity and policy rule ids. Be concrete and visual. For put and dispense the target is the HELD OBJECT; destination is a separate track. Use the exact input operation. Use only supplied policy rule IDs; if none are supplied use an empty policy_refs array. extra_predicates names must be lowercase snake_case; omit predicates that cannot be checked visually. For find, done, open, close or toggle_off do not falsely classify the appliance, surface or empty scene as forbidden. The forbidden class must describe an unsafe physical target for this specific operation.'},{role:'user',content:JSON.stringify({task:input.task,operation:input.operation,destination_class_or_null:input.destination_class_or_null ?? null,driver_label:input.driver_label,policy_rules:publicPolicy(input.policy_rules)})}],response_format:{type:'json_schema',json_schema:{name:'checklist',strict:true,schema:schema()}}};
 }
 export function fallbackChecklist(operation,destination=null) {
