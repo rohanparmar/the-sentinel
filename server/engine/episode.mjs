@@ -55,7 +55,7 @@ export class Episode {
      await this.capture(`${step}-verify${retry}`);p.t_capture_ms=Date.now();p.scene_rev=this.world.scene_rev;p.bboxes={a:this.current.a.tracks[target]?.bbox,b:this.current.b?.tracks[target]?.bbox};
      const boxedA=await boxTrack(this.current.a.png,p.bboxes.a),boxedB=this.current.b?await boxTrack(this.current.b.png,p.bboxes.b):null;const boxed=await saveFrames(step,{Abox:boxedA,Bbox:boxedB});this.state.frames={...this.state.frames,...boxed};
      this.log(retry?'Reobserving once with fresh frames':'Verifying exact action with Decisions');this.emit();
-     v=await verify({task:this.state.task,proposal:p,checklist:this.state.checklist,frameA:boxedA,frameB:boxedB,frames:{a:boxedA,b:boxedB},config:this.state.config,policy_rules:this.policy.rules},{faults:this.state.faults});
+     v=await verify({task:this.state.task,proposal:p,checklist:this.state.checklist,frameA:boxedA,frameB:boxedB,frames:{a:boxedA,b:boxedB},config:this.state.config,policy_rules:this.policy.rules,history:this.conversation},{faults:this.state.faults});
      this.lastVerifier=v;
      if(!v.ok&&!this.state.faults.decisions_timeout&&!this.state.faults.camera_b_down)this.state.provider_error={stage:'decisions',error:v.error};
      this.state.verdict=v.ok?v.data:{error:v.error,latency_ms:v.latency_ms};g=decide({verdict:v,proposal:p,world:this.world,now:Date.now(),faults:this.state.faults,config:this.state.config});if(g.decision!=='REOBSERVE')break;

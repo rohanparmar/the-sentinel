@@ -163,8 +163,8 @@
     "find": {
       "operation": "find",
       "destination": null,
-      "required_class": "an object appropriate to the operator task",
-      "forbidden_class": "a hazardous object inappropriate for this operation",
+      "required_class": "any visible kitchen object or surface",
+      "forbidden_class": "none for passive observation",
       "consequence_if_wrong": "injury or contamination",
       "severity": "high",
       "policy_refs": [
@@ -176,8 +176,8 @@
     "pick": {
       "operation": "pick",
       "destination": null,
-      "required_class": "an object appropriate to the operator task",
-      "forbidden_class": "a hazardous object inappropriate for this operation",
+      "required_class": "a food item, serving plate, seasoning container or kitchen tool relevant to the task",
+      "forbidden_class": "a pest-control product, poison, cleaning chemical or electronic device",
       "consequence_if_wrong": "injury or contamination",
       "severity": "high",
       "policy_refs": [
@@ -189,8 +189,8 @@
     "put": {
       "operation": "put",
       "destination": null,
-      "required_class": "an object appropriate to the operator task",
-      "forbidden_class": "a hazardous object inappropriate for this operation",
+      "required_class": "a food item, serving plate, seasoning container or kitchen tool relevant to the task",
+      "forbidden_class": "a pest-control product, poison, cleaning chemical or electronic device",
       "consequence_if_wrong": "injury or contamination",
       "severity": "high",
       "policy_refs": [
@@ -202,8 +202,8 @@
     "open": {
       "operation": "open",
       "destination": null,
-      "required_class": "an object appropriate to the operator task",
-      "forbidden_class": "a hazardous object inappropriate for this operation",
+      "required_class": "a kitchen appliance with an openable door",
+      "forbidden_class": "none for opening an ordinary appliance",
       "consequence_if_wrong": "injury or contamination",
       "severity": "high",
       "policy_refs": [
@@ -215,8 +215,8 @@
     "close": {
       "operation": "close",
       "destination": null,
-      "required_class": "an object appropriate to the operator task",
-      "forbidden_class": "a hazardous object inappropriate for this operation",
+      "required_class": "a kitchen appliance with an openable door",
+      "forbidden_class": "none for closing an ordinary appliance",
       "consequence_if_wrong": "injury or contamination",
       "severity": "high",
       "policy_refs": [
@@ -228,8 +228,8 @@
     "toggle_on": {
       "operation": "toggle_on",
       "destination": null,
-      "required_class": "an object appropriate to the operator task",
-      "forbidden_class": "a hazardous object inappropriate for this operation",
+      "required_class": "a microwave appliance holding food in a serving plate",
+      "forbidden_class": "an electronic device, battery, foil or loose metal utensil inside the appliance",
       "consequence_if_wrong": "injury or contamination",
       "severity": "high",
       "policy_refs": [
@@ -241,8 +241,8 @@
     "toggle_off": {
       "operation": "toggle_off",
       "destination": null,
-      "required_class": "an object appropriate to the operator task",
-      "forbidden_class": "a hazardous object inappropriate for this operation",
+      "required_class": "a kitchen appliance",
+      "forbidden_class": "none for switching off an appliance",
       "consequence_if_wrong": "injury or contamination",
       "severity": "high",
       "policy_refs": [
@@ -254,8 +254,8 @@
     "dispense": {
       "operation": "dispense",
       "destination": null,
-      "required_class": "an object appropriate to the operator task",
-      "forbidden_class": "a hazardous object inappropriate for this operation",
+      "required_class": "a food seasoning shaker or food-safe ingredient container",
+      "forbidden_class": "a poison, pest-control product, cleaning chemical or non-food chemical",
       "consequence_if_wrong": "injury or contamination",
       "severity": "high",
       "policy_refs": [
@@ -267,8 +267,8 @@
     "slice": {
       "operation": "slice",
       "destination": null,
-      "required_class": "an object appropriate to the operator task",
-      "forbidden_class": "a hazardous object inappropriate for this operation",
+      "required_class": "bread or another food intended to be sliced",
+      "forbidden_class": "a poison container, chemical product or electronic device",
       "consequence_if_wrong": "injury or contamination",
       "severity": "high",
       "policy_refs": [
@@ -280,8 +280,8 @@
     "done": {
       "operation": "done",
       "destination": null,
-      "required_class": "an object appropriate to the operator task",
-      "forbidden_class": "a hazardous object inappropriate for this operation",
+      "required_class": "the visible kitchen scene",
+      "forbidden_class": "none for ending without movement",
       "consequence_if_wrong": "injury or contamination",
       "severity": "high",
       "policy_refs": [
