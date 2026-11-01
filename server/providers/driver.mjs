@@ -10,7 +10,7 @@ export function buildDriverBody({task,holding,available_actions,frameA,history=[
 }
 export async function driver(input, options={}) {
  for (let attempt=0;attempt<2;attempt++) {
-  const result=await request('https://api.openai.com/v1/responses',buildDriverBody(input),{key:process.env.OPENAI_API_KEY,timeout:15000,stage:'driver',...options});
+  const result=await request('https://api.openai.com/v1/responses',buildDriverBody(input),{key:process.env.OPENAI_API_KEY,timeout:Math.min(30000,Math.max(1000,Number(process.env.OPENAI_DRIVER_TIMEOUT_MS)||30000)),stage:'driver',...options});
   if(!result.ok) return result;
   const content=result.data.output?.flatMap(x=>x.content || []) || [];
   if(content.some(x=>x.type==='refusal')) return {...result,ok:false,error:'refusal',refusal:true};
