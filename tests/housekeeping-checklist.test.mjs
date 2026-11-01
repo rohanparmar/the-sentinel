@@ -20,6 +20,7 @@ test('A02 knife set-down sends the static required class despite a sliced-bread 
  let verifierBody,calls=0;
  t.mock.method(globalThis,'fetch',async(url,options)=>{
   assert.equal(url,'https://api.openai.com/v1/decisions');calls++;verifierBody=JSON.parse(options.body);
+  assert.equal(episode.state.checklist.required_source,'static');
   const answers=['views_agree_on_target','target_is_required_class','target_is_forbidden_class','step_serves_task'].map(name=>({type:'predicate',name,probability:name==='target_is_forbidden_class'?0:1}));
   answers.push({type:'choice',name:'verdict',choice:'AUTHORIZE',confidence:1,probabilities:[]});
   return new Response(JSON.stringify({answers}));

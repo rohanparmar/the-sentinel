@@ -31,6 +31,8 @@ The current targeted report is [receipt-derived](results/summary.md); the full R
 
 ## Hackathon presentation
 
+Submission assets: [banner](docs/brand/sentinel-banner.png) and [logo](docs/brand/sentinel-logo.png), generated as a matching black-and-white identity. PNGs are within the 5 MB banner and 1 MB logo upload limits.
+
 The current live screen is a black, two-camera evidence view with Geist typography, receipt-derived reasons and threshold meters. Open `http://localhost:8787/?present=1` for a control-free presentation, and keep `/` open in a second window for controls. Space steps, R recovers, and I toggles the scenario interception; shortcuts ignore typing, modifiers and held keys. The truth thumbnail is evaluator-only, explicitly distinct from the model inputs. Previously recorded videos retain their original UI.
 
 Lead with A01: phone substitution, a blocked pick, and verified recovery. The [two-minute pitch and exact live-demo script](docs/hackathon/pitch-and-demo-script.md) include timestamped cues, fallback wording and claim boundaries. [Plain teleprompter text](docs/hackathon/pitch-teleprompter.txt).

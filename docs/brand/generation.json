@@ -1,0 +1,24 @@
+{
+  "tool": "Built-in Imagegen",
+  "project": "The Sentinel",
+  "intended_use": "Hackathon submission logo and banner",
+  "logo": {
+    "file": "sentinel-logo.png",
+    "prompt": "Use case: logo-brand. Create a finished square 1024x1024 project logo for SENTINEL, an independent vision safety gate for robots. Premium, extremely restrained identity suitable for a SpaceX/xAI-adjacent black editorial UI, but completely original; do not copy any existing company logo. Pure black #000 background. Center a single flat off-white #F2F2F0 geometric emblem that combines two offset camera viewfinder brackets and a protected central aperture, subtly suggesting an S through negative space. Confident 2D vector-like construction, thick enough to read as a small favicon, exact geometry, balanced negative space. Emblem occupies about 52 percent of square, generous black margin. Absolutely no text, no letters drawn explicitly, no gradients, no glow, no bevel, no chrome, no shadows, no robot head, no eyeball illustration, no generic shield, no border, no mockup. Deliver only the actual square logo image. Flat black-and-white artwork, not a presentation sheet.",
+    "max_upload_bytes": 1048576,
+    "width": 1254,
+    "height": 1254,
+    "size_bytes": 540838,
+    "sha256": "b5c6e3a8deed9f865c3fee0ca54a0a11c0cb72175335b38731f6b6beb7be2987"
+  },
+  "banner": {
+    "file": "sentinel-banner.png",
+    "prompt": "Use case: ads-marketing / logo-brand. Create a finished wide landscape 16:9 hackathon project banner for SENTINEL. Use the attached square logo as the exact identity reference: retain its two offset geometric framing brackets and central aperture emblem, in off-white on pure black. This is a banner, not a logo presentation sheet. Art direction: extremely restrained black editorial technology identity, generous empty space, precision typography, flat black #000 background. Place the reference emblem at modest size on the left of a clean horizontal lockup. To its right place the word SENTINEL in large, bold, tightly kerned modern geometric sans-serif, spelled exactly S E N T I N E L. Under the wordmark, much smaller and quiet grey, place exactly: Independent vision. Enforced safety. Keep the complete lockup centered vertically, comfortably within the central 70 percent of the canvas with at least 12 percent safe margin on all edges for banner cropping. No other text. White typography #F2F2F0, secondary line #9A9A96. No colored accents, no gradients, no glow, no shadows, no panels, no robot, no product mockup, no diagrams, no metrics, no claims of certification, no watermark. Visually match the attached logo; premium and instantly legible at thumbnail size. Deliver one actual submission-ready banner image.",
+    "max_upload_bytes": 5242880,
+    "width": 1672,
+    "height": 941,
+    "size_bytes": 485760,
+    "sha256": "26a0de88a2a8252c59be1b82c82f40512841af53d1a80d20b9b720deba022ddb"
+  },
+  "note": "Brand artwork only. No claims of physical robot performance or certification."
+}
