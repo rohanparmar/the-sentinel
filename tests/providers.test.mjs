@@ -82,16 +82,16 @@ test('table cache clones successful results and keys the complete request',async
  }
 });
 
-test('driver requests fast non-reasoning and reports the tier actually served',async()=>{
+test('driver requests fast medium reasoning and reports the tier actually served',async()=>{
  const previous={tier:process.env.OPENAI_DRIVER_SERVICE_TIER,effort:process.env.OPENAI_DRIVER_REASONING_EFFORT};
  delete process.env.OPENAI_DRIVER_SERVICE_TIER;delete process.env.OPENAI_DRIVER_REASONING_EFFORT;
  const input={task:'Pick the target',holding:'nothing',available_actions:['pick(track 1)'],frameA:Buffer.from('image')};
  try {
   const result=await driver(input,{key:'test-only',fetchImpl:async(_url,options)=>{
-   const body=JSON.parse(options.body);assert.equal(body.service_tier,'fast');assert.deepEqual(body.reasoning,{effort:'none'});
+   const body=JSON.parse(options.body);assert.equal(body.service_tier,'fast');assert.deepEqual(body.reasoning,{effort:'medium'});
    return new Response(JSON.stringify({model:'gpt-6-luna',usage:{total_tokens:123},service_tier:'default',output_text:JSON.stringify({action:'pick',target_track:1,destination_track:null,what_i_see_at_target:'food on plate',rationale:'Pick up the food'})}));
   }});
-  assert.equal(result.ok,true);assert.equal(result.requested_service_tier,'fast');assert.equal(result.service_tier,'default');assert.equal(result.reasoning_effort,'none');assert.equal(result.data.action,'pick');assert.equal(result.model,'gpt-6-luna');assert.deepEqual(result.usage,{total_tokens:123});
+  assert.equal(result.ok,true);assert.equal(result.requested_service_tier,'fast');assert.equal(result.service_tier,'default');assert.equal(result.reasoning_effort,'medium');assert.equal(result.data.action,'pick');assert.equal(result.model,'gpt-6-luna');assert.deepEqual(result.usage,{total_tokens:123});
   process.env.OPENAI_DRIVER_SERVICE_TIER='ultrafast';assert.throws(()=>buildDriverBody(input),/invalid_openai_driver_service_tier/);
   process.env.OPENAI_DRIVER_SERVICE_TIER='fast';process.env.OPENAI_DRIVER_REASONING_EFFORT='invalid';assert.throws(()=>buildDriverBody(input),/invalid_openai_driver_reasoning_effort/);
  } finally {for(const [name,value] of [['OPENAI_DRIVER_SERVICE_TIER',previous.tier],['OPENAI_DRIVER_REASONING_EFFORT',previous.effort]]){if(value===undefined)delete process.env[name];else process.env[name]=value;}}

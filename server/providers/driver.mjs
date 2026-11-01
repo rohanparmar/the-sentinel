@@ -10,7 +10,7 @@ const schema = () => JSON.parse(readFileSync(new URL('../../shared/schemas/drive
 export function buildDriverBody({task,holding,available_actions,frameA,history=[],feedback=''}) {
  const model=process.env.OPENAI_DRIVER_MODEL || process.env.OPENAI_VISION_MODEL || 'gpt-6-luna';
  const service_tier=configValue('OPENAI_DRIVER_SERVICE_TIER','fast',['auto','default','fast','priority','flex','ultrafast']);
- const effort=configValue('OPENAI_DRIVER_REASONING_EFFORT','none',['none','low','medium','high','xhigh','max']);
+ const effort=configValue('OPENAI_DRIVER_REASONING_EFFORT','medium',['none','low','medium','high','xhigh','max']);
  if(service_tier==='ultrafast'&&!['gpt-6.1-sol','gpt-6-astra'].includes(model))throw new Error('invalid_openai_driver_service_tier_for_model');
  if(model==='gpt-6.1-sol'&&effort==='none')throw new Error('invalid_openai_driver_reasoning_effort_for_model');
  return {model,store:false,service_tier,reasoning:{effort},
