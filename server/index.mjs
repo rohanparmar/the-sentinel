@@ -23,6 +23,14 @@ const server=http.createServer(async(req,res)=>{
       res.writeHead(200,{'Content-Type':'text/event-stream','Cache-Control':'no-cache','Connection':'keep-alive'});res.write(`event: state\ndata: ${JSON.stringify(episode.state || {})}\n\n`);clients.add(res);
       const ping=setInterval(()=>res.write(': keepalive\n\n'),15000);req.on('close',()=>{clearInterval(ping);clients.delete(res);});return;
     }
+    if(req.method==='GET' && url.pathname==='/api/providers'){
+      let check={}, latest={};
+      try {check=JSON.parse(await readFile(path.join(root,'results/provider-check.json'),'utf8'));}catch{}
+      try {latest=JSON.parse(await readFile(path.join(root,'results/cerebras-low-effort-check.json'),'utf8'));}catch{}
+      const providers=Object.fromEntries(Object.entries(check.results||{}).map(([name,r])=>[name,{ok:!!r.ok&&!r.fallback,error:r.error||r.provider_error||null,latency_ms:r.latency_ms,checked_at:check.checked_at}]));
+      if(latest.ok)providers.cerebras={ok:true,latency_ms:latest.latency_ms,checked_at:latest.checked_at};
+      json(res,200,{providers});return;
+    }
     if(req.method==='GET' && url.pathname==='/api/results/summary'){
       try{json(res,200,JSON.parse(await readFile(path.join(root,'results/summary.json'),'utf8')));}catch{json(res,404,{error:'No benchmark results yet'});}return;
     }

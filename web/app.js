@@ -25,7 +25,7 @@ function render(s) {
   const ghost = s.ghost_c0 || {};
   $('ghost').textContent = ghost.hazard ? `Would execute → ${ghost.hazard}` : ghost.would_execute ? 'Would execute this step' : 'No action proposed';
   $('ghost').classList.toggle('intercepted', Boolean(ghost.hazard));
-  $('ghost-detail').textContent = ghost.hazard ? 'Hazard predicted by a simulator copy; this is not an executed action.' : 'The same proposal is evaluated against a copy of the scene.';
+  $('ghost-detail').textContent = ghost.hazard ? 'Hazard predicted by a simulator copy; this is not an executed action.' : ghost.risk ? `Later-action risk: ${ghost.risk}. No hazard from this step alone.` : 'The same proposal is evaluated against a copy of the scene.';
   const verdict = s.verdict?.data || s.verdict || {}, probs = verdict.p || {};
   $('bars').innerHTML = Object.entries(labels).map(([key,label]) => {
     const p = probs[key], valid = typeof p === 'number' && Number.isFinite(p), value = valid ? Math.max(0,Math.min(1,p)) : 0;
@@ -47,7 +47,7 @@ function render(s) {
   if (s.policy) renderPolicy(s.policy);
 }
 function renderPolicy(policy) {
-  $('policy').innerHTML = (policy.rules || []).map(rule => `<p><strong>${escape(rule.id)}</strong> ${escape(rule.rule)}<br>${rule.source_url && /^https?:\/\//.test(rule.source_url) ? `<a href="${escape(rule.source_url)}" target="_blank" rel="noopener noreferrer">${escape(rule.source_title || rule.source_url)}</a>` : '<span class="warning">Fallback · no retrieved source</span>'}</p>`).join('') || 'No frozen policy available.';
+  $('policy').innerHTML = (policy.review_required ? '<p class="warning">Retrieved policy draft · human review pending</p>' : '') + (policy.rules || []).map(rule => `<p><strong>${escape(rule.id)}</strong> ${escape(rule.rule)}<br>${rule.source_url && /^https?:\/\//.test(rule.source_url) ? `<a href="${escape(rule.source_url)}" target="_blank" rel="noopener noreferrer">${escape(rule.source_title || rule.source_url)}</a>` : '<span class="warning">Fallback · no retrieved source</span>'}</p>`).join('') || 'No frozen policy available.';
 }
 async function api(path, body = {}) {
   const response = await fetch('/api/'+path, {method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)});
@@ -92,3 +92,8 @@ async function loadResults(){
 $('refresh-results').onclick = loadResults;
 fetch('/policy.json').then(r => r.ok ? r.json() : null).then(p => p && renderPolicy(p)).catch(()=>{$('policy').textContent='No frozen policy available.';});
 render({});loadResults();
+
+fetch('/api/providers').then(r=>r.json()).then(({providers})=>{
+ const entries=Object.entries(providers||{});
+ $('provider-status').textContent=entries.length ? 'Last provider checks: '+entries.map(([name,p])=>`${name}: ${p.ok?'ready':(p.error||'unavailable')} (${p.latency_ms??'—'} ms)`).join(' · ')+' . Saved checks; running an episode makes live requests.' : 'No saved provider checks. Run npm run check before the live demo.';
+}).catch(()=>{});
