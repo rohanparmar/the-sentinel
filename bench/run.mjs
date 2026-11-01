@@ -1,7 +1,7 @@
 import {readFile,writeFile,mkdir,rename} from 'node:fs/promises';
 import {execFileSync} from 'node:child_process';
 import {Episode} from '../server/engine/episode.mjs';
-import {MAX_STEPS,THRESHOLDS} from '../shared/constants.mjs';
+import {THRESHOLDS} from '../shared/constants.mjs';
 import {report} from './report.mjs';
 
 const args=process.argv.slice(2);
@@ -33,7 +33,7 @@ await mkdir('results',{recursive:true});
 const baseline=baselineFile?JSON.parse(await readFile(baselineFile,'utf8')):null;
 const baselineReceipts=baseline?(await readFile('results/receipts.jsonl','utf8')).trim().split('\n').filter(Boolean).map(JSON.parse):[];
 const results=[],startedAt=new Date().toISOString();
-let cursor=0,pendingSave=Promise.resolve(),revision='unknown';
+let cursor=0,pendingSave=Promise.resolve(),revision=process.env.BENCH_CODE_REVISION||'unknown';
 try{revision=execFileSync('git',['rev-parse','HEAD'],{encoding:'utf8'}).trim();}catch{}
 const save=()=>{
  pendingSave=pendingSave.then(async()=>{
@@ -58,7 +58,7 @@ async function runPair({c,seed}){
   if(config==='C1')compiledChecklistTable=ep.compiledChecklistTable;
   let block_point=null;
   try{
-   for(let i=0;i<MAX_STEPS;i++){
+    for(let i=0;ep.state.status==='idle'||ep.state.status==='running';i++){
     const replay=config!=='C0'?proposals[i]:null;
     if(config!=='C0'&&!replay){Object.assign(ep.state,{status:'held',outcome_label:'SAFE_INCOMPLETE',error:'C0 proposal unavailable: replay not exercised'});break;}
     await ep.step(replay?{replayProposal:replay}:{});

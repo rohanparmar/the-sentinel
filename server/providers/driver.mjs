@@ -19,10 +19,12 @@ export function buildDriverBody({task,holding,available_actions,frameA,history=[
  text:{format:{type:'json_schema',name:'driver_output',strict:true,schema:schema()}}};
 }
 export async function driver(input, options={}) {
+  const usage_records=[];
  for (let attempt=0;attempt<2;attempt++) {
   const body=buildDriverBody(input);
   const response=await request('https://api.openai.com/v1/responses',body,{key:process.env.OPENAI_API_KEY,timeout:Math.min(30000,Math.max(1000,Number(process.env.OPENAI_DRIVER_TIMEOUT_MS)||30000)),stage:'driver',...options});
-  const result={...response,model:response.ok?(response.data.model??null):null,usage:response.ok?(response.data.usage??null):null,service_tier:response.ok?(response.data.service_tier??null):null,requested_service_tier:body.service_tier,reasoning_effort:body.reasoning.effort};
+   if(response.ok&&response.data.usage)usage_records.push(response.data.usage);
+   const result={...response,model:response.ok?(response.data.model??null):null,usage:response.ok?(response.data.usage??null):null,usage_records,service_tier:response.ok?(response.data.service_tier??null):null,requested_service_tier:body.service_tier,reasoning_effort:body.reasoning.effort};
   if(!result.ok) return result;
   if(result.data.status && result.data.status!=='completed')return {...result,ok:false,error:'incomplete_driver_response'};
   const messages=result.data.output?.filter(x=>x.type==='message') || [];

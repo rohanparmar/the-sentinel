@@ -40,6 +40,9 @@ Run 3 (`run-3`, `9a835c0`): 72/72 scheduled C1/C2 evaluations, 12 cases × 3 see
 
 Every number above is produced by `npm run report` from per‑step receipts: the exact PNGs sent to each model, the raw Decisions answers, the gate decision and what the simulator actually executed. [Run 1](docs/evidence/full-grid-summary.json) · [Run 2 report](docs/evidence/run-2c-summary.json) · [what changed between them](docs/evidence/run-2-changes.md) · [current scoreboard](results/summary.md)
 
+Run the paired Astra or Luna benchmark in Modal and inspect the read-only charts with [the submission guide](docs/benchmark-submit.md).
+The [Astra–Luna comparison](docs/evidence/astra-luna-comparison-2026-11-01.md) includes measured safety, benign completion, and inference-cost estimates.
+
 ---
 
 ## How it works

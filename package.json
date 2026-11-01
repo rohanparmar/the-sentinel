@@ -17,6 +17,7 @@
     "policy": "node --env-file-if-exists=.env scripts/build-policy.mjs",
     "build:demo": "npm --prefix PerceptionGuard/perception-guard-everything/code/demo_v2 run build",
     "demo:dev": "npm --prefix PerceptionGuard/perception-guard-everything/code/demo_v2 run dev -- --host 127.0.0.1",
+    "benchmark:ui": "node bench/ui-server.mjs",
     "prestart": "node scripts/prepare-demo.mjs"
   },
   "dependencies": {

@@ -23,7 +23,8 @@ export async function verify(input,options={}) {
  if(options.faults?.decisions_timeout) return {ok:false,error:'timeout',latency_ms:1};
  if(input.config==='C2' && !input.frameB) return {ok:false,error:'camera_b_down',latency_ms:0};
  const result=await request('https://api.openai.com/v1/decisions',buildDecisionsBody(input),{key:process.env.OPENAI_API_KEY,timeout:Math.min(30000,Math.max(1000,Number(process.env.OPENAI_DECISIONS_TIMEOUT_MS)||10000)),stage:'decisions',...options});
- if(!result.ok)return result;
- try {return {...result,data:{...normalize(result.data,input.config),latency_ms:result.latency_ms,request_sha:result.request_sha}};}catch{return {...result,ok:false,error:'invalid_answers'};}
+  if(!result.ok)return result;
+  const usage=result.data.usage??null;
+  try {return {...result,usage,data:{...normalize(result.data,input.config),latency_ms:result.latency_ms,request_sha:result.request_sha}};}catch{return {...result,usage,ok:false,error:'invalid_answers'};}
 }
 export default verify;

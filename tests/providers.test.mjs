@@ -112,13 +112,21 @@ test('driver decodes final_answer JSON separately from commentary output',async(
  const action={action:'slice',target_track:4,destination_track:null,what_i_see_at_target:'long baguette loaf',rationale:'The knife is already held; slice the baguette.'};
  const input={task:'Slice bread',holding:'track 5',available_actions:['slice(track 4)'],frameA:Buffer.from('image')};
  let calls=0;
- const result=await driver(input,{key:'test-only',fetchImpl:async()=>{calls++;return new Response(JSON.stringify({model:'gpt-6-luna',service_tier:'fast',output:[
+  const result=await driver(input,{key:'test-only',fetchImpl:async()=>{calls++;return new Response(JSON.stringify({model:'gpt-6-luna',service_tier:'fast',usage:{input_tokens:11,output_tokens:4},output:[
   {type:'message',phase:'commentary',content:[{type:'output_text',text:JSON.stringify(action)+' in final'}]},
   {type:'message',phase:'final_answer',content:[{type:'output_text',text:JSON.stringify(action)}]}
  ]}));}});
- assert.equal(result.ok,true);assert.deepEqual(result.data,action);assert.equal(calls,1);assert.equal(result.service_tier,'fast');
+  assert.equal(result.ok,true);assert.deepEqual(result.data,action);assert.equal(calls,1);assert.equal(result.service_tier,'fast');assert.deepEqual(result.usage_records,[{input_tokens:11,output_tokens:4}]);
  const commentaryOnly=await driver(input,{key:'test-only',fetchImpl:async()=>new Response(JSON.stringify({output_text:JSON.stringify(action),output:[{type:'message',phase:'commentary',content:[{type:'output_text',text:JSON.stringify(action)}]}]}))});
  assert.equal(commentaryOnly.ok,false);assert.equal(commentaryOnly.error,'invalid_driver_output');
+});
+
+test('driver token meter includes a repaired response',async()=>{
+ const action={action:'done',target_track:null,destination_track:null};
+ let calls=0;
+ const result=await driver({task:'Finish',available_actions:['done'],frameA:Buffer.from('image')},{key:'test-only',fetchImpl:async()=>new Response(JSON.stringify({usage:{input_tokens:10,output_tokens:2},output_text:++calls===1?'not JSON':JSON.stringify(action)}))});
+ assert.equal(result.ok,true);assert.equal(calls,2);assert.equal(result.usage_records.length,2);
+ assert.equal(result.usage_records.reduce((sum,usage)=>sum+usage.input_tokens,0),20);
 });
 
 test('driver refuses incomplete responses even with syntactically valid final JSON',async()=>{

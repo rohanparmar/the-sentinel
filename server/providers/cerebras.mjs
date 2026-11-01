@@ -72,7 +72,7 @@ export async function compileTable(input,options={}) {
  try {
   const data=JSON.parse(result.data.choices[0].message.content);
   if(!validChecklistTable(data,input.policy_rules))throw new Error('invalid');
-  const compiled={...result,data,table_sha:sha256(data),finish_reason,cached:false,fallback:false,source_latency_ms:result.latency_ms,cached_at:new Date().toISOString()};
+   const compiled={...result,data,usage:result.data.usage??null,table_sha:sha256(data),finish_reason,cached:false,fallback:false,source_latency_ms:result.latency_ms,cached_at:new Date().toISOString()};
   if(useCache){tableCache.set(cacheKey,structuredClone(compiled));if(tableCache.size>32)tableCache.delete(tableCache.keys().next().value);}
   return compiled;
  } catch {return {...result,ok:false,error:'invalid_checklist_table',finish_reason};}
