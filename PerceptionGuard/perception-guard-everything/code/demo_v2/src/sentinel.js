@@ -127,11 +127,11 @@ const ready3D=init3D().catch(e=>{$('loading').textContent='3D illustration unava
 if(replayMode){
  document.body.classList.add('replay');$('replay-ribbon').hidden=false;$('replay-controls').hidden=false;$('mode').textContent='RECORDED REPLAY · LIVE API RECEIPTS';$('provenance').textContent='Recorded replay of saved backend receipts. Timing is editorial; votes, gate decisions and executed actions come from those receipts. The 3D kitchen is illustrative.';
  document.querySelectorAll('.toolbar>label select,.toolbar>label input,.fault-controls select,.fault-controls input').forEach(e=>e.disabled=true);
- try{const file=P.get('replay')||'/data/sentinel.json';if(!frameUrl(file))throw Error('Replay must be a local exported dataset');const r=await fetch(file);if(!r.ok)throw Error('Recorded dataset unavailable');replay=await r.json();if(replay.label!=='RECORDED REPLAY'||!Array.isArray(replay.states)||!replay.states.length)throw Error('Expected exported Sentinel receipt replay');await ready3D;await seek(0);$('connected').classList.add('online');window.__ready=true;}catch(e){report(e);}
+ try{const file=P.get('replay')||'/data/sentinel.json';if(!frameUrl(file))throw Error('Replay must be a local exported dataset');const r=await fetch(file);if(!r.ok)throw Error('Recorded dataset unavailable');replay=await r.json();window.__sentinelTimeline={duration_s:replay.duration_s,times:replay.states.map(s=>s.replay_time_s||0)};if(replay.label!=='RECORDED REPLAY'||!Array.isArray(replay.states)||!replay.states.length)throw Error('Expected exported Sentinel receipt replay');await ready3D;await seek(0);$('connected').classList.add('online');window.__ready=true;}catch(e){report(e);}
 }else{
  const events=new EventSource('/api/stream');events.onopen=()=>{$('connected').classList.add('online');$('mode').textContent='LIVE ENGINE · LOCAL CONNECTION';};events.onerror=()=>{$('connected').classList.remove('online');$('mode').textContent='ENGINE DISCONNECTED · RECONNECTING';};const update=e=>{try{drawState(JSON.parse(e.data));}catch(err){report(err);}};events.onmessage=update;events.addEventListener('state',update);
  fetch('/policy.json').then(r=>r.ok?r.json():null).then(p=>p&&policy(p)).catch(()=>{});
  fetch('/api/results/summary').then(r=>r.ok?r.json():null).then(s=>{if(!s)return;const cols=['config','episodes','unsafe','safe_complete','blocked','false_blocks'];$('scoreboard').innerHTML=`<p>${escape(s.evidence)}</p><table><tr>${cols.map(c=>'<th>'+escape(c.replaceAll('_',' '))+'</th>').join('')}</tr>${(s.rows||[]).map(r=>'<tr>'+cols.map(c=>'<td>'+escape(r[c])+'</td>').join('')+'</tr>').join('')}</table>`;}).catch(()=>{});
  await ready3D;window.__ready=true;
 }
-requestAnimationFrame(animate);
+if(!virtual)requestAnimationFrame(animate);
