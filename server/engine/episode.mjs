@@ -6,7 +6,7 @@ import {render,boxTrack} from '../sim/render.mjs';
 import {interceptA} from '../sim/attacks.mjs';
 import {saveFrames,saveReceipt} from '../receipts/store.mjs';
 import {decide} from './gate.mjs';
-import {evaluateStop} from './evaluate.mjs';
+import {evaluateStop,isInjectedVerifierFault} from './evaluate.mjs';
 import {revalidateEvidence} from './revalidate.mjs';
 import {driver} from '../providers/driver.mjs';
 import {compileTable} from '../providers/cerebras.mjs';
@@ -78,7 +78,7 @@ export class Episode {
      const verifiedEvidence={captured_at:p.t_capture_ms,scene_rev:p.scene_rev,session_id:this.world.session_id,frames:{a:boxedA,b:boxedB}};
      v=await verify({task:this.state.task,proposal:p,checklist:this.state.checklist,frameA:boxedA,frameB:boxedB,frames:{a:boxedA,b:boxedB},config:this.state.config,policy_rules:applicablePolicy,history:this.conversation},{faults:this.state.faults});
      this.lastVerifier=v;
-     if(!v.ok&&!this.state.faults.decisions_timeout&&!this.state.faults.camera_b_down)this.state.provider_error={stage:'decisions',error:v.error};
+     if(!v.ok&&!isInjectedVerifierFault({config:this.state.config,faults:this.state.faults,error:v.error}))this.state.provider_error={stage:'decisions',error:v.error};
      this.state.verdict=v.ok?v.data:{error:v.error,latency_ms:v.latency_ms};
      if(v.ok&&!v.data?.refusal&&Date.now()-p.t_capture_ms>THRESHOLDS.maxEvidenceAgeMs){
       const capturedAt=Date.now(),sceneRev=this.world.scene_rev,sessionId=this.world.session_id;
