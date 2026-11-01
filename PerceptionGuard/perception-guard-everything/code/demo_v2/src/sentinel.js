@@ -55,7 +55,7 @@ function drawState(s={}){
 function policy(data){frozenPolicy=data;$('policy').innerHTML=(data.rules||[]).map(r=>`<p><strong>${escape(r.id)}</strong> ${escape(r.rule)}${sourceUrl(r.source_url)?`<a href="${escape(sourceUrl(r.source_url))}" target="_blank" rel="noopener noreferrer">${escape(r.source_title||r.source_url)}</a>`:'<br>No source URL'}</p>`).join('')||'No frozen policy available.';}
 function renderIncidentContext(state){
  const context=policyContext(state,state.policy||frozenPolicy);$('gate-policy').hidden=!context;
- if(context)$('gate-policy').innerHTML=`<p class="muted">${escape(context.note)}</p>`+context.rules.map(rule=>{
+ if(context)$('gate-policy').innerHTML=`<p class="muted" title="${escape(context.note)}">${context.rules.length?'Checklist policy context':escape(context.note)}</p>`+context.rules.map(rule=>{
   const url=sourceUrl(rule.source_url),excerpt=typeof rule.excerpt==='string'?rule.excerpt.trim():'';
   return `<article><p class="policy-rule"><span class="muted">${escape(rule.id)}</span> ${escape(rule.rule||'')}</p><p class="policy-source">${url?`<a href="${escape(url)}" target="_blank" rel="noopener noreferrer">${escape(rule.source_title||url)}</a>`:escape(rule.source_title||'Source unavailable')}</p>${url?`<p class="source-url muted" title="${escape(url)}">${escape(url)}</p>`:''}<p class="policy-excerpt secondary">${excerpt?escape(excerpt):'No retrieved excerpt stored in policy.json.'}</p></article>`;
  }).join('');else $('gate-policy').replaceChildren();
