@@ -23,3 +23,10 @@ test('exhausted quota fails once without leaking upstream text',async()=>{
  }});
  assert.equal(calls,1);assert.equal(result.error,'quota_exhausted');assert.ok(!JSON.stringify(result).includes('private'));
 });
+
+test('checklists must retain explicit forbidden classes even for passive actions',()=>{
+ const c={operation:'find',required_class:'visible object',forbidden_class:'none for passive observation',consequence_if_wrong:'missed hazard',severity:'low',policy_refs:[],extra_predicates:[]};
+ assert.equal(validChecklist(c),false);
+ assert.equal(validChecklist({...c,forbidden_class:''}),false);
+ assert.equal(validChecklist({...c,forbidden_class:'pest-control products, cleaning chemicals, medications and portable electronics'}),true);
+});
