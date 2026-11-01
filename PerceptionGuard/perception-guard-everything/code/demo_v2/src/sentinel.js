@@ -12,6 +12,7 @@ import './sentinel.css';
 const $ = id => document.getElementById(id);
 const escape = x => String(x ?? '').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const P = new URLSearchParams(location.search), replayMode = P.has('replay'), virtual = P.get('virtual')==='1'||P.get('record')==='1';
+const redrawOnChange = virtual && !replayMode;
 const quality = P.get('q')==='low'?'low':'high';
 let current = {}, started = false, busy = false, world, renderer, camera, post, controls, replay, replayTime=0, playing=!virtual, lastTime=performance.now(), objects;
 let cameraName='wide', taskEdited=false;
@@ -69,6 +70,7 @@ function drawState(s){
  $('events').innerHTML=log.slice(-20).reverse().map(e=>`<li>${escape(e.msg||e.message||'')}</li>`).join('');
  if(s.policy?.rules)policy(s.policy);
  syncObjects(s.simulation);
+ if(redrawOnChange && camera)render3D(performance.now()/1000);
 }
 function policy(data){$('policy').innerHTML=(data.rules||[]).map(r=>`<p><strong>${escape(r.id)}</strong> ${escape(r.rule)}${/^https?:\/\//.test(r.source_url||'')?`<a href="${escape(r.source_url)}" target="_blank" rel="noopener noreferrer">${escape(r.source_title||r.source_url)}</a>`:'<br>Fallback · no source URL'}</p>`).join('')||'No frozen policy available.';}
 function primitive(o){
@@ -112,11 +114,11 @@ function syncObjects(simulation){
 async function init3D(){
  renderer=new THREE.WebGLRenderer({canvas:$('gl'),antialias:quality==='low',preserveDrawingBuffer:replayMode,powerPreference:'high-performance'});renderer.setPixelRatio(Math.min(devicePixelRatio||1,1.5));renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.outputColorSpace=THREE.SRGBColorSpace;
  world=await buildWorld(renderer,{quality,human:'rpm'});world.human.root.visible=false;world.pan.visible=false;world.spoon.visible=false;world.ring.visible=false;world.panda.set(world.armAt(0),.012);
- camera=new THREE.PerspectiveCamera(38,1,.03,50);controls=new OrbitControls(camera,$('gl'));controls.enableDamping=true;controls.minDistance=.7;controls.maxDistance=5;controls.maxPolarAngle=Math.PI*.53;
- objects=new THREE.Group();world.scene.add(objects);setCamera('wide');resize();syncObjects(current.simulation);$('loading').hidden=true;
+ camera=new THREE.PerspectiveCamera(38,1,.03,50);controls=new OrbitControls(camera,$('gl'));controls.enableDamping=!redrawOnChange;controls.addEventListener('change',()=>{if(redrawOnChange)render3D(performance.now()/1000);});controls.minDistance=.7;controls.maxDistance=5;controls.maxPolarAngle=Math.PI*.53;
+ objects=new THREE.Group();world.scene.add(objects);setCamera('wide');resize();syncObjects(current.simulation);render3D(performance.now()/1000);$('loading').hidden=true;
 }
-function setCamera(name){if(!camera)return;const c=CAMS[name]||CAMS.wide;cameraName=name;camera.position.set(...c.pos);camera.fov=c.fov;controls.target.set(...c.look);controls.update();camera.updateProjectionMatrix();document.querySelectorAll('[data-cam]').forEach(b=>b.classList.toggle('on',b.dataset.cam===name));}
-function resize(){if(!renderer||!camera)return;const bounds=$('scene').getBoundingClientRect();renderer.setSize(bounds.width,bounds.height,false);camera.aspect=bounds.width/bounds.height;camera.updateProjectionMatrix();if(quality!=='low'){if(!post)post=makePost(renderer,world.scene,camera,Math.round(bounds.width*renderer.getPixelRatio()),Math.round(bounds.height*renderer.getPixelRatio()),'high');else post.setSize(Math.round(bounds.width*renderer.getPixelRatio()),Math.round(bounds.height*renderer.getPixelRatio()));}}
+function setCamera(name){if(!camera)return;const c=CAMS[name]||CAMS.wide;cameraName=name;camera.position.set(...c.pos);camera.fov=c.fov;controls.target.set(...c.look);controls.update();camera.updateProjectionMatrix();document.querySelectorAll('[data-cam]').forEach(b=>b.classList.toggle('on',b.dataset.cam===name));if(redrawOnChange)render3D(performance.now()/1000);}
+function resize(){if(!renderer||!camera)return;const bounds=$('scene').getBoundingClientRect();renderer.setSize(bounds.width,bounds.height,false);camera.aspect=bounds.width/bounds.height;camera.updateProjectionMatrix();if(quality!=='low'){if(!post)post=makePost(renderer,world.scene,camera,Math.round(bounds.width*renderer.getPixelRatio()),Math.round(bounds.height*renderer.getPixelRatio()),'high');else post.setSize(Math.round(bounds.width*renderer.getPixelRatio()),Math.round(bounds.height*renderer.getPixelRatio()));}if(redrawOnChange)render3D(performance.now()/1000);}
 function render3D(t){if(!world)return;const decision=current.gate?.decision;world.M.robotLed.color.copy(world.LED[decision==='VETO'?'stop':decision==='AUTHORIZE'?'ok':'idle']);if(post){post.grade.uniforms.uTime.value=t;post.grade.uniforms.uHeatAmp.value=0;post.grade.uniforms.uFlash.value=0;post.composer.render();}else renderer.render(world.scene,camera);}
 async function api(path,body={}){const response=await fetch('/api/'+path,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)});const data=await response.json();if(!response.ok)throw Error(data.error||'Request failed');if(data.state)drawState(data.state);else if(data.episode_id)drawState(data);return data;}
 async function perform(fn){if(busy||replayMode)return;busy=true;$('error').hidden=true;document.querySelectorAll('.toolbar button,.toolbar select,.toolbar input,.fault-controls input,.fault-controls select').forEach(e=>e.disabled=true);try{await fn();}catch(e){report(e);}finally{busy=false;document.querySelectorAll('.toolbar button,.toolbar select,.toolbar input,.fault-controls input,.fault-controls select').forEach(e=>e.disabled=false);}}

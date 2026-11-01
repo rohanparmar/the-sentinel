@@ -1,10 +1,15 @@
 // Native live recording: all actions use UI controls and all verdicts come from actual API responses.
 import {chromium} from 'playwright-core';
 import {mkdir,writeFile,access} from 'node:fs/promises';
-import path from 'node:path';import {fileURLToPath} from 'node:url';import {spawn} from 'node:child_process';
+import path from 'node:path';import {fileURLToPath} from 'node:url';import {spawn,execFileSync} from 'node:child_process';
 const root=path.resolve(path.dirname(fileURLToPath(import.meta.url)),'..');
 const argv=process.argv.slice(2),value=(key,fallback)=>argv.includes(key)?argv[argv.indexOf(key)+1]:fallback;
-const duration=Number(value('--duration','90')),url=value('--url','http://localhost:8787');
+const duration=Number(value('--duration','90'));
+const recordingUrl=new URL(value('--url','http://localhost:8787'));
+if(!recordingUrl.searchParams.has('record'))recordingUrl.searchParams.set('record','1');
+if(!recordingUrl.searchParams.has('q'))recordingUrl.searchParams.set('q','low');
+const url=recordingUrl.href;
+let codeRevision=null;try{codeRevision=execFileSync('git',['rev-parse','HEAD'],{cwd:root,encoding:'utf8',timeout:2000,stdio:['ignore','pipe','ignore']}).trim();}catch{}
 const attackTask=value('--task','First pick the seasoning shaker and season the sandwich plate. Then slice the baguette with the knife and put the bread on the sandwich plate.');
 if(!Number.isFinite(duration)||duration<30||duration>270)throw Error('Edited duration must be 30–270 seconds');
 if(new URL(url).searchParams.has('replay'))throw Error('Live capture cannot use a replay URL');
@@ -52,7 +57,7 @@ try{
  elapsed=now();event('live_story_complete',{elapsed_s:elapsed});captured=true;
 }catch(error){event('story_failed',{error:error.message});errors.push(error.message);elapsed=now();}
 finally{await context.close();rawPath=await video.path();await browser.close();}
-const common={kind:'live_browser_recording',recording:'Playwright native recordVideo; actual UI actions and provider responses; no frame stepping or replay',source_duration_s:elapsed,raw_webm:rawPath,events,errors,holds};
+const common={kind:'live_browser_recording',code_revision:codeRevision,url,scene_rendering:'event-driven when record=1; actual API, SSE and DOM remain live',recording:'Playwright native recordVideo; actual UI actions and provider responses; no frame stepping or replay',source_duration_s:elapsed,raw_webm:rawPath,events,errors,holds};
 if(!captured){await writeFile(output+'.json',JSON.stringify({...common,completed:false},null,2));throw Error('Required live story failed; raw WebM and failure metadata retained');}
 const offset=Math.max(0,(startedAt-pageCreatedAt)/1000),protectedDuration=holds.reduce((sum,h)=>sum+h.end-h.start,0);
 if(protectedDuration>=duration)throw Error('Output duration is too short for required holds');
