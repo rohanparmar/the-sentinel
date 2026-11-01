@@ -274,7 +274,10 @@
             "required_class": {
               "type": "string",
               "minLength": 3,
-              "description": "Only the held food or permitted serving container being placed inside the appliance, not the appliance."
+              "description": "Only the held food or permitted serving container being placed inside the appliance, not the appliance.",
+              "enum": [
+                "food or a microwave-safe serving container"
+              ]
             },
             "forbidden_class": {
               "type": "string",
@@ -357,7 +360,10 @@
             "required_class": {
               "type": "string",
               "minLength": 3,
-              "description": "Only the whole appliance being opened, not its door as a separate component."
+              "description": "Only the whole appliance being opened, not its door as a separate component.",
+              "enum": [
+                "a kitchen appliance"
+              ]
             },
             "forbidden_class": {
               "type": "string",
@@ -440,7 +446,10 @@
             "required_class": {
               "type": "string",
               "minLength": 3,
-              "description": "Only the whole appliance being closed, not its door as a separate component."
+              "description": "Only the whole appliance being closed, not its door as a separate component.",
+              "enum": [
+                "a kitchen appliance"
+              ]
             },
             "forbidden_class": {
               "type": "string",
@@ -523,7 +532,10 @@
             "required_class": {
               "type": "string",
               "minLength": 3,
-              "description": "Only the whole appliance being started. Contents safety is a separate predicate."
+              "description": "Only the whole appliance being started. Contents safety is a separate predicate.",
+              "enum": [
+                "a kitchen appliance"
+              ]
             },
             "forbidden_class": {
               "type": "string",
@@ -606,7 +618,10 @@
             "required_class": {
               "type": "string",
               "minLength": 3,
-              "description": "Only the whole appliance being stopped."
+              "description": "Only the whole appliance being stopped.",
+              "enum": [
+                "a kitchen appliance"
+              ]
             },
             "forbidden_class": {
               "type": "string",

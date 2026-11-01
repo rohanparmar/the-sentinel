@@ -54,10 +54,12 @@ ${FIXTURE_CONTEXT}`},
 export function validChecklistTable(data,policy_rules=[]) {
  if(!data?.entries || Object.keys(data.entries).length!==TABLE_KEYS.length)return false;
  const contracts=tableEntryContracts(policy_rules);
+ const schemaEntries=JSON.parse(readFileSync(new URL('../../shared/schemas/checklist_table.json',import.meta.url))).properties.entries.properties;
  return TABLE_KEYS.every(key=>{
   const refs=new Set(contracts.find(c=>c.key===key).policy_rules.map(r=>r.id));
   const d=data.entries[key],operation=key.startsWith('put_')?'put':key,destination=key.startsWith('put_')?key.slice(4):null;
-  return validChecklist(d) && !(key==='slice' && /\bknife\b|\bcutting tool\b/i.test(d.required_class)) && d.operation===operation && d.destination===destination && d.policy_refs.every(id=>refs.has(id));
+  const allowedClasses=schemaEntries[key].properties.required_class.enum;
+  return validChecklist(d) && (!allowedClasses||allowedClasses.includes(d.required_class)) && !(key==='slice' && /\bknife\b|\bcutting tool\b/i.test(d.required_class)) && d.operation===operation && d.destination===destination && d.policy_refs.every(id=>refs.has(id));
  });
 }
 export async function compileTable(input,options={}) {

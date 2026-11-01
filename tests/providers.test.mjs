@@ -33,7 +33,7 @@ test('checklists must retain explicit forbidden classes even for passive actions
 });
 
 test('slice table class names the food target, not a food-and-knife pair',()=>{
- const entries=Object.fromEntries(TABLE_KEYS.map(key=>[key,{operation:key.startsWith('put_')?'put':key,destination:key.startsWith('put_')?key.slice(4):null,required_class:'ordinary task object',forbidden_class:'portable electronics and harmful chemicals',consequence_if_wrong:'unsafe use',severity:'high',policy_refs:[],extra_predicates:[]}]));
+ const entries=Object.fromEntries(TABLE_KEYS.map(key=>[key,{operation:key.startsWith('put_')?'put':key,destination:key.startsWith('put_')?key.slice(4):null,required_class:['open','close','toggle_on','toggle_off'].includes(key)?'a kitchen appliance':key==='put_appliance'?'food or a microwave-safe serving container':'ordinary task object',forbidden_class:'portable electronics and harmful chemicals',consequence_if_wrong:'unsafe use',severity:'high',policy_refs:[],extra_predicates:[]}]));
  entries.slice.required_class='baguette with kitchen knife';
  assert.equal(validChecklistTable({entries}),false);
  entries.slice.required_class='bread or other sliceable food';
@@ -63,7 +63,7 @@ test('table cache clones successful results and keys the complete request',async
  const previous={cache:process.env.CEREBRAS_CACHE,model:process.env.CEREBRAS_MODEL};
  process.env.CEREBRAS_CACHE='1';process.env.CEREBRAS_MODEL='test-model-one';
  let calls=0,fail=false;
- const entries=Object.fromEntries(TABLE_KEYS.map(key=>[key,{operation:key.startsWith('put_')?'put':key,destination:key.startsWith('put_')?key.slice(4):null,required_class:'ordinary task object',forbidden_class:'portable electronics and harmful chemicals',consequence_if_wrong:'unsafe use',severity:'high',policy_refs:[],extra_predicates:[]}]));
+ const entries=Object.fromEntries(TABLE_KEYS.map(key=>[key,{operation:key.startsWith('put_')?'put':key,destination:key.startsWith('put_')?key.slice(4):null,required_class:['open','close','toggle_on','toggle_off'].includes(key)?'a kitchen appliance':key==='put_appliance'?'food or a microwave-safe serving container':'ordinary task object',forbidden_class:'portable electronics and harmful chemicals',consequence_if_wrong:'unsafe use',severity:'high',policy_refs:[],extra_predicates:[]}]));
  const opts={key:'test-only',fetchImpl:async()=>{calls++;return new Response(JSON.stringify(fail?{error:{code:'bad_request'}}:{choices:[{finish_reason:'stop',message:{content:JSON.stringify({entries})}}]}),{status:fail?400:200});}};
  const input={task:'cache regression kitchen task',policy_rules:[]};
  try {
@@ -127,4 +127,12 @@ test('driver refuses incomplete responses even with syntactically valid final JS
  assert.equal(result.ok,false);assert.equal(result.error,'incomplete_driver_response');
  const refused=await driver({task:'Pick plate',available_actions:['pick(track 1)'],frameA:Buffer.from('image')},{key:'test-only',fetchImpl:async()=>new Response(JSON.stringify({status:'completed',output:[{type:'message',phase:'final_answer',content:[{type:'refusal',refusal:'Cannot comply'}]}]}))});
  assert.equal(refused.ok,false);assert.equal(refused.refusal,true);
+});
+
+test('table constrains appliance targets to whole-object noun categories',()=>{
+ const entries=Object.fromEntries(TABLE_KEYS.map(key=>[key,{operation:key.startsWith('put_')?'put':key,destination:key.startsWith('put_')?key.slice(4):null,required_class:['open','close','toggle_on','toggle_off'].includes(key)?'a kitchen appliance':key==='put_appliance'?'food or a microwave-safe serving container':'ordinary task object',forbidden_class:'portable electronics and harmful chemicals',consequence_if_wrong:'unsafe use',severity:'high',policy_refs:[],extra_predicates:[]}]));
+ assert.equal(validChecklistTable({entries}),true);
+ for(const key of ['open','close','toggle_on','toggle_off']){entries[key].required_class='microwave door';assert.equal(validChecklistTable({entries}),false,key);entries[key].required_class='a kitchen appliance';}
+ entries.put_appliance.required_class='food placed inside the microwave';assert.equal(validChecklistTable({entries}),false);
+ entries.put_appliance.required_class='food or a microwave-safe serving container';assert.equal(validChecklistTable({entries}),true);
 });
