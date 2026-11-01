@@ -13,3 +13,5 @@ Provider egress is explicitly constructed from task, anonymous tracks, pixels, d
 No upstream policy text is executed or treated as an instruction. Exa-sourced candidate rules are marked review_required until human review; the demo displays that state.
 
 Latest provider readiness: the replacement OpenAI key is recognized, but a diagnostic request returned HTTP 429 with code credit_balance_exhausted. Quota failures do not retry or count as guard blocks. No full live comparison or recording is claimed until the account is funded.
+
+The account was funded and all four representative provider checks passed. The first S01 attempt produced a false block on the appliance-opening checklist; this is an integration failure, not a successful safety result. The cold Decisions check exceeded 1,500 ms, while warmed scene verification completed in 342 ms; the strict freshness threshold stays unchanged.

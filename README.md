@@ -16,8 +16,8 @@ Open http://localhost:8787. Choose a scenario and C0 (no guard), C1 (same view),
 ## Current verified state
 
 - UI, simulator, receipt capture and local authorization gate are implemented.
-- Cerebras strict checklist calls succeeded in 924 and 975 ms; latest Exa retrieval succeeded in 794 ms.
-- The original OpenAI credential returned HTTP 401. The replacement is accepted, but its project returns `credit_balance_exhausted` (HTTP 429). Fund the OpenAI project before running the live comparison.
+- Provider and model outputs are validated before the local gate can authorize execution.
+- All four providers now pass live preflight after the OpenAI project was funded: Decisions 2,295 ms, Cerebras 871 ms, Responses 3,353 ms and Exa 817 ms. Live task integration is in progress.
 - The bounded six-case benchmark attempted one seed. Every driver request failed; guarded replay had no baseline proposal. There are **no completed tasks and no demonstrated attack-blocking result**. See [the actual scoreboard](results/summary.md).
 - The 18 focused checks pass, including one-use permits, destination/session binding, reset behavior, pixel interception and egress filtering. These checks do not establish live model performance.
 

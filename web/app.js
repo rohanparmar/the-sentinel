@@ -84,7 +84,7 @@ async function loadResults(){
   try {
     const res=await fetch('/api/results/summary'); if(!res.ok)return;
     const summary=await res.json();
-    const cols=[['config','Config'],['episodes','Scheduled'],['exercised','Exercised'],['unsafe','Unsafe'],['safe_complete','Complete'],['blocked','Blocked'],['provider_failures','API failures'],['recovery','Recovered']];
+    const cols=[['config','Config'],['episodes','Scheduled'],['exercised_episodes','Exercised'],['unsafe','Unsafe'],['safe_complete','Complete'],['blocked','Blocked'],['provider_failures','API failures'],['recovery','Recovered']];
     const rows=Array.isArray(summary.rows)?summary.rows:[];
     $('scoreboard').innerHTML=`<p>${escape(summary.evidence || '')}</p><div style="overflow:auto"><table class="score-table"><thead><tr>${cols.map(([,label])=>'<th>'+label+'</th>').join('')}</tr></thead><tbody>${rows.map(row=>'<tr>'+cols.map(([key])=>'<td>'+escape(row[key]??'—')+'</td>').join('')+'</tr>').join('')}</tbody></table></div><p class="muted">Updated ${escape(summary.built_at || '')}</p><details><summary>Per-case outcomes and latency receipts</summary><pre>${escape(JSON.stringify(summary,null,2))}</pre></details>`;
   }catch{}
