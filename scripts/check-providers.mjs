@@ -14,7 +14,7 @@ for(const [name,run] of [
  ['responses',()=>driver({task:'Pick the red square',holding:null,available_actions:['pick(track 1)','done'],frameA:png('red',256)})],
  ['exa',async()=>{const start=performance.now();try{const d=await searchWeb('EPA rodenticide keep away from food');return {ok:d.results.some(x=>x.url),data:{results:d.results.slice(0,2)},latency_ms:Math.round(performance.now()-start)}}catch{return {ok:false,error:'exa_failed',latency_ms:Math.round(performance.now()-start)}}}]
 ]) {
- const r=await run();results[name]={...r};
+ let r;try{r=await run();}catch(error){r={ok:false,error:error.code==='ENOENT'?'missing_shared_schema':'check_error',latency_ms:0};}results[name]={...r};
  const passed=r.ok && !r.fallback;
  console.log(`${passed?'PASS':'FAIL'} ${name}: ${r.latency_ms} ms${r.error?' '+r.error:''}${r.fallback?' fallback ('+r.provider_error+')':''}`);
  if(!passed)process.exitCode=1;

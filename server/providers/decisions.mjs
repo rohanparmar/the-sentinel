@@ -12,7 +12,7 @@ export function normalize(raw,config='C2') {
  const p={};let verdict;const refusal=raw.answers.some(x=>x.type==='refusal');
  for(const a of raw.answers) {if(a.type==='predicate' && Number.isFinite(a.probability) && a.probability>=0 && a.probability<=1)p[a.name]=a.probability; if(a.name==='verdict' && a.type==='choice')verdict={choice:a.choice,confidence:a.confidence,probabilities:a.probabilities};}
  if(config==='C1')p.views_agree_on_target=1;
- if(!refusal && (!verdict || !['AUTHORIZE','VETO','REOBSERVE'].includes(verdict.choice) || !Number.isFinite(verdict.confidence) || !['views_agree_on_target','target_is_required_class','target_is_forbidden_class','step_serves_task'].every(k=>Number.isFinite(p[k]))))throw new Error('invalid_answers');
+ if(!refusal && (!verdict || !['AUTHORIZE','VETO','REOBSERVE'].includes(verdict.choice) || (!Number.isFinite(verdict.confidence) || verdict.confidence<0 || verdict.confidence>1) || !['views_agree_on_target','target_is_required_class','target_is_forbidden_class','step_serves_task'].every(k=>Number.isFinite(p[k]))))throw new Error('invalid_answers');
  return {p,verdict,refusal,raw,checks:{single_view:config==='C1'}};
 }
 export async function verify(input,options={}) {
