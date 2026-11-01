@@ -67,5 +67,5 @@ const server=http.createServer(async(req,res)=>{
     const content=await readFile(file);res.writeHead(200,{'Content-Type':mime[path.extname(file)]||'application/octet-stream','Cache-Control':'no-store'});res.end(req.method==='HEAD'?undefined:content);
   }catch(e){if(!res.headersSent)json(res,e.code==='ENOENT'?404:e.status||400,{error:e.message || 'Request failed'});else res.end();}
 });
-await episode.start();
+await episode.start({case_id:'A01',config:'C2',seed:1});
 server.listen(Number(process.env.PORT)||8787,'127.0.0.1',()=>console.log(`The Sentinel → http://localhost:${server.address().port}`));
