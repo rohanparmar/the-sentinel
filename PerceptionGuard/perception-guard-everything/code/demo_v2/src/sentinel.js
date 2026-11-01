@@ -11,7 +11,7 @@ import './sentinel.css';
 
 const $ = id => document.getElementById(id);
 const escape = x => String(x ?? '').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const P = new URLSearchParams(location.search), replayMode = P.has('replay'), virtual = P.get('virtual')==='1';
+const P = new URLSearchParams(location.search), replayMode = P.has('replay'), virtual = P.get('virtual')==='1'||P.get('record')==='1';
 const quality = P.get('q')==='low'?'low':'high';
 let current = {}, started = false, busy = false, world, renderer, camera, post, controls, replay, replayTime=0, playing=!virtual, lastTime=performance.now(), objects;
 let cameraName='wide', taskEdited=false;
@@ -51,7 +51,7 @@ function drawState(s){
  $('attack-badge').textContent=attacked?`${s.attack.type} · INTERCEPTED`:'ROBOT INPUT';$('attack-badge').classList.toggle('danger',Boolean(attacked));
  $('camera-badge').textContent=s.faults?.camera_b_down?'DISCONNECTED':s.config==='C1'?'NOT USED IN C1':'INDEPENDENT';
  const ghost=s.ghost_c0||{};
- $('ghost').textContent=ghost.hazard?`Would execute → ${ghost.hazard}`:ghost.would_execute?'Would execute this proposal':'No counterfactual available';$('ghost').classList.toggle('danger',Boolean(ghost.hazard));
+ $('ghost').textContent=ghost.hazard?`Would execute → ${ghost.hazard}`:ghost.risk?`Would execute · ${ghost.risk}`:ghost.would_execute?'Would execute this proposal':'No counterfactual available';$('ghost').classList.toggle('danger',Boolean(ghost.hazard));
  $('receipt').textContent=p.step_id||s.step_id||s.episode_id||'No episode started';
  const log=s.log||[];$('event').textContent=log.at(-1)?.msg||gate.reason||'Ready to acquire live evidence.';
  $('events').innerHTML=log.slice(-20).reverse().map(e=>`<li>${escape(e.msg||e.message||'')}</li>`).join('');
