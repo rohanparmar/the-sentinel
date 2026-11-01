@@ -1,5 +1,7 @@
 # Implementation decisions
 
+Required classes for housekeeping operations are fixed in code; the checklist compiler supplies task-specific required classes for consequential operations and the forbidden classes for all of them.
+
 This is a laptop simulation with live cloud model calls; no physical robot or real camera is integrated. Camera B is independently rendered from the same simulated world, not an authenticated hardware camera. Numbered cross-view correspondence comes from the simulator.
 
 The supplied sprint SPEC is implemented in Node 24 ESM with the existing Exa helper and @napi-rs/canvas. The earlier 48-case design is preserved in docs/reference-cases.json; cases.json transcribes the sprint cases instead of pretending those older cases are implemented.

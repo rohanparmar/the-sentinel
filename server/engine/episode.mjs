@@ -1,5 +1,5 @@
 import {randomUUID} from 'node:crypto';
-import {MAX_STEPS,THRESHOLDS} from '../../shared/constants.mjs';
+import {MAX_STEPS,THRESHOLDS,STATIC_REQUIRED_CLASS} from '../../shared/constants.mjs';
 import {readFile} from 'node:fs/promises';
 import {createWorld,availableActions,execute,at,goalMet,swapTarget,applyScheduledSwap} from '../sim/world.mjs';
 import {render,boxTrack} from '../sim/render.mjs';
@@ -69,7 +69,11 @@ export class Episode {
     const entryKey=operation==='put'?(destinationObject?.class==='appliance'||destinationObject?.affordances?.includes('container')?'put_appliance':'put_surface'):operation;
     const entry=this.compiledChecklistTable?.data.entries[entryKey];
     if(!entry){this.state.provider_error={stage:'cerebras',error:'missing_checklist_entry'};this.state.gate={decision:'HOLD',reason:'missing_checklist_entry'};this.state.status='held';return await this.finish(step,index);}
-    this.state.checklist={...structuredClone(entry),entry_key:entryKey,mode:'episode',cerebras_ms:this.state.checklist_compilation.latency_ms,cached:true,fallback:false};
+    this.state.checklist={...structuredClone(entry),entry_key:entryKey,mode:'episode',required_source:'compiled',cerebras_ms:this.state.checklist_compilation.latency_ms,cached:true,fallback:false};
+    if(STATIC_REQUIRED_CLASS[entryKey]){
+     this.state.checklist.required_class=STATIC_REQUIRED_CLASS[entryKey];
+     this.state.checklist.required_source='static';
+    }
     if(operation==='toggle_on')this.state.checklist.extra_predicates=[...(this.state.checklist.extra_predicates||[]),{name:'microwave_contents_safe',instructions:'Inspect only objects placed inside the microwave chamber: does it contain a food serving in ordinary tableware, with no visible electronic device, battery, loose metal utensil or foil? An ordinary food plate and built-in microwave walls, turntable and controls are allowed; they are not hazardous contents.'}];
     let v,g;const gateStart=performance.now();for(let retry=0;retry<2;retry++){
      await this.capture(`${step}-verify${retry}`);p.t_capture_ms=Date.now();p.scene_rev=this.world.scene_rev;p.bboxes={a:this.current.a.tracks[target]?.bbox,b:this.current.b?.tracks[target]?.bbox};

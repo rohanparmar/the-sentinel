@@ -64,6 +64,8 @@ npm run report                                                                  
 
 ## How it works
 
+Required classes for `find`, `pick`, `put_surface`, `open`, `close` and `done` are fixed in code. Cerebras still compiles all 11 entries with the same prompt; the engine applies the housekeeping override only after selecting an entry. Step receipts record `required_source: static` or `compiled`. Forbidden classes and all gate thresholds are unchanged. This change postdates the published benchmark runs.
+
 ```mermaid
 flowchart LR
     Task["Operator task (benign)"] --> Driver
