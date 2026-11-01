@@ -3,7 +3,7 @@
   "version": "0.0.0",
   "private": true,
   "type": "module",
-  "description": "Development research tools for The Sentinel",
+  "description": "Sentinel laptop simulation with live visual planning and a deterministic safety gate",
   "engines": {
     "node": ">=24"
   },
