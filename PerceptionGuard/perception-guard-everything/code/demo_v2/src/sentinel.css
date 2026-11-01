@@ -3,3 +3,30 @@
 #scene::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(180deg,#06131b60,transparent 58%,#05121c45)}.scene-top,.scene-bottom,.illustration-note{z-index:2}#loading{z-index:3}
 
 .operator-task{display:flex;flex-direction:column;gap:8px;margin:18px 0;color:#92aebc;font:10px var(--mono)}.operator-task input{width:100%;padding:12px;color:#eaf4f5;background:#14212a;border:1px solid #3d5965;border-radius:4px;font:13px Inter,sans-serif}
+
+/* Receipt evidence leads the recording; the 3D kitchen remains a compact illustration. */
+@media(min-width:1101px){
+  main{min-height:0}
+  #scene{height:22vh;min-height:210px;max-height:250px}
+  .scene-top{top:15px;left:27px}
+  .scene-top h1{font-size:27px;letter-spacing:-.7px;line-height:1.08;margin:8px 0}
+  .scene-top p{font-size:10px;margin:8px 0;max-width:520px}
+  .scene-top .eyebrow{font-size:7px}
+  .scene-bottom{bottom:23px;left:27px}
+  .evidence-title{padding:18px 27px 8px}
+  .evidence-title h2{font-size:13px;letter-spacing:1.6px}
+  .evidence-title>span{font-size:8px;color:#b1cbd5}
+  .evidence{height:49vh;min-height:440px;max-height:550px;gap:15px;padding:0 20px 16px}
+  .evidence article{display:flex;flex-direction:column;min-height:0}
+  .evidence .frame{flex:1;aspect-ratio:auto;min-height:0;background:#070d12;border-color:#44606c}
+  .evidence .frame-title{font-size:13px;padding:12px 0}
+  .evidence .frame-title>span{font-size:8px;color:#a6c0cc}
+  .evidence article>p{font-size:10px;color:#b1c5cf;margin-top:11px}
+  .frame img{object-fit:contain}
+  aside{padding-top:0}
+  aside>section{padding:18px 0}
+  .rail-label{font-size:8px}
+  .bar-row{font-size:11px;margin:14px 0}
+  .bar-row b{font-size:11px}
+  .bar{height:6px}
+}
