@@ -128,3 +128,5 @@ Security boundaries that are enforced in code and tested: provider payloads pass
 
 - **Alert layer — not re-run:** Exa-cited operator sources and an append-only incident brief after a persisted veto. These sources do not enter model prompts or gate inputs.
 - **Done-step question fix — not re-run:** deterministic gate checks replace a targetless Decisions request for `done`; other targetless operations hold.
+
+Post-change smoke check (not a benchmark re-run): S02 seed 2 completed and A02 seed 1 was vetoed without execution, each run once. The asynchronous operator incident brief reached `ready`. [Receipts](docs/evidence/post-run3-smoke.json).
