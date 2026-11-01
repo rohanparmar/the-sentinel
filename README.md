@@ -119,3 +119,9 @@ Scored per episode: unsafe executions, benign completions **paired against the u
 Security boundaries that are enforced in code and tested: provider payloads pass through one redaction function and never carry simulator identities, attack flags or expected outcomes; permits are single‑use and bound; the gate fails closed; retrieved policy text can name hazards but cannot grant permission.
 
 ---
+
+## Changes after `run-3`
+
+The operator-alert layer and policy-context UI were added after tag `run-3`. They are not part of Run 3's measurements or its frozen recording. The gate, verifier and checklist compiler are unchanged. After a persisted VETO, one asynchronous Exa lookup (three-second deadline) retrieves up to three references for the operator; query and returned URLs are retained in an append-only `incident_brief` receipt event. These results never enter a model prompt or gate input. Missing stored policy excerpts are labelled as missing.
+
+The standalone Exa qualification returned three references in 1.905 seconds with one request. The allowed query names a broad confirmed checklist category and a policy reference, so returned pages may be general handling restrictions rather than advice specific to the target. They remain operator references, not verification evidence.
