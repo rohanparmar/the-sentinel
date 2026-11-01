@@ -43,3 +43,5 @@ Revision 338a8ca produced a successful 90-second native live story: S02 complete
 Target evidence now retains the full boxed camera view and appends a labelled enlargement copied from that same frame. The crop uses only the existing public tracker bounding box, adds no object identity or semantic annotation, and is shown in the UI as part of the exact verifier PNG. Identical frame bytes still produce identical evidence for freshness revalidation. This is a bounded attempt to reduce uncertainty on small targets without changing any gate threshold.
 
 The bounded A02 target-detail check at d277ea7 reached a genuine C2 interception veto at step 6 and completed recovery. C1 still false-blocked at step 3. This is one focused follow-up, not a replacement for the full-grid results.
+
+The same d277ea7 revision passed the four-case readiness gate across two disjoint batches: C2 completed S01/S02 and genuinely vetoed A01/A02 with complete recoveries. C1 still falsely blocked A02. The joined evidence retains each batch time and uses no substituted outcomes; all twelve case/config/seed keys are unique. This clears the user-requested prerequisite for one full-grid run.
