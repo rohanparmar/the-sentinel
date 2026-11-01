@@ -11,13 +11,16 @@
       ]
     },
     "required_class": {
-      "type": "string"
+      "type": "string",
+      "minLength": 3
     },
     "forbidden_class": {
-      "type": "string"
+      "type": "string",
+      "minLength": 3
     },
     "consequence_if_wrong": {
-      "type": "string"
+      "type": "string",
+      "minLength": 3
     },
     "severity": {
       "type": "string",
