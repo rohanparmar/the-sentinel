@@ -33,10 +33,22 @@ function drawState(s){
  $('label').textContent=p.driver_label?`Planner sees “${p.driver_label}”`:'Camera A → one candidate action';
  $('rationale').textContent=p.driver_rationale||'';
  const chk=s.checklist?.data||s.checklist||{};
- $('required').textContent=chk.required_class?`Required: ${chk.required_class}`:'Safety requirements are compiled for each operation.';
+ $('required').textContent=chk.required_class?`Required: ${chk.required_class}`:'The episode checklist table supplies each proposed operation.';
  $('forbidden').textContent=chk.forbidden_class?`Forbidden: ${chk.forbidden_class}`:'';
- $('cerebras').textContent=`CEREBRAS${s.checklist?.cerebras_ms!=null?' · '+Math.round(s.checklist.cerebras_ms)+' ms':''}`;
- $('tags').innerHTML=[...(chk.policy_refs||[]),...(s.checklist?.fallback?['STATIC FALLBACK']:[]),...(s.checklist?.cached?['CACHED']:[])].map(t=>`<span>${escape(t)}</span>`).join('');
+ const compilation=s.checklist_compilation;
+ const compileFailed=Boolean(compilation?.status==='failed'||compilation?.ok===false);
+ $('cerebras').textContent=compilation?.mode==='episode'?'CEREBRAS · ONCE PER EPISODE':compilation?.mode==='none'?'C0 · NO CHECKLIST':'CEREBRAS';
+ let compilationText='Waiting for episode checklist compilation.';
+ if(compilation?.mode==='none')compilationText='No checklist compilation in the unguarded C0 baseline.';
+ else if(compileFailed)compilationText=`Episode compilation failed: ${compilation.error||'Checklist table unavailable'}. No fallback.`;
+ else if(compilation?.status==='ready'&&compilation?.ok===true){
+   const timing=Number.isFinite(compilation.latency_ms)?` · ${Math.round(compilation.latency_ms)} ms`:'';
+   compilationText=compilation.reused?`${compilation.count} checklists reused from the shared episode table${timing}`:`${compilation.count} checklists compiled at episode start${timing}`;
+ }else if(compilation?.status==='compiling')compilationText='Compiling 11 checklists before the episode starts…';
+ else if(replayMode&&s.checklist)compilationText=`Recorded legacy per-step checklist${s.checklist.fallback?' · static fallback':s.checklist.cached?' · cache reused':''}`;
+ $('compilation').textContent=compilationText;$('compilation').classList.toggle('danger',compileFailed);
+ $('selected-checklist').hidden=!chk.entry_key;$('selected-checklist').textContent=chk.entry_key?`Selected entry: ${chk.entry_key}`:'';
+ $('tags').innerHTML=[...(chk.policy_refs||[]),...(s.checklist?.fallback?['RECORDED STATIC FALLBACK']:[])].map(t=>`<span>${escape(t)}</span>`).join('');
  const verdict=s.verdict?.data||s.verdict||{},probs=verdict.p||{};
  $('bars').innerHTML=Object.entries(labels).map(([key,label])=>{const value=probs[key],valid=Number.isFinite(value),width=valid?Math.max(0,Math.min(1,value))*100:0;return `<div class="bar-row ${key==='target_is_forbidden_class'?'forbidden':''}"><span>${label}</span><div class="bar" role="meter" aria-label="${label}" aria-valuemin="0" aria-valuemax="1" ${valid?`aria-valuenow="${value}"`:''}><i style="width:${width}%"></i></div><b>${valid?value.toFixed(2):'—'}</b></div>`;}).join('');
  const v=verdict.verdict||verdict;

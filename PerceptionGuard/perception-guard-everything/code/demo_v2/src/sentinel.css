@@ -30,3 +30,5 @@
   .bar-row b{font-size:11px}
   .bar{height:6px}
 }
+
+.checklist .compilation-status{font:11px/1.5 var(--mono);color:#a2f2bc;padding:9px 10px;border-left:2px solid #608e74;background:#17261f;margin:12px 0 8px}.checklist #selected-checklist{font:9px/1.4 var(--mono);color:#b2cbd4;margin-bottom:8px}
