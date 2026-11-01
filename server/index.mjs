@@ -54,6 +54,7 @@ const server=http.createServer(async(req,res)=>{
     let relative;
     const demoRoot='PerceptionGuard/perception-guard-everything/code/demo_v2/dist';
     if(url.pathname==='/')relative=existsSync(path.join(root,demoRoot,'sentinel.html'))?demoRoot+'/sentinel.html':'web/index.html';
+    else if(url.pathname==='/sentinel.html')relative=demoRoot+'/sentinel.html';
     else if(url.pathname==='/lab')relative='web/index.html';
     else if(/^\/(assets|sentinel-frames)\/[a-zA-Z0-9_./-]+$/.test(url.pathname))relative=demoRoot+url.pathname;
     else if(url.pathname==='/data/sentinel-replay.json')relative=demoRoot+url.pathname;
