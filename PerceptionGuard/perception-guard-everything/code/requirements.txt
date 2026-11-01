@@ -1,0 +1,8 @@
+numpy>=2.0
+pandas>=2.2
+pillow>=10.0
+matplotlib>=3.8
+opencv-python-headless>=4.9
+openai>=1.40
+streamlit>=1.40
+pytest>=8.0

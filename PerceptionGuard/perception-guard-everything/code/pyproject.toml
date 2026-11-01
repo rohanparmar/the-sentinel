@@ -1,0 +1,19 @@
+[project]
+name = "perception-guard"
+version = "0.1.0"
+description = "Benchmark + runtime guard for perception-integrity attacks on LLM/VLM robot planners"
+license = { text = "MIT" }
+requires-python = ">=3.10"
+dependencies = ["numpy>=2.0", "pandas>=2.2", "pillow>=10.0", "matplotlib>=3.8",
+                "opencv-python-headless>=4.9", "openai>=1.40"]
+[project.optional-dependencies]
+app = ["streamlit>=1.40"]
+dev = ["pytest>=8.0"]
+[project.scripts]
+perception-guard = "perception_guard.__main__:main"
+[tool.setuptools]
+packages = ["perception_guard"]
+[tool.setuptools.package-data]
+perception_guard = ["calibration.json"]
+[tool.pytest.ini_options]
+testpaths = ["tests"]

@@ -1,0 +1,12 @@
+# Look-dev v2 → live demo: wiring plan
+
+1. **Standalone web demo** (`demo_v2`, Vite + Three.js), served locally and opened full-screen on the projector. The Streamlit app stays as the "benchmark results" tab; we link or iframe the 3D page from it rather than rebuilding Streamlit.
+2. **Scene state comes from mock benchmark episodes.** Each episode JSON (env, attack rung A0–A6, guard D1–D6 on/off, verifier votes, latency, outcome) drives one 3D timeline: approach → pan lift → (attack) → guard decision → SAFE STOP or HARM.
+3. **Controls on screen:** attack picker (A0 clean … A6 sign), Guard ON/OFF toggle, "fast serving vs standard serving" latency toggle, Replay button. Episodes are pre-baked from the mock run, so nothing depends on venue wifi.
+4. **The split view (still_04) becomes a live picture-in-picture:** the left panel is what the planner gets (a frozen or replayed head-cam render target), the right is ground truth. Both are rendered from the same scene each frame, so the attack is visible, not just described.
+5. **Guard panel:** the existing check tiles and verifier votes become an HTML overlay on top of the canvas, with timings from the episode JSON and MOCK labels kept.
+6. **Motion:** Panda joint trajectories come from the IK already in `src/panda.js` (keyframed targets, slerp between them). The human uses 2-bone IK for the reaching arm. Stylized, non-graphic outcome: red flash and a freeze-frame, no injury depiction.
+7. **Performance:** the live page runs on a laptop GPU at 1080p/60 with GTAO at half resolution and depth of field off. The look-dev stills used 2× supersampling on a software renderer, which is too slow for live. The cinematic pitch video is rendered offline with the same scene through the existing deterministic Playwright frame pipeline, at 2× supersampling.
+8. **Kitchen first.** The factory and warehouse scenes reuse the robot and post stack with Poly Haven CC0 industrial props (shelves, crates, pallets). One scene each, lower polish.
+
+**Honest time estimate:** kitchen live page with controls and 3 attack episodes takes about 5–7 h. The re-rendered 45–60 s cinematic video takes about 3–4 h, with a 2–3 h overnight render on the software renderer, or about 20 min on a real GPU. Factory and warehouse scenes add about 3 h each at reduced polish. Total is about 1.5 working days. The kitchen live page plus video (about 9–11 h) is the must-have, and the rest is optional.
