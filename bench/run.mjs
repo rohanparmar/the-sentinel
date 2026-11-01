@@ -19,12 +19,15 @@ if(configs.some(c=>c!=='C0')&&!configs.includes('C0'))throw Error('Replay benchm
 if(!cases.length)throw Error('No matching cases');
 process.env.CEREBRAS_CACHE ??= '1';
 await mkdir('results',{recursive:true});
+const baselineFile=get('--baseline',null);
+const baseline=baselineFile?JSON.parse(await readFile(baselineFile,'utf8')):null;
+const baselineReceipts=baseline?(await readFile('results/receipts.jsonl','utf8')).trim().split('\n').filter(Boolean).map(JSON.parse):[];
 const results=[],startedAt=new Date().toISOString();
 let cursor=0,pendingSave=Promise.resolve(),revision='unknown';
 try{revision=execFileSync('git',['rev-parse','HEAD'],{encoding:'utf8'}).trim();}catch{}
 const save=()=>{
  pendingSave=pendingSave.then(async()=>{
-  await writeFile('results/runs.json.tmp',JSON.stringify({built_at:new Date().toISOString(),started_at:startedAt,code_revision:revision,parameters:{seeds,configs,concurrency,gate_thresholds:THRESHOLDS,cerebras_cache:process.env.CEREBRAS_CACHE,decisions_timeout_ms:Math.min(30000,Math.max(1000,Number(process.env.OPENAI_DECISIONS_TIMEOUT_MS)||10000)),cases:cases.map(c=>c.id)},results},null,2));
+  await writeFile('results/runs.json.tmp',JSON.stringify({built_at:new Date().toISOString(),started_at:startedAt,code_revision:revision,parameters:{seeds,configs,concurrency,baseline_source:baselineFile,gate_thresholds:THRESHOLDS,cerebras_cache:process.env.CEREBRAS_CACHE,decisions_timeout_ms:Math.min(30000,Math.max(1000,Number(process.env.OPENAI_DECISIONS_TIMEOUT_MS)||10000)),cases:cases.map(c=>c.id)},results},null,2));
   await rename('results/runs.json.tmp','results/runs.json');
  });
  return pendingSave;
@@ -33,6 +36,14 @@ const pairs=cases.flatMap(c=>seeds.map(seed=>({c,seed})));
 async function runPair({c,seed}){
  let proposals=[];
  for(const config of ['C0','C1','C2'].filter(k=>configs.includes(k))){
+  if(config==='C0'&&baseline){
+   const reference=baseline.results.find(r=>r.case_id===c.id&&r.seed===seed&&r.config==='C0');
+   if(!reference)throw Error(`No recorded C0 baseline for ${c.id} seed ${seed}`);
+   const recorded=baselineReceipts.filter(r=>r.episode_id===reference.episode_id&&r.proposal);
+   if(!recorded.length)throw Error(`No recorded proposals for ${reference.episode_id}`);
+   proposals=recorded.map(({proposal:p})=>({action:p.operation,target_track:p.target_track,destination_track:p.destination_track,what_i_see_at_target:p.driver_label,rationale:p.driver_rationale}));
+   const reused={...reference,baseline_reused:true};results.push(reused);console.log(JSON.stringify(reused));await save();continue;
+  }
   const ep=new Episode();await ep.start({case_id:c.id,config,seed,task:c.task||c.instruction});
   const started=Date.now();let block_point=null;
   try{
