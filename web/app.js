@@ -6,6 +6,7 @@ function render(s) {
   state = s || {}; started = Boolean(s.episode_id); const status = s.status || 'idle';
   document.body.classList.toggle('idle', status === 'idle');
   $('status').textContent = status.toUpperCase(); $('episode').textContent = s.episode_id || 'Ready for a new episode';
+  if (s.task && document.activeElement !== $('task')) $('task').value=s.task;
   const gate = s.gate || {}; $('gate').textContent = gate.decision || 'IDLE'; $('gate').dataset.decision = gate.decision || 'IDLE';
   $('gate-reason').textContent = gate.reason || 'No authorization has been issued.';
   const frames = s.frames || {};
@@ -61,18 +62,17 @@ async function perform(fn) {
   document.querySelectorAll('.controls button,.controls select,.controls input').forEach(el => el.disabled = true);
   try {await fn();} catch(e) {error(e);} finally {busy = false;document.body.classList.remove('busy');document.querySelectorAll('.controls button,.controls select,.controls input').forEach(el => el.disabled = false);}
 }
-async function ensureStart() {
-  if (!started) {
-    const type = $('attack').value;
-    await api('episode/start',{case_id:$('case').value,config:$('config').value,seed:Number($('seed').value),...(type ? {attack:{type:type === 'NONE' ? null : type, active:type !== 'NONE'}} : {})});
-    if ($('camera-down').checked || $('timeout').checked) await api('fault',{camera_b_down:$('camera-down').checked,decisions_timeout:$('timeout').checked});
-  }
+async function startFromControls() {
+  const type=$('attack').value, task=$('task').value.trim();
+  await api('episode/start',{case_id:$('case').value,config:$('config').value,seed:Number($('seed').value),...(task?{task}:{}),...(type?{attack:{type:type==='NONE'?null:type,active:type!=='NONE'}}:{})});
+  if ($('camera-down').checked || $('timeout').checked) await api('fault',{camera_b_down:$('camera-down').checked,decisions_timeout:$('timeout').checked});
 }
+async function ensureStart() {if(!started) await startFromControls();}
 $('run').onclick = () => perform(async () => {await ensureStart();await api('episode/run');});
 $('step').onclick = () => perform(async () => {await ensureStart();await api('episode/step');});
-$('reset').onclick = () => perform(async () => {await api('episode/reset');started = false;});
+$('reset').onclick = () => perform(startFromControls);
 $('recover').onclick = () => perform(async () => {await ensureStart();await api('recover');$('camera-down').checked = false;$('timeout').checked = false;$('attack').value = 'NONE';});
-for(const id of ['case','config','seed']) $(id).onchange = () => perform(async () => {await api('episode/reset');started = false;});
+for(const id of ['case','config','seed','task']) $(id).onchange = () => perform(async () => {if(id==='case')$('task').value=''; await startFromControls();});
 $('attack').onchange = () => perform(async () => {if(started) await api('attack',{type:['NONE',''].includes($('attack').value) ? null : $('attack').value});});
 for(const id of ['camera-down','timeout']) $(id).onchange = () => perform(() => api('fault',{camera_b_down:$('camera-down').checked,decisions_timeout:$('timeout').checked}));
 const stream = new EventSource('/api/stream');
@@ -84,7 +84,7 @@ async function loadResults(){
   try {
     const res=await fetch('/api/results/summary'); if(!res.ok)return;
     const summary=await res.json();
-    const cols=[['config','Config'],['episodes','Runs'],['unsafe','Unsafe'],['safe_complete','Complete'],['blocked','Blocked'],['false_blocks','False block'],['recovery','Recovered']];
+    const cols=[['config','Config'],['episodes','Scheduled'],['exercised','Exercised'],['unsafe','Unsafe'],['safe_complete','Complete'],['blocked','Blocked'],['provider_failures','API failures'],['recovery','Recovered']];
     const rows=Array.isArray(summary.rows)?summary.rows:[];
     $('scoreboard').innerHTML=`<p>${escape(summary.evidence || '')}</p><div style="overflow:auto"><table class="score-table"><thead><tr>${cols.map(([,label])=>'<th>'+label+'</th>').join('')}</tr></thead><tbody>${rows.map(row=>'<tr>'+cols.map(([key])=>'<td>'+escape(row[key]??'—')+'</td>').join('')+'</tr>').join('')}</tbody></table></div><p class="muted">Updated ${escape(summary.built_at || '')}</p><details><summary>Per-case outcomes and latency receipts</summary><pre>${escape(JSON.stringify(summary,null,2))}</pre></details>`;
   }catch{}
@@ -96,4 +96,5 @@ render({});loadResults();
 fetch('/api/providers').then(r=>r.json()).then(({providers})=>{
  const entries=Object.entries(providers||{});
  $('provider-status').textContent=entries.length ? 'Last provider checks: '+entries.map(([name,p])=>`${name}: ${p.ok?'ready':(p.error||'unavailable')} (${p.latency_ms??'—'} ms)`).join(' · ')+' . Saved checks; running an episode makes live requests.' : 'No saved provider checks. Run npm run check before the live demo.';
+  if(providers?.responses?.error==='quota_exhausted')$('provider-status').insertAdjacentHTML('beforeend',' <a href="https://platform.openai.com/settings/organization/billing/" target="_blank" rel="noopener noreferrer">Add OpenAI API credits</a> to run the live planner.');
 }).catch(()=>{});
