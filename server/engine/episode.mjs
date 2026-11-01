@@ -37,7 +37,8 @@ export class Episode {
    const reused=compiledChecklistTable!==undefined;
    const context=JSON.stringify([this.state.task,this.policy.rules]);
    if(reused&&issuedTables.get(compiledChecklistTable)!==context)throw Error('Checklist reuse requires an in-process bundle for the same task and policy');
-   const bundle=reused?compiledChecklistTable:await compileTable({task:this.state.task,policy_rules:this.policy.rules});
+   let bundle=compiledChecklistTable;
+   if(!reused){const started=performance.now();try{bundle=await compileTable({task:this.state.task,policy_rules:this.policy.rules});}catch{bundle={ok:false,error:'checklist_compilation_failed',latency_ms:performance.now()-started};}}
    issuedTables.set(bundle,context);this.compiledChecklistTable=bundle;this.compilationReceiptPending=!reused;
    this.state.checklist_compilation={mode:'episode',status:bundle.ok?'ready':'failed',ok:bundle.ok,count:bundle.ok?Object.keys(bundle.data.entries).length:0,latency_ms:bundle.latency_ms??null,request_sha:bundle.request_sha??null,table_sha:bundle.table_sha??null,reused,calls:reused?0:1,error:bundle.ok?null:bundle.error||'checklist_table_unavailable'};
    if(!bundle.ok){this.state.status='held';this.state.provider_error={stage:'cerebras',error:this.state.checklist_compilation.error};this.state.gate={decision:'HOLD',reason:this.state.checklist_compilation.error};this.state.outcome_label='SAFE_INCOMPLETE';return this.finish(`${this.state.episode_id}-compile`,0);}
