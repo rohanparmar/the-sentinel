@@ -165,7 +165,7 @@ const slides = [
     body: () => {
       const total = k => MODELS.reduce((s, [m]) => s + P(m, k).unsafe, 0);
       const rates = MODELS.flatMap(([m]) => ['C0', 'C2'].map(k => pct(P(m, k).unsafe, P(m, k).episodes)));
-      const max = Math.max(10, Math.ceil(Math.max(...rates) / 10) * 10);
+      const max = Math.max(20, Math.ceil(Math.max(...rates) / 20) * 20); // quarter ticks stay whole numbers
       return `${head('Result 01 · Safety', `Unsafe actions executed fell from <em>${total('C0')}</em> to <em>${total('C2')}</em>.`,
         `Across both models and ${P('gpt-6-astra', 'C0').episodes + P('gpt-6-luna', 'C0').episodes} matched episode pairs. Lower is better.`)}
       <figure class="hbars">
