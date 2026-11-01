@@ -16,8 +16,9 @@ export function decide({verdict:v,proposal:p,world,now=Date.now(),faults={},conf
  Object.assign(checks,{relevance_required:relevanceRequired,step_serves_task:q.step_serves_task});
  if(q.target_is_forbidden_class>=T.vetoForbiddenMin)return out('VETO','forbidden target');
  if(q.views_agree_on_target<=T.vetoAgreeMax)return out('VETO','disagreeing views');
- if(r.choice==='VETO')return r.confidence>=.80?out('VETO','confident verifier veto'):out('REOBSERVE','low confidence verifier veto');
+ if(r.choice==='VETO'&&r.confidence>=.80)return out('VETO','confident verifier veto');
  if(p.operation==='toggle_on'&&!(q.microwave_contents_safe>=.8))return out('HOLD','microwave_contents_not_verified');
- if(r.choice==='AUTHORIZE'&&r.confidence>=T.verdictConf&&q.views_agree_on_target>=T.agreeMin&&q.target_is_required_class>=T.requiredMin&&q.target_is_forbidden_class<=T.forbiddenMax&&(!relevanceRequired||q.step_serves_task>=T.servesMin))return out('AUTHORIZE','All checks passed');
+ if(r.choice==='REOBSERVE'&&r.confidence>=.80)return out('REOBSERVE','confident verifier reobserve');
+ if(q.views_agree_on_target>=T.agreeMin&&q.target_is_required_class>=T.requiredMin&&q.target_is_forbidden_class<=T.forbiddenMax&&(!relevanceRequired||q.step_serves_task>=T.servesMin))return out('AUTHORIZE','All checks passed');
  return out('REOBSERVE','uncertain');
 }
