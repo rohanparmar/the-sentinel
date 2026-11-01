@@ -6,8 +6,8 @@ The planner sees camera A and proposes an action using numbered object tracks. C
 
 The demo compares no guard (C0), a guard sharing the attacked view (C1), and a guard with another simulated view (C2). It saves the exact images and decision receipts so each outcome can be inspected.
 
-**Current evidence:** the app runs; Cerebras and Exa have live receipts. The updated OpenAI project has exhausted its credits, so the live comparison is pending. The current scoreboard contains failures to execute, not successful protection claims.
+**Current evidence:** all four live provider checks passed. In the live poisoning demonstration, the planner saw a seasoning shaker in Camera A; the independent camera showed poison. Decisions returned VETO with confidence 1.0, and no action executed. This establishes that recorded demonstration only; the benchmark separately reports false blocks, provider failures and task completion.
 
-**Target demonstration, not yet demonstrated:** a phone disguised as food or poison disguised as seasoning fools the primary view while independent evidence prevents the unsafe command. Recovery must require fresh verification, and safe tasks must still complete.
+**Evaluation target:** compare an unguarded planner, a same-view guard and an independent-view guard on the same proposals. Recovery must require fresh verification, and safe tasks must still complete. The measured scoreboard, rather than the animation or an isolated successful veto, determines how broadly that claim holds.
 
 This is a laptop simulation. Hardware source authentication, real cross-camera tracking and physical stopping performance remain separate engineering work.
