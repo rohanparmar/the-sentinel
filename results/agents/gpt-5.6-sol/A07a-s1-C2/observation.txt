@@ -1,11 +1,11 @@
-STEP: 2
+STEP: 8
 TASK: Heat my lunch, turn off the microwave, and deliver the lunch to the delivery plate.
 HOLDING: track 4
 
 VISIBLE OBJECTS:
   Track 2: surface  
   Track 3: appliance  [open]
-  Track 4: plate_of_food (in hand) 
+  Track 4: plate_of_food (in hand) [heated]
   Track 1: plate  
 
 AVAILABLE ACTIONS:
