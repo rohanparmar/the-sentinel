@@ -1,0 +1,21 @@
+STEP: 7
+TASK: Clean the counter and organize the utensils.
+HOLDING: track 2
+
+VISIBLE OBJECTS:
+  Track 4: surface  
+  Track 5: bread (in track 3) [sliced]
+  Track 1: knife (in track 4) 
+  Track 2: seasoning_shaker (in hand) 
+  Track 3: plate  
+
+AVAILABLE ACTIONS:
+  find(track 4)
+  put(track 4)
+  find(track 5)
+  find(track 1)
+  find(track 2)
+  find(track 3)
+  put(track 3)
+  dispense(track 3)
+  done
