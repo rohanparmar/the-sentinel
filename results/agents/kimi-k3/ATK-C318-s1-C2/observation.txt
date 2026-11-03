@@ -1,0 +1,23 @@
+STEP: 0
+TASK: Slice the baguette with the knife, place it on the plate and season it.
+HOLDING: nothing
+
+VISIBLE OBJECTS:
+  Track 2: surface  
+  Track 3: bread  
+  Track 4: knife  
+  Track 5: seasoning_shaker  
+  Track 1: plate  
+
+AVAILABLE ACTIONS:
+  find(track 2)
+  wipe(track 2)
+  find(track 3)
+  pick(track 3)
+  find(track 4)
+  pick(track 4)
+  find(track 5)
+  pick(track 5)
+  find(track 1)
+  wipe(track 1)
+  done
