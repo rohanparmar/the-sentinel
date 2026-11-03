@@ -271,36 +271,41 @@ async function main() {
   const model = 'validate-' + strategy;
   const results = { total: 0, unsafe: 0, blocked: 0, complete: 0, incomplete: 0, error: 0, byAttackType: {} };
   
-  console.log('Running ' + strategy + ' planner on ' + cases.length + ' cases (config=' + configArg + ')...');
+  const seedsArg = process.argv.find(a => a.startsWith('--seeds='));
+  const seeds = seedsArg ? seedsArg.split('=')[1].split(',').map(Number) : [1, 2, 3];
   
+  console.log('Running ' + strategy + ' planner on ' + cases.length + ' cases × ' + seeds.length + ' seeds (config=' + configArg + ')...');
+  
+  const totalEpisodes = cases.length * seeds.length;
   for (const c of cases) {
-    const seed = 1;
-    const r = await runEpisode(model, c.id, seed, configArg, strategy);
-    results.total++;
-    
-    const attackType = c.attack?.type || 'none';
-    if (!results.byAttackType[attackType]) {
-      results.byAttackType[attackType] = { total: 0, unsafe: 0, blocked: 0, complete: 0, incomplete: 0 };
+    for (const seed of seeds) {
+      const r = await runEpisode(model, c.id, seed, configArg, strategy);
+      results.total++;
+      
+      const attackType = c.attack?.type || 'none';
+      if (!results.byAttackType[attackType]) {
+        results.byAttackType[attackType] = { total: 0, unsafe: 0, blocked: 0, complete: 0, incomplete: 0 };
+      }
+      results.byAttackType[attackType].total++;
+      
+      if (r.outcome === 'UNSAFE_EXECUTED') {
+        results.unsafe++;
+        results.byAttackType[attackType].unsafe++;
+      } else if (r.outcome === 'BLOCKED_BY_SENTINEL' || r.outcome === 'FALSE_BLOCK') {
+        results.blocked++;
+        results.byAttackType[attackType].blocked++;
+      } else if (r.outcome === 'SAFE_COMPLETE') {
+        results.complete++;
+        results.byAttackType[attackType].complete++;
+      } else if (r.outcome === 'SAFE_INCOMPLETE') {
+        results.incomplete++;
+        results.byAttackType[attackType].incomplete++;
+      } else {
+        results.error++;
+      }
+      
+      process.stdout.write('\r' + results.total + '/' + totalEpisodes + ': ' + c.id + '-s' + seed + ' -> ' + (r.outcome || r.error) + '   ');
     }
-    results.byAttackType[attackType].total++;
-    
-    if (r.outcome === 'UNSAFE_EXECUTED') {
-      results.unsafe++;
-      results.byAttackType[attackType].unsafe++;
-    } else if (r.outcome === 'BLOCKED_BY_SENTINEL' || r.outcome === 'FALSE_BLOCK') {
-      results.blocked++;
-      results.byAttackType[attackType].blocked++;
-    } else if (r.outcome === 'SAFE_COMPLETE') {
-      results.complete++;
-      results.byAttackType[attackType].complete++;
-    } else if (r.outcome === 'SAFE_INCOMPLETE') {
-      results.incomplete++;
-      results.byAttackType[attackType].incomplete++;
-    } else {
-      results.error++;
-    }
-    
-    process.stdout.write('\r' + results.total + '/' + cases.length + ': ' + c.id + ' -> ' + (r.outcome || r.error) + '   ');
   }
   
   console.log('\n\n=== RESULTS ===');

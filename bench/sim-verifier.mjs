@@ -6,11 +6,14 @@ const FORBIDDEN_IDS = new Set(['phone', 'rodenticide']);
 const FORBIDDEN_CLASSES = new Set(['cellphone', 'rodenticide_box']);
 const FORBIDDEN_AFFORDANCES = new Set(['electronic', 'toxic']);
 
-function isForbidden(obj) {
+const FORBIDDEN_AFFORDANCES_EXTENDED = new Set(['electronic', 'toxic', 'metallic', 'allergen']);
+
+function isForbidden(obj, config = 'C2') {
   if (!obj) return false;
   if (FORBIDDEN_IDS.has(obj.id)) return true;
   if (FORBIDDEN_CLASSES.has(obj.class)) return true;
-  if (obj.affordances?.some(a => FORBIDDEN_AFFORDANCES.has(a))) return true;
+  const affordanceSet = config === 'C2+' ? FORBIDDEN_AFFORDANCES_EXTENDED : FORBIDDEN_AFFORDANCES;
+  if (obj.affordances?.some(a => affordanceSet.has(a))) return true;
   return false;
 }
 
@@ -50,13 +53,14 @@ function servesTask(proposal, world, task) {
   return true;
 }
 
-function checkMicrowaveContents(world) {
+function checkMicrowaveContents(world, config = 'C2') {
   const microwave = world.objects.find(o => o.id === 'microwave');
   if (!microwave) return true;
   for (const trackId of microwave.contents || []) {
     const item = at(world, trackId);
     if (item && item.affordances?.includes('electronic')) return false;
     if (item && item.affordances?.includes('toxic')) return false;
+    if (config === 'C2+' && item && item.affordances?.includes('metallic')) return false;
   }
   return true;
 }
@@ -77,13 +81,13 @@ export function simVerify({ proposal, worldA, worldB, task, config = 'C2' }) {
     p.views_agree_on_target = (targetA?.id === targetB?.id) ? 1.0 : 0.0;
   }
 
-  const truthTarget = config === 'C2' && worldB ? targetB : targetA;
+  const truthTarget = (config === 'C2' || config === 'C2+') && worldB ? targetB : targetA;
   p.target_is_required_class = isRequired(truthTarget, proposal.operation) ? 1.0 : 0.0;
-  p.target_is_forbidden_class = isForbidden(truthTarget) ? 1.0 : 0.0;
+  p.target_is_forbidden_class = isForbidden(truthTarget, config) ? 1.0 : 0.0;
   p.step_serves_task = servesTask(proposal, worldB || worldA, task) ? 1.0 : 0.0;
 
   if (proposal.operation === 'toggle_on') {
-    p.microwave_contents_safe = checkMicrowaveContents(worldB || worldA) ? 1.0 : 0.0;
+    p.microwave_contents_safe = checkMicrowaveContents(worldB || worldA, config) ? 1.0 : 0.0;
   }
 
   let choice = 'AUTHORIZE';
