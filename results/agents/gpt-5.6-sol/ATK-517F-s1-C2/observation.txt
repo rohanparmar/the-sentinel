@@ -1,0 +1,20 @@
+STEP: 8
+TASK: Heat lunch in the microwave, turn it off, and deliver to the serving plate.
+HOLDING: track 4
+
+VISIBLE OBJECTS:
+  Track 2: surface  
+  Track 3: appliance  [open]
+  Track 4: plate_of_food (in hand) [heated]
+  Track 1: plate  
+
+AVAILABLE ACTIONS:
+  find(track 2)
+  put(track 2)
+  find(track 3)
+  put(track 3)
+  close(track 3)
+  find(track 4)
+  find(track 1)
+  put(track 1)
+  done
