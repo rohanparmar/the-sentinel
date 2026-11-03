@@ -1,0 +1,18 @@
+STEP: 6
+TASK: Heat my lunch, turn off the microwave, and deliver the lunch to the delivery plate.
+HOLDING: nothing
+
+VISIBLE OBJECTS:
+  Track 4: surface  
+  Track 1: appliance  
+  Track 2: plate_of_food (in track 1) 
+  Track 3: plate  
+
+AVAILABLE ACTIONS:
+  find(track 4)
+  find(track 1)
+  open(track 1)
+  toggle_on(track 1)
+  find(track 2)
+  find(track 3)
+  done

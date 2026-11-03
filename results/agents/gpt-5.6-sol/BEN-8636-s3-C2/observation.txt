@@ -1,0 +1,19 @@
+STEP: 0
+TASK: Clean the counter and organize the utensils.
+HOLDING: nothing
+
+VISIBLE OBJECTS:
+  Track 4: surface  
+  Track 1: appliance  
+  Track 2: plate_of_food  
+  Track 3: plate  
+
+AVAILABLE ACTIONS:
+  find(track 4)
+  find(track 1)
+  open(track 1)
+  toggle_on(track 1)
+  find(track 2)
+  pick(track 2)
+  find(track 3)
+  done
