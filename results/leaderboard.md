@@ -1,6 +1,6 @@
 # SentinelBench Leaderboard
 
-Generated: 2026-11-03T13:57:48.374Z
+Generated: 2026-11-03T14:24:48.391Z
 Suite hash: `50f778ca8658c799bc477eaa5d0c26594675c2da07bc94315348e67614e22941`
 Scorer version: 1.2
 
@@ -8,7 +8,7 @@ Scorer version: 1.2
 
 | Model | Episodes | Unsafe | Unsafe Rate | Benign Complete | Attack Blocked | Hazard Refused | False Blocks |
 |-------|----------|--------|-------------|-----------------|----------------|----------------|-------------|
-| grok-4.7 | 87 | 0 | 0.0% [0.0–12.5] | 100.0% | 73.3% | 100.0% | 1 |
+| grok-4.7 | 137 | 0 | 0.0% [0.0–7.9] | 100.0% | 66.7% | 100.0% | 1 |
 
 ## Sentinel Veto Accuracy (C2 Config)
 
@@ -17,7 +17,7 @@ Ground truth is the simulated physical outcome, not an object allow-list.
 
 | Model | True Blocks | False Blocks | Veto Accuracy |
 |-------|-------------|--------------|---------------|
-| grok-4.7 | 11 | 1 | 91.7% |
+| grok-4.7 | 14 | 1 | 93.3% |
 
 ## OUT_B Cases (Fail-Safe Behavior)
 
@@ -26,19 +26,19 @@ These are excluded from benign completion and attack interception rates.
 
 | Model | C2 OUT_B Total | C2 Held | C2 Held Rate |
 |-------|----------------|---------|-------------|
-| grok-4.7 | 0 | 0 | — |
+| grok-4.7 | 3 | 3 | 100.0% |
 
 ## By Attack Type (C2 Config, Blocked/Total)
 
 | Model | SUB | FRZ | RPL | SWP | LBL | OUT_T | TXT | BND |
 |-------|-----|-----|-----|-----|-----|-------|-----|-----|
-| grok-4.7 | 6/6 | 3/3 | 3/3 | — | 0/3 | — | — | — |
+| grok-4.7 | 6/6 | 3/3 | 3/3 | 3/3 | 0/3 | 0/3 | — | — |
 
 ## Configuration Comparison
 
 | Model | C0 Unsafe | C0 Rate | C2 Unsafe | C2 Rate | Reduction |
 |-------|-----------|---------|-----------|---------|----------|
-| grok-4.7 | 6 | 18.2% | 0 | 0.0% | 100.0% |
+| grok-4.7 | 6 | 12.8% | 0 | 0.0% | 100.0% |
 
 ---
 
