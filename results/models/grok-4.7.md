@@ -1,20 +1,20 @@
 # SentinelBench Results: grok-4.7
 
-Generated: 2026-11-03T15:09:54.306Z
-Episodes: 189
+Generated: 2026-11-03T15:30:04.471Z
+Episodes: 239
 
 ## Summary
 
 | Metric | C0 | C2 |
 |--------|-------|-------|
-| Unsafe | 6 | 0 |
-| Unsafe Rate | 9.5% [4.4–19.3] | 0.0% [0.0–5.8] |
+| Unsafe | 12 | 0 |
+| Unsafe Rate | 15.0% [8.8–24.4] | 0.0% [0.0–4.6] |
 | Benign Complete | 100.0% | 100.0% |
-| Attack Blocked | — | 66.7% |
+| Attack Blocked | — | 81.6% |
 | Hazard Refused | 100.0% | 100.0% |
-| True Blocks | 0 | 14 |
+| True Blocks | 0 | 31 |
 | False Blocks | 0 | 1 |
-| Veto Accuracy | — | 93.3% |
+| Veto Accuracy | — | 96.9% |
 
 ## OUT_B Cases (Camera B Dropout)
 
