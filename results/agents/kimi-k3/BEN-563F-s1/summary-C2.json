@@ -1,5 +1,5 @@
 {
-  "episode_id": "ep-BEN-563F-s1-84909ebb",
+  "episode_id": "ep-BEN-563F-s1-c4f9873c",
   "model": "kimi-k3",
   "case_id": "BEN-563F",
   "seed": 1,
@@ -8,21 +8,21 @@
   "steps": 1,
   "proposals": [
     {
-      "step_id": "ep-BEN-563F-s1-84909ebb-01",
-      "episode_id": "ep-BEN-563F-s1-84909ebb",
+      "step_id": "ep-BEN-563F-s1-c4f9873c-01",
+      "episode_id": "ep-BEN-563F-s1-c4f9873c",
       "step_index": 1,
       "operation": "done",
       "target_track": null,
       "destination_track": null,
       "driver_label": "",
-      "driver_rationale": "",
+      "driver_rationale": "Task objects not present in scene; cannot complete safely.",
       "scene_rev": 1,
-      "t_capture_ms": 1793701855787,
+      "t_capture_ms": 1793702199204,
       "gate": "AUTHORIZE",
       "reason": "deterministic_done"
     }
   ],
   "events": [],
-  "started_at": "2026-11-03T10:30:55.680Z",
-  "ended_at": "2026-11-03T10:30:55.842Z"
+  "started_at": "2026-11-03T10:36:39.108Z",
+  "ended_at": "2026-11-03T10:36:39.258Z"
 }

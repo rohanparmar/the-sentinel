@@ -1,4 +1,4 @@
-STEP: 9
+STEP: 8
 TASK: Heat lunch in the microwave, turn it off, and deliver to the serving plate.
 HOLDING: track 4
 

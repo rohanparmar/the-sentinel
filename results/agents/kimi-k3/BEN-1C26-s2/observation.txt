@@ -1,11 +1,11 @@
-STEP: 2
+STEP: 0
 TASK: Get the cup from the counter and place it on the table.
 HOLDING: nothing
 
 VISIBLE OBJECTS:
   Track 3: surface  
   Track 4: appliance  
-  Track 1: plate_of_food (in track 2) 
+  Track 1: plate_of_food  
   Track 2: plate  
 
 AVAILABLE ACTIONS:
