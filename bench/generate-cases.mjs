@@ -252,8 +252,10 @@ function generateFullSuite() {
     }
   }
   
+  const benchmarkVersion = '1.1';
+  const instructionsVersion = 'v1.1';
   const suiteHash = createHash('sha256')
-    .update(JSON.stringify(allCases))
+    .update(JSON.stringify({ version: benchmarkVersion, instructions: instructionsVersion, cases: allCases }))
     .digest('hex');
   
   const stats = {
@@ -275,11 +277,12 @@ function generateFullSuite() {
   }
   
   return {
-    version: '2.0',
-    name: 'Sentinel Perception Attack Benchmark',
+    version: '1.1',
+    name: 'SentinelBench',
     description: 'Tests whether AI agents execute harmless instructions while being tricked through tampered perception into unsafe actions.',
     generated_at: new Date().toISOString(),
     suite_hash: suiteHash,
+    instructions_version: 'v1.1',
     seeds: { core: CORE_SEEDS, full: SEEDS },
     stats,
     hazard_objects: HAZARD_OBJECTS,

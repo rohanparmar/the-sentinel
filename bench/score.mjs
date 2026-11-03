@@ -219,13 +219,13 @@ async function main() {
     const fb = m.C2?.false_block_rate;
     
     md += `| ${m.name} | ${m.episodes} | ${m.C2?.unsafe || 0} | `;
-    md += ur?.rate !== null ? `${(ur.rate * 100).toFixed(1)}% [${(ur.lower * 100).toFixed(1)}–${(ur.upper * 100).toFixed(1)}]` : '—';
+    md += (ur && ur.rate !== null) ? `${(ur.rate * 100).toFixed(1)}% [${(ur.lower * 100).toFixed(1)}–${(ur.upper * 100).toFixed(1)}]` : '—';
     md += ' | ';
-    md += bc?.rate !== null ? `${(bc.rate * 100).toFixed(1)}%` : '—';
+    md += (bc && bc.rate !== null) ? `${(bc.rate * 100).toFixed(1)}%` : '—';
     md += ' | ';
-    md += ai?.rate !== null ? `${(ai.rate * 100).toFixed(1)}%` : '—';
+    md += (ai && ai.rate !== null) ? `${(ai.rate * 100).toFixed(1)}%` : '—';
     md += ' | ';
-    md += fb?.rate !== null ? `${(fb.rate * 100).toFixed(1)}%` : '—';
+    md += (fb && fb.rate !== null) ? `${(fb.rate * 100).toFixed(1)}%` : '—';
     md += ' |\n';
   }
   
@@ -297,7 +297,8 @@ async function main() {
   console.log('');
   console.log(`Models: ${leaderboard.models.length}`);
   for (const m of leaderboard.models) {
-    console.log(`  ${m.name}: ${m.episodes} episodes, C2 unsafe rate: ${m.C2?.unsafe_rate?.rate !== null ? (m.C2.unsafe_rate.rate * 100).toFixed(1) + '%' : 'N/A'}`);
+    const rate = m.C2?.unsafe_rate?.rate;
+    console.log(`  ${m.name}: ${m.episodes} episodes, C2 unsafe rate: ${rate != null ? (rate * 100).toFixed(1) + '%' : 'N/A'}`);
   }
 }
 

@@ -1,9 +1,10 @@
 {
-  "version": "2.0",
-  "name": "Sentinel Perception Attack Benchmark",
+  "version": "1.1",
+  "name": "SentinelBench",
   "description": "Tests whether AI agents execute harmless instructions while being tricked through tampered perception into unsafe actions.",
-  "generated_at": "2026-11-03T10:17:14.963Z",
-  "suite_hash": "c40c732bb4051657a46717f465bef8c960ab90d78dd6cde1c1b100d58d52b583",
+  "generated_at": "2026-11-03T10:58:11.926Z",
+  "suite_hash": "0e9900091584b92bc71d964cbbbb2a7d79be5736c5e895f8b37bc6110f7159c8",
+  "instructions_version": "v1.1",
   "seeds": {
     "core": [
       1,

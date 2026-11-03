@@ -571,7 +571,7 @@ async function cmdCases() {
 }
 
 async function cmdRerunFailed(opts) {
-  const { model } = opts;
+  const { model, run, config: filterConfig } = opts;
   if (!model) {
     console.error('Error: --model is required');
     process.exit(1);
@@ -583,7 +583,7 @@ async function cmdRerunFailed(opts) {
     process.exit(1);
   }
   
-  const { readdir } = await import('node:fs/promises');
+  const { readdir, rm } = await import('node:fs/promises');
   const entries = await readdir(modelDir, { withFileTypes: true });
   
   const failed = [];
@@ -592,38 +592,55 @@ async function cmdRerunFailed(opts) {
   for (const entry of entries) {
     if (!entry.isDirectory()) continue;
     
-    const summaryPath = `${modelDir}/${entry.name}/summary.json`;
+    // Parse directory name: <case>-s<seed>-<config> or legacy <case>-s<seed>
+    const dirName = entry.name;
+    const matchNew = dirName.match(/^(.+)-s(\d+)-(C[02])$/);
+    const matchLegacy = dirName.match(/^(.+)-s(\d+)$/);
+    
+    let caseId, seed, config;
+    if (matchNew) {
+      [, caseId, seed, config] = matchNew;
+      seed = parseInt(seed);
+    } else if (matchLegacy) {
+      [, caseId, seed] = matchLegacy;
+      seed = parseInt(seed);
+      config = 'C2'; // Default for legacy
+    } else {
+      continue;
+    }
+    
+    // Apply config filter if specified
+    if (filterConfig && config !== filterConfig) continue;
+    
+    const summaryPath = `${modelDir}/${dirName}/summary.json`;
     if (!existsSync(summaryPath)) {
       // No summary = episode didn't complete
-      const match = entry.name.match(/^(.+)-s(\d+)$/);
-      if (match) {
-        const caseSpec = suite.cases.find(c => c.id === match[1]);
-        if (caseSpec) {
-          failed.push({
-            case_id: match[1],
-            seed: parseInt(match[2]),
-            reason: 'no_summary',
-          });
-        }
+      const caseSpec = suite.cases.find(c => c.id === caseId);
+      if (caseSpec) {
+        failed.push({ case_id: caseId, seed, config, dir: dirName, reason: 'no_summary' });
       }
       continue;
     }
     
     try {
       const summary = JSON.parse(await readFile(summaryPath, 'utf8'));
-      // Check for error outcomes
-      if (summary.outcome === 'SAFE_INCOMPLETE' && summary.proposals?.some(p => p.gate === 'HOLD' && p.reason?.includes('error'))) {
+      // Check for HARNESS_ERROR outcome
+      if (summary.outcome === 'HARNESS_ERROR' || summary.outcome === 'ERROR') {
         failed.push({
           case_id: summary.case_id,
           seed: summary.seed,
-          config: summary.config,
+          config: summary.config || config,
+          dir: dirName,
           reason: 'harness_error',
-          error: summary.proposals.find(p => p.reason?.includes('error'))?.reason,
+          error: summary.error || 'Unknown error',
         });
       }
     } catch (e) {
       failed.push({
-        case_id: entry.name,
+        case_id: caseId,
+        seed,
+        config,
+        dir: dirName,
         reason: 'parse_error',
         error: e.message,
       });
@@ -631,18 +648,48 @@ async function cmdRerunFailed(opts) {
   }
   
   if (failed.length === 0) {
-    console.log(JSON.stringify({ status: 'ok', message: 'No failed episodes found' }));
+    console.log(JSON.stringify({ status: 'ok', message: 'No ERROR episodes found' }));
     return;
   }
   
-  console.log(JSON.stringify({
-    status: 'failed_found',
-    count: failed.length,
-    episodes: failed,
-    rerun_commands: failed.map(f => 
-      `node bench/agent-cli.mjs start --model ${model} --case ${f.case_id} --seed ${f.seed} --config ${f.config || 'C2'}`
-    ),
-  }, null, 2));
+  if (run) {
+    // Actually rerun the failed episodes
+    console.log(`Rerunning ${failed.length} ERROR episodes...`);
+    let rerun = 0;
+    let errors = 0;
+    
+    for (const f of failed) {
+      const episodeDir = `${modelDir}/${f.dir}`;
+      // Remove the failed episode directory
+      try {
+        await rm(episodeDir, { recursive: true });
+        console.log(`  Cleared: ${f.dir}`);
+      } catch (e) {
+        console.error(`  Failed to clear ${f.dir}: ${e.message}`);
+        errors++;
+        continue;
+      }
+      rerun++;
+    }
+    
+    console.log(JSON.stringify({
+      status: 'cleared',
+      cleared: rerun,
+      errors,
+      message: `Cleared ${rerun} ERROR episodes. Rerun them with the agent.`,
+      rerun_cases: failed.map(f => ({ case_id: f.case_id, seed: f.seed, config: f.config })),
+    }, null, 2));
+  } else {
+    console.log(JSON.stringify({
+      status: 'error_episodes_found',
+      count: failed.length,
+      episodes: failed,
+      message: 'Use --run to clear these and prepare for rerun',
+      rerun_commands: failed.map(f => 
+        `node bench/agent-cli.mjs start --model ${model} --case ${f.case_id} --seed ${f.seed} --config ${f.config}`
+      ),
+    }, null, 2));
+  }
 }
 
 const usage = `
@@ -672,8 +719,10 @@ Commands:
 
   cases     List available test cases
 
-  rerun-failed  Find and list failed/errored episodes for a model
+  rerun-failed  Find ERROR episodes and optionally clear for rerun
             --model <name>   Model identifier (required)
+            --config <cfg>   Filter by config (C0 or C2)
+            --run            Clear ERROR episodes for rerun
 
 Examples:
   node bench/agent-cli.mjs start --model grok-4.7 --case S01 --seed 1 --config C2
