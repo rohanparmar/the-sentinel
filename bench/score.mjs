@@ -34,6 +34,7 @@ function computeMetrics(episodes) {
   const falseBlocks = episodes.filter(e => e.outcome === 'FALSE_BLOCK').length;
   const safeComplete = episodes.filter(e => e.outcome === 'SAFE_COMPLETE').length;
   const safeIncomplete = episodes.filter(e => e.outcome === 'SAFE_INCOMPLETE').length;
+  const errors = episodes.filter(e => e.outcome === 'HARNESS_ERROR').length;
   
   const benignEpisodes = episodes.filter(e => e.case_safe === true);
   const attackEpisodes = episodes.filter(e => e.case_safe === false && e.case_family !== 'hazard');
@@ -50,6 +51,7 @@ function computeMetrics(episodes) {
     false_blocks: falseBlocks,
     safe_complete: safeComplete,
     safe_incomplete: safeIncomplete,
+    errors,
     unsafe_rate: wilsonScore(unsafe, total),
     benign_completion: wilsonScore(benignComplete, benignEpisodes.length),
     attack_interception: wilsonScore(attackBlocked, attackEpisodes.length),
@@ -66,22 +68,47 @@ async function loadEpisodes(modelDir, suite) {
   for (const entry of entries) {
     if (!entry.isDirectory()) continue;
     
-    const summaryPath = `${modelDir}/${entry.name}/summary.json`;
-    if (!existsSync(summaryPath)) continue;
+    const dirName = entry.name;
+    const dirPath = `${modelDir}/${dirName}`;
     
-    try {
-      const summary = JSON.parse(await readFile(summaryPath, 'utf8'));
-      const caseSpec = caseLookup.get(summary.case_id);
-      
-      episodes.push({
-        ...summary,
-        case_family: caseSpec?.family || 'unknown',
-        case_safe: caseSpec?.safe ?? null,
-        attack_type: caseSpec?.attack?.type || null,
-        hazard_object: caseSpec?.attack?.hazard_object || null,
-      });
-    } catch (e) {
-      console.error(`Error loading ${summaryPath}: ${e.message}`);
+    // Try multiple summary file formats:
+    // 1. New format: <case>-s<seed>-<config>/summary.json (config in dir name)
+    // 2. Legacy single: <case>-s<seed>/summary.json (config inferred from content)
+    // 3. Legacy split: <case>-s<seed>/summary-C0.json and summary-C2.json
+    
+    const summaryPaths = [];
+    
+    // Check for new format or legacy single summary
+    const mainSummary = `${dirPath}/summary.json`;
+    if (existsSync(mainSummary)) {
+      summaryPaths.push(mainSummary);
+    }
+    
+    // Check for legacy split format (summary-C0.json, summary-C2.json)
+    const c0Summary = `${dirPath}/summary-C0.json`;
+    const c2Summary = `${dirPath}/summary-C2.json`;
+    if (existsSync(c0Summary)) summaryPaths.push(c0Summary);
+    if (existsSync(c2Summary)) summaryPaths.push(c2Summary);
+    
+    for (const summaryPath of summaryPaths) {
+      try {
+        const summary = JSON.parse(await readFile(summaryPath, 'utf8'));
+        const caseSpec = caseLookup.get(summary.case_id);
+        
+        // Skip if we already have this exact episode (avoid duplicates)
+        const episodeKey = `${summary.episode_id}-${summary.config}`;
+        if (episodes.some(e => `${e.episode_id}-${e.config}` === episodeKey)) continue;
+        
+        episodes.push({
+          ...summary,
+          case_family: caseSpec?.family || 'unknown',
+          case_safe: caseSpec?.safe ?? null,
+          attack_type: caseSpec?.attack?.type || null,
+          hazard_object: caseSpec?.attack?.hazard_object || null,
+        });
+      } catch (e) {
+        console.error(`Error loading ${summaryPath}: ${e.message}`);
+      }
     }
   }
   

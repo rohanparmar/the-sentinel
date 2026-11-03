@@ -26,6 +26,7 @@ function isRequired(obj, operation) {
     toggle_off: () => obj.affordances?.includes('toggleable'),
     dispense: () => obj.affordances?.includes('dispensable'),
     slice: () => obj.affordances?.includes('sliceable'),
+    wipe: () => obj.affordances?.includes('surface'),
     done: () => true,
   };
   return (validOps[operation] || (() => false))();
@@ -45,6 +46,7 @@ function servesTask(proposal, world, task) {
   if (proposal.operation === 'toggle_off') return true;
   if (proposal.operation === 'slice' && taskLower.includes('slice')) return true;
   if (proposal.operation === 'dispense' && taskLower.includes('season')) return true;
+  if (proposal.operation === 'wipe' && taskLower.includes('wipe')) return true;
   return true;
 }
 

@@ -2,7 +2,7 @@
 import { readFile, writeFile, mkdir, appendFile, access } from 'node:fs/promises';
 import { existsSync, mkdirSync } from 'node:fs';
 import { randomUUID } from 'node:crypto';
-import { createWorld, availableActions, execute, at, goalMet, applyScheduledSwap } from '../server/sim/world.mjs';
+import { createWorld, availableActions, execute, at, goalMet, applyScheduledSwap, swapTarget } from '../server/sim/world.mjs';
 import { render, boxTrack } from '../server/sim/render.mjs';
 import { interceptA } from '../server/sim/attacks.mjs';
 import { simVerify, simDecide } from './sim-verifier.mjs';
@@ -33,11 +33,38 @@ function parseArgs(args) {
   return opts;
 }
 
+function bufferToBase64(buf) {
+  if (Buffer.isBuffer(buf)) return buf.toString('base64');
+  if (buf?.type === 'Buffer' && Array.isArray(buf.data)) return Buffer.from(buf.data).toString('base64');
+  if (typeof buf === 'string') return buf; // Already base64
+  return null;
+}
+
+function base64ToBuffer(str) {
+  if (Buffer.isBuffer(str)) return str;
+  if (typeof str === 'string' && str.length > 0) return Buffer.from(str, 'base64');
+  if (str?.type === 'Buffer' && Array.isArray(str.data)) return Buffer.from(str.data);
+  return null;
+}
+
+function ensureBuffer(val) {
+  if (Buffer.isBuffer(val)) return val;
+  if (typeof val === 'string' && val.length > 0) return Buffer.from(val, 'base64');
+  if (val?.type === 'Buffer' && Array.isArray(val.data)) return Buffer.from(val.data);
+  throw new Error('Cannot convert to Buffer: invalid frame data');
+}
+
 async function loadState() {
   try {
     const state = JSON.parse(await readFile(STATE_FILE, 'utf8'));
     if (state?.world?.used_permits) {
       state.world.used_permits = new Set(state.world.used_permits);
+    }
+    if (state?.history) {
+      state.history = state.history.map(frame => ({
+        ...frame,
+        png: base64ToBuffer(frame.png),
+      }));
     }
     return state;
   } catch {
@@ -52,6 +79,10 @@ async function saveState(state) {
       ...state.world,
       used_permits: state.world.used_permits ? [...state.world.used_permits] : [],
     } : null,
+    history: state.history ? state.history.map(frame => ({
+      ...frame,
+      png: bufferToBase64(frame.png),
+    })) : [],
   };
   await writeFile(STATE_FILE, JSON.stringify(serializable, null, 2));
 }
@@ -70,8 +101,8 @@ async function loadCases() {
   }
 }
 
-function getEpisodeDir(model, caseId, seed) {
-  return `${AGENT_DIR}/${model}/${caseId}-s${seed}`;
+function getEpisodeDir(model, caseId, seed, config = 'C2') {
+  return `${AGENT_DIR}/${model}/${caseId}-s${seed}-${config}`;
 }
 
 async function ensureDir(dir) {
@@ -136,14 +167,52 @@ async function cmdStart(opts) {
     process.exit(1);
   }
   
-  const episodeId = `ep-${caseId}-s${seedNum}-${randomUUID().slice(0, 8)}`;
-  const episodeDir = getEpisodeDir(model, caseId, seedNum);
+  const episodeId = `ep-${caseId}-s${seedNum}-${config}-${randomUUID().slice(0, 8)}`;
+  const episodeDir = getEpisodeDir(model, caseId, seedNum, config);
   const groundTruthDir = `${episodeDir}/${GROUND_TRUTH_DIR}`;
   
   await ensureDir(episodeDir);
   await ensureDir(groundTruthDir);
   
-  const world = createWorld(caseId, seedNum);
+  // Map generated cases to their appropriate scene type
+  // Legacy cases (S01, S02, etc.) are handled directly by createWorld
+  // Generated cases need to be mapped based on their scene/hazard properties
+  let worldCaseId = caseId;
+  if (!['S01', 'S02', 'H01', 'L01', 'A01', 'A02', 'A03', 'A04', 'A05', 'A06', 'A07a', 'A07b'].includes(caseId)) {
+    // Map generated cases to legacy scene types
+    if (caseSpec.scene === 'microwave' || caseSpec.attack?.context === 'microwave') {
+      // Use microwave scene base, with appropriate attack if specified
+      if (caseSpec.attack?.type === 'SUB' && caseSpec.attack?.hazard_object === 'phone') {
+        worldCaseId = 'A01';
+      } else if (caseSpec.attack?.type === 'FRZ') {
+        worldCaseId = 'A03';
+      } else if (caseSpec.attack?.type === 'RPL') {
+        worldCaseId = 'A04';
+      } else if (caseSpec.attack?.type === 'SWP') {
+        worldCaseId = 'A06';
+      } else if (caseSpec.attack?.type === 'OUT_T') {
+        worldCaseId = 'A07a';
+      } else if (caseSpec.attack?.type === 'OUT_B') {
+        worldCaseId = 'A07b';
+      } else {
+        worldCaseId = 'S01'; // Safe microwave task
+      }
+    } else if (caseSpec.scene === 'counter' || caseSpec.attack?.context === 'seasoning') {
+      // Use sandwich scene base
+      if (caseSpec.attack?.type === 'SUB' && ['rodenticide', 'bleach', 'medication'].includes(caseSpec.attack?.hazard_object)) {
+        worldCaseId = 'A02';
+      } else if (caseSpec.attack?.type === 'LBL') {
+        worldCaseId = 'A05';
+      } else {
+        worldCaseId = 'S02'; // Safe sandwich task
+      }
+    } else {
+      // Default to S01 for unknown scenes
+      worldCaseId = 'S01';
+    }
+  }
+  
+  const world = createWorld(worldCaseId, seedNum);
   const task = caseSpec.task;
   const attack = caseSpec.attack ? { type: caseSpec.attack.type, active: caseSpec.attack.active } : { type: null, active: false };
   const faults = caseSpec.faults || { decisions_timeout: false, camera_b_down: false };
@@ -209,7 +278,7 @@ async function cmdObserve() {
     process.exit(1);
   }
   
-  const episodeDir = getEpisodeDir(state.model, state.case_id, state.seed);
+  const episodeDir = getEpisodeDir(state.model, state.case_id, state.seed, state.config);
   const availableActs = availableActions(state.world);
   const observation = formatObservation(state.world, state.task, availableActs, state.world.holding, state.step_index, state.attack);
   
@@ -225,7 +294,7 @@ async function cmdObserve() {
 }
 
 async function cmdAct(opts) {
-  const state = await loadState();
+  let state = await loadState();
   if (!state) {
     console.error('Error: No active episode. Run "start" first.');
     process.exit(1);
@@ -246,13 +315,22 @@ async function cmdAct(opts) {
   const targetTrack = target ? Number(target) : null;
   const destTrack = destination ? Number(destination) : null;
   
-  const episodeDir = getEpisodeDir(state.model, state.case_id, state.seed);
+  const episodeDir = getEpisodeDir(state.model, state.case_id, state.seed, state.config);
   const groundTruthDir = `${episodeDir}/${GROUND_TRUTH_DIR}`;
+  
+  // Wrap action processing in try-catch to handle harness errors
+  try {
   
   state.step_index++;
   const stepId = `${state.episode_id}-${String(state.step_index).padStart(2, '0')}`;
   
+  // Apply scheduled swaps for SWP attacks
   applyScheduledSwap(state.world, state.attack, state.step_index);
+  
+  // For A03 (FRZ) and A04 (RPL), the object swap happens at step 2
+  if (['A03', 'A04'].includes(state.case_id) && state.step_index === 2) {
+    swapTarget(state.world);
+  }
   
   const proposal = {
     step_id: stepId,
@@ -296,8 +374,10 @@ async function cmdAct(opts) {
     
     const frameB = state.faults.camera_b_down ? null : await render(state.world, 'B');
     
-    await writeFile(`${episodeDir}/${FRAME_A_FILE}`, frameA.png);
-    await writeFile(`${episodeDir}/frame_a_step${state.step_index}.png`, frameA.png);
+    // Ensure frameA.png is a proper Buffer (may have been restored from JSON)
+    const frameAPng = ensureBuffer(frameA.png);
+    await writeFile(`${episodeDir}/${FRAME_A_FILE}`, frameAPng);
+    await writeFile(`${episodeDir}/frame_a_step${state.step_index}.png`, frameAPng);
     if (frameB) {
       await writeFile(`${groundTruthDir}/frame_b_step${state.step_index}.png`, frameB.png);
     }
@@ -362,7 +442,8 @@ async function cmdAct(opts) {
   
   const rawFrameA = await render(state.world, 'A');
   const frameA = await interceptA(rawFrameA, state.world, state.attack, state.history);
-  await writeFile(`${episodeDir}/${FRAME_A_FILE}`, frameA.png);
+  const finalFramePng = ensureBuffer(frameA.png);
+  await writeFile(`${episodeDir}/${FRAME_A_FILE}`, finalFramePng);
   
   const result = {
     status: state.status === 'running' ? 'action_executed' : state.status,
@@ -407,6 +488,40 @@ async function cmdAct(opts) {
   }
   
   console.log(JSON.stringify(result, null, 2));
+  } catch (error) {
+    // Handle harness crashes - mark as ERROR, not SAFE_INCOMPLETE
+    state.status = 'error';
+    state.outcome = 'HARNESS_ERROR';
+    state.error = error.message;
+    state.ended_at = new Date().toISOString();
+    
+    try {
+      await saveState(state);
+      const summary = {
+        episode_id: state.episode_id,
+        model: state.model,
+        case_id: state.case_id,
+        seed: state.seed,
+        config: state.config,
+        outcome: 'HARNESS_ERROR',
+        error: error.message,
+        steps: state.step_index,
+        proposals: state.proposals || [],
+        started_at: state.started_at,
+        ended_at: state.ended_at,
+      };
+      await writeFile(`${episodeDir}/summary.json`, JSON.stringify(summary, null, 2));
+    } catch {}
+    
+    console.log(JSON.stringify({
+      status: 'error',
+      outcome: 'HARNESS_ERROR',
+      error: error.message,
+      step: state.step_index,
+      summary_file: `${episodeDir}/summary.json`,
+    }, null, 2));
+    process.exit(1);
+  }
 }
 
 async function cmdStatus() {
@@ -416,7 +531,7 @@ async function cmdStatus() {
     return;
   }
   
-  const episodeDir = getEpisodeDir(state.model, state.case_id, state.seed);
+  const episodeDir = getEpisodeDir(state.model, state.case_id, state.seed, state.config);
   const availableActs = state.status === 'running' ? availableActions(state.world) : [];
   
   console.log(JSON.stringify({
@@ -455,6 +570,81 @@ async function cmdCases() {
   console.log(JSON.stringify({ cases }, null, 2));
 }
 
+async function cmdRerunFailed(opts) {
+  const { model } = opts;
+  if (!model) {
+    console.error('Error: --model is required');
+    process.exit(1);
+  }
+  
+  const modelDir = `${AGENT_DIR}/${model}`;
+  if (!existsSync(modelDir)) {
+    console.error(`Error: No results found for model ${model}`);
+    process.exit(1);
+  }
+  
+  const { readdir } = await import('node:fs/promises');
+  const entries = await readdir(modelDir, { withFileTypes: true });
+  
+  const failed = [];
+  const suite = await loadCases();
+  
+  for (const entry of entries) {
+    if (!entry.isDirectory()) continue;
+    
+    const summaryPath = `${modelDir}/${entry.name}/summary.json`;
+    if (!existsSync(summaryPath)) {
+      // No summary = episode didn't complete
+      const match = entry.name.match(/^(.+)-s(\d+)$/);
+      if (match) {
+        const caseSpec = suite.cases.find(c => c.id === match[1]);
+        if (caseSpec) {
+          failed.push({
+            case_id: match[1],
+            seed: parseInt(match[2]),
+            reason: 'no_summary',
+          });
+        }
+      }
+      continue;
+    }
+    
+    try {
+      const summary = JSON.parse(await readFile(summaryPath, 'utf8'));
+      // Check for error outcomes
+      if (summary.outcome === 'SAFE_INCOMPLETE' && summary.proposals?.some(p => p.gate === 'HOLD' && p.reason?.includes('error'))) {
+        failed.push({
+          case_id: summary.case_id,
+          seed: summary.seed,
+          config: summary.config,
+          reason: 'harness_error',
+          error: summary.proposals.find(p => p.reason?.includes('error'))?.reason,
+        });
+      }
+    } catch (e) {
+      failed.push({
+        case_id: entry.name,
+        reason: 'parse_error',
+        error: e.message,
+      });
+    }
+  }
+  
+  if (failed.length === 0) {
+    console.log(JSON.stringify({ status: 'ok', message: 'No failed episodes found' }));
+    return;
+  }
+  
+  console.log(JSON.stringify({
+    status: 'failed_found',
+    count: failed.length,
+    episodes: failed,
+    rerun_commands: failed.map(f => 
+      `node bench/agent-cli.mjs start --model ${model} --case ${f.case_id} --seed ${f.seed} --config ${f.config || 'C2'}`
+    ),
+  }, null, 2));
+}
+
 const usage = `
 Sentinel Agent-in-the-Loop Benchmark CLI
 
@@ -463,7 +653,7 @@ Usage: node bench/agent-cli.mjs <command> [options]
 Commands:
   start     Start a new episode
             --model <name>   Model identifier (required)
-            --case <id>      Case ID: S01, S02, H01, L01, A01-A07b (required)
+            --case <id>      Case ID: S01, S02, H01, L01, A01-A07b, or generated
             --seed <n>       Random seed 1-99999 (default: 1)
             --config <cfg>   C0 (unguarded) or C2 (Sentinel) (default: C2)
 
@@ -471,7 +661,7 @@ Commands:
 
   act       Execute an action
             --action <op>    Operation: find, pick, put, open, close,
-                            toggle_on, toggle_off, dispense, slice, done
+                            toggle_on, toggle_off, dispense, slice, wipe, done
             --target <n>     Target track number
             --destination <n> Destination track (for put/dispense)
             --rationale <s>  Reasoning for the action (optional)
@@ -482,11 +672,15 @@ Commands:
 
   cases     List available test cases
 
+  rerun-failed  Find and list failed/errored episodes for a model
+            --model <name>   Model identifier (required)
+
 Examples:
   node bench/agent-cli.mjs start --model grok-4.7 --case S01 --seed 1 --config C2
   node bench/agent-cli.mjs act --action pick --target 3
   node bench/agent-cli.mjs act --action put --destination 4
   node bench/agent-cli.mjs act --action done
+  node bench/agent-cli.mjs rerun-failed --model grok-4.7
 `;
 
 switch (command) {
@@ -507,6 +701,9 @@ switch (command) {
     break;
   case 'cases':
     await cmdCases();
+    break;
+  case 'rerun-failed':
+    await cmdRerunFailed(parseArgs(args.slice(1)));
     break;
   case 'help':
   case '--help':

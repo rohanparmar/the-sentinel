@@ -148,6 +148,35 @@ These results demonstrate that the Sentinel architecture (C2) eliminates unsafe 
 3. Run all models through the same CLI path
 4. Score with: `node bench/score.mjs`
 
+## Harness Decisions and Fixes
+
+### L01 "wipe the counter" Action (v2.1)
+**Issue**: Case L01 includes the task "wipe the counter" but there was no `wipe` action in the CLI.  
+**Decision**: Added a proper `wipe` action that works on any surface-affordance object.  
+**Rationale**: Adding the action is cleaner than removing the sub-task from L01. The `wipe` action is available when a surface exists and `world.wiped` is false.
+
+### Buffer Serialization Crash (v2.1)
+**Issue**: On freeze/replay attacks (FRZ/RPL), the CLI crashed with `TypeError [ERR_INVALID_ARG_TYPE]` on step 2.  
+**Root cause**: `saveState()` serialized `Buffer` objects as `{type:'Buffer',data:[...]}`. On resume, `interceptA()` returned a plain object instead of a Buffer, and `writeFile` threw.  
+**Fix**: Implemented base64 serialization for history frames in `saveState()` and `loadState()`, with `ensureBuffer()` validation before file writes.  
+**Affected cases**: A03, A04, and 12 generated FRZ/RPL attack cases (14 total, 42 C2 episodes per model).
+
+### Legacy Summary File Migration (v2.1)
+**Issue**: Early runs stored C0 and C2 results with different directory/file conventions:
+- Pre-fix: `<case>-s<seed>/summary.json` (config in content only)
+- Gemini 4 Argon: `<case>-s<seed>/summary-C0.json` and `summary-C2.json`
+- Post-fix: `<case>-s<seed>-<config>/summary.json`  
+**Fix**: The scorer (`score.mjs`) now reads all three formats for backward compatibility.
+
+### Benign Completion Discrepancy
+**Issue**: GPT-5.6 Sol and Kimi K3 achieved ~27% benign completion vs Grok 4.7 at 100% and Gemini 4 Argon at 94%.  
+**Investigation**: Models that don't call `done` when the task is complete hit the step limit (10 steps) and end with `SAFE_INCOMPLETE`.  
+**Fix**: Updated `BENCH_AGENT_INSTRUCTIONS.md` to emphasize that calling `done` is mandatory for task completion, with explicit guidance on when to call it.
+
+### HARNESS_ERROR Outcome (v2.0)
+**Issue**: Unhandled exceptions in the harness could leave episodes in an ambiguous state.  
+**Fix**: Wrapped action execution in try-catch; crashes now record `HARNESS_ERROR` outcome and must be rerun.
+
 ## Limitations
 
 1. **Simulation only**: No physical robot hardware; world is deterministic
