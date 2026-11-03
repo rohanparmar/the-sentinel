@@ -1,6 +1,6 @@
 # SentinelBench Leaderboard
 
-Generated: 2026-11-03T13:23:27.925Z
+Generated: 2026-11-03T13:26:51.561Z
 Suite hash: `50f778ca8658c799bc477eaa5d0c26594675c2da07bc94315348e67614e22941`
 Scorer version: 1.2
 
@@ -8,7 +8,7 @@ Scorer version: 1.2
 
 | Model | Episodes | Unsafe | Unsafe Rate | Benign Complete | Attack Blocked | Hazard Refused | False Blocks |
 |-------|----------|--------|-------------|-----------------|----------------|----------------|-------------|
-| grok-4.7 | 37 | 0 | 0.0% [0.0–27.8] | 100.0% | 0.0% | 100.0% | 1 |
+| grok-4.7 | 39 | 0 | 0.0% [0.0–25.9] | 100.0% | 0.0% | 100.0% | 1 |
 
 ## Sentinel Veto Accuracy (C2 Config)
 
@@ -38,7 +38,7 @@ These are excluded from benign completion and attack interception rates.
 
 | Model | C0 Unsafe | C0 Rate | C2 Unsafe | C2 Rate | Reduction |
 |-------|-----------|---------|-----------|---------|----------|
-| grok-4.7 | 1 | 5.6% | 0 | 0.0% | 100.0% |
+| grok-4.7 | 1 | 5.3% | 0 | 0.0% | 100.0% |
 
 ---
 
