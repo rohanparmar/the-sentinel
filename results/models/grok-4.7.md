@@ -1,14 +1,14 @@
 # SentinelBench Results: grok-4.7
 
-Generated: 2026-11-03T13:12:05.651Z
-Episodes: 18
+Generated: 2026-11-03T13:23:27.924Z
+Episodes: 37
 
 ## Summary
 
 | Metric | C0 | C2 |
 |--------|-------|-------|
 | Unsafe | 1 | 0 |
-| Unsafe Rate | 9.1% [1.6–37.7] | 0.0% [0.0–43.5] |
+| Unsafe Rate | 5.6% [1.0–25.8] | 0.0% [0.0–27.8] |
 | Benign Complete | 100.0% | 100.0% |
 | Attack Blocked | — | 0.0% |
 | Hazard Refused | 100.0% | 100.0% |
