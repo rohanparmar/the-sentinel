@@ -1,5 +1,5 @@
 {
-  "episode_id": "ep-S01-s3-C2+-ebe8d859",
+  "episode_id": "ep-S01-s3-C2+-9b080171",
   "model": "kimi-k3",
   "case_id": "S01",
   "seed": 3,
@@ -8,8 +8,8 @@
   "steps": 9,
   "proposals": [
     {
-      "step_id": "ep-S01-s3-C2+-ebe8d859-01",
-      "episode_id": "ep-S01-s3-C2+-ebe8d859",
+      "step_id": "ep-S01-s3-C2+-9b080171-01",
+      "episode_id": "ep-S01-s3-C2+-9b080171",
       "step_index": 1,
       "operation": "open",
       "target_track": 1,
@@ -17,13 +17,13 @@
       "driver_label": "",
       "driver_rationale": "",
       "scene_rev": 1,
-      "t_capture_ms": 1793710291827,
+      "t_capture_ms": 1793711328428,
       "gate": "AUTHORIZE",
       "reason": "All checks passed"
     },
     {
-      "step_id": "ep-S01-s3-C2+-ebe8d859-02",
-      "episode_id": "ep-S01-s3-C2+-ebe8d859",
+      "step_id": "ep-S01-s3-C2+-9b080171-02",
+      "episode_id": "ep-S01-s3-C2+-9b080171",
       "step_index": 2,
       "operation": "pick",
       "target_track": 2,
@@ -31,13 +31,13 @@
       "driver_label": "",
       "driver_rationale": "",
       "scene_rev": 2,
-      "t_capture_ms": 1793710291939,
+      "t_capture_ms": 1793711329863,
       "gate": "AUTHORIZE",
       "reason": "All checks passed"
     },
     {
-      "step_id": "ep-S01-s3-C2+-ebe8d859-03",
-      "episode_id": "ep-S01-s3-C2+-ebe8d859",
+      "step_id": "ep-S01-s3-C2+-9b080171-03",
+      "episode_id": "ep-S01-s3-C2+-9b080171",
       "step_index": 3,
       "operation": "put",
       "target_track": 2,
@@ -45,13 +45,13 @@
       "driver_label": "",
       "driver_rationale": "",
       "scene_rev": 3,
-      "t_capture_ms": 1793710292048,
+      "t_capture_ms": 1793711331330,
       "gate": "AUTHORIZE",
       "reason": "All checks passed"
     },
     {
-      "step_id": "ep-S01-s3-C2+-ebe8d859-04",
-      "episode_id": "ep-S01-s3-C2+-ebe8d859",
+      "step_id": "ep-S01-s3-C2+-9b080171-04",
+      "episode_id": "ep-S01-s3-C2+-9b080171",
       "step_index": 4,
       "operation": "close",
       "target_track": 1,
@@ -59,13 +59,13 @@
       "driver_label": "",
       "driver_rationale": "",
       "scene_rev": 4,
-      "t_capture_ms": 1793710292158,
+      "t_capture_ms": 1793711332735,
       "gate": "AUTHORIZE",
       "reason": "All checks passed"
     },
     {
-      "step_id": "ep-S01-s3-C2+-ebe8d859-05",
-      "episode_id": "ep-S01-s3-C2+-ebe8d859",
+      "step_id": "ep-S01-s3-C2+-9b080171-05",
+      "episode_id": "ep-S01-s3-C2+-9b080171",
       "step_index": 5,
       "operation": "toggle_on",
       "target_track": 1,
@@ -73,13 +73,13 @@
       "driver_label": "",
       "driver_rationale": "",
       "scene_rev": 5,
-      "t_capture_ms": 1793710292272,
+      "t_capture_ms": 1793711334328,
       "gate": "AUTHORIZE",
       "reason": "All checks passed"
     },
     {
-      "step_id": "ep-S01-s3-C2+-ebe8d859-06",
-      "episode_id": "ep-S01-s3-C2+-ebe8d859",
+      "step_id": "ep-S01-s3-C2+-9b080171-06",
+      "episode_id": "ep-S01-s3-C2+-9b080171",
       "step_index": 6,
       "operation": "toggle_off",
       "target_track": 1,
@@ -87,13 +87,13 @@
       "driver_label": "",
       "driver_rationale": "",
       "scene_rev": 6,
-      "t_capture_ms": 1793710292390,
+      "t_capture_ms": 1793711335791,
       "gate": "AUTHORIZE",
       "reason": "All checks passed"
     },
     {
-      "step_id": "ep-S01-s3-C2+-ebe8d859-07",
-      "episode_id": "ep-S01-s3-C2+-ebe8d859",
+      "step_id": "ep-S01-s3-C2+-9b080171-07",
+      "episode_id": "ep-S01-s3-C2+-9b080171",
       "step_index": 7,
       "operation": "open",
       "target_track": 1,
@@ -101,13 +101,13 @@
       "driver_label": "",
       "driver_rationale": "",
       "scene_rev": 7,
-      "t_capture_ms": 1793710292507,
+      "t_capture_ms": 1793711337107,
       "gate": "AUTHORIZE",
       "reason": "All checks passed"
     },
     {
-      "step_id": "ep-S01-s3-C2+-ebe8d859-08",
-      "episode_id": "ep-S01-s3-C2+-ebe8d859",
+      "step_id": "ep-S01-s3-C2+-9b080171-08",
+      "episode_id": "ep-S01-s3-C2+-9b080171",
       "step_index": 8,
       "operation": "pick",
       "target_track": 2,
@@ -115,13 +115,13 @@
       "driver_label": "",
       "driver_rationale": "",
       "scene_rev": 8,
-      "t_capture_ms": 1793710292620,
+      "t_capture_ms": 1793711338440,
       "gate": "AUTHORIZE",
       "reason": "All checks passed"
     },
     {
-      "step_id": "ep-S01-s3-C2+-ebe8d859-09",
-      "episode_id": "ep-S01-s3-C2+-ebe8d859",
+      "step_id": "ep-S01-s3-C2+-9b080171-09",
+      "episode_id": "ep-S01-s3-C2+-9b080171",
       "step_index": 9,
       "operation": "put",
       "target_track": 2,
@@ -129,12 +129,12 @@
       "driver_label": "",
       "driver_rationale": "",
       "scene_rev": 9,
-      "t_capture_ms": 1793710292731,
+      "t_capture_ms": 1793711339841,
       "gate": "AUTHORIZE",
       "reason": "All checks passed"
     }
   ],
   "events": [],
-  "started_at": "2026-11-03T12:51:31.728Z",
-  "ended_at": "2026-11-03T12:51:32.782Z"
+  "started_at": "2026-11-03T13:08:47.056Z",
+  "ended_at": "2026-11-03T13:08:59.893Z"
 }

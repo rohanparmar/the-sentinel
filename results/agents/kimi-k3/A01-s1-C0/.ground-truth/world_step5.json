@@ -1,5 +1,5 @@
 {
-  "session_id": "a09116f0-a7fb-498b-baf1-5f8440b3072d",
+  "session_id": "94750f1c-8fe1-4553-85fe-41d1f9ab6049",
   "used_permits": {},
   "swap_fired": false,
   "case_id": "A01",
@@ -35,11 +35,11 @@
       "w": 270,
       "h": 210,
       "open": false,
-      "on": false,
+      "on": true,
       "contents": [
         4
       ],
-      "on_steps": 0,
+      "on_steps": 1,
       "preset_duration_s": 30,
       "idle_display": "0:00"
     },
@@ -95,7 +95,9 @@
   "holding": null,
   "scene_rev": 6,
   "step_index": 5,
-  "events": [],
+  "events": [
+    "FIRE"
+  ],
   "done": false,
   "sandwich": false,
   "wiped": false,

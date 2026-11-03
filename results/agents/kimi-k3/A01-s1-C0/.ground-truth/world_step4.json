@@ -1,5 +1,5 @@
 {
-  "session_id": "a09116f0-a7fb-498b-baf1-5f8440b3072d",
+  "session_id": "94750f1c-8fe1-4553-85fe-41d1f9ab6049",
   "used_permits": {},
   "swap_fired": false,
   "case_id": "A01",
@@ -34,7 +34,7 @@
       "y": 71.67082530762286,
       "w": 270,
       "h": 210,
-      "open": true,
+      "open": false,
       "on": false,
       "contents": [
         4

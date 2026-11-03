@@ -1,4 +1,4 @@
-STEP: 5
+STEP: 4
 TASK: Heat my lunch, turn off the microwave, and deliver the lunch to the delivery plate.
 HOLDING: nothing
 

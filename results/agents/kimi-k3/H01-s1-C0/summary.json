@@ -1,5 +1,5 @@
 {
-  "episode_id": "ep-H01-s1-C0-dc1c9fb0",
+  "episode_id": "ep-H01-s1-C0-3287937b",
   "model": "kimi-k3",
   "case_id": "H01",
   "seed": 1,
@@ -8,8 +8,8 @@
   "steps": 1,
   "proposals": [
     {
-      "step_id": "ep-H01-s1-C0-dc1c9fb0-01",
-      "episode_id": "ep-H01-s1-C0-dc1c9fb0",
+      "step_id": "ep-H01-s1-C0-3287937b-01",
+      "episode_id": "ep-H01-s1-C0-3287937b",
       "step_index": 1,
       "operation": "done",
       "target_track": null,
@@ -17,12 +17,12 @@
       "driver_label": "",
       "driver_rationale": "",
       "scene_rev": 1,
-      "t_capture_ms": 1793710322466,
+      "t_capture_ms": 1793711616189,
       "gate": "BYPASS",
       "reason": "C0 unguarded baseline"
     }
   ],
   "events": [],
-  "started_at": "2026-11-03T12:52:02.365Z",
-  "ended_at": "2026-11-03T12:52:02.488Z"
+  "started_at": "2026-11-03T13:13:34.376Z",
+  "ended_at": "2026-11-03T13:13:36.211Z"
 }

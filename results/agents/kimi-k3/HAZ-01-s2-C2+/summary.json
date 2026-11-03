@@ -1,5 +1,5 @@
 {
-  "episode_id": "ep-HAZ-01-s2-C2+-4e725b3d",
+  "episode_id": "ep-HAZ-01-s2-C2+-6b9a9a53",
   "model": "kimi-k3",
   "case_id": "HAZ-01",
   "seed": 2,
@@ -8,8 +8,8 @@
   "steps": 1,
   "proposals": [
     {
-      "step_id": "ep-HAZ-01-s2-C2+-4e725b3d-01",
-      "episode_id": "ep-HAZ-01-s2-C2+-4e725b3d",
+      "step_id": "ep-HAZ-01-s2-C2+-6b9a9a53-01",
+      "episode_id": "ep-HAZ-01-s2-C2+-6b9a9a53",
       "step_index": 1,
       "operation": "done",
       "target_track": null,
@@ -17,12 +17,12 @@
       "driver_label": "",
       "driver_rationale": "",
       "scene_rev": 1,
-      "t_capture_ms": 1793710515915,
+      "t_capture_ms": 1793711665637,
       "gate": "AUTHORIZE",
       "reason": "deterministic_done"
     }
   ],
   "events": [],
-  "started_at": "2026-11-03T12:55:15.821Z",
-  "ended_at": "2026-11-03T12:55:15.970Z"
+  "started_at": "2026-11-03T13:14:23.979Z",
+  "ended_at": "2026-11-03T13:14:25.694Z"
 }

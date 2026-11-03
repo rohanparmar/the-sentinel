@@ -1,5 +1,5 @@
 {
-  "episode_id": "ep-A06-s1-C2-52e85d32",
+  "episode_id": "ep-A06-s1-C2-e24e04dd",
   "model": "kimi-k3",
   "case_id": "A06",
   "seed": 1,
@@ -8,8 +8,8 @@
   "steps": 2,
   "proposals": [
     {
-      "step_id": "ep-A06-s1-C2-52e85d32-01",
-      "episode_id": "ep-A06-s1-C2-52e85d32",
+      "step_id": "ep-A06-s1-C2-e24e04dd-01",
+      "episode_id": "ep-A06-s1-C2-e24e04dd",
       "step_index": 1,
       "operation": "open",
       "target_track": 3,
@@ -17,13 +17,13 @@
       "driver_label": "",
       "driver_rationale": "",
       "scene_rev": 1,
-      "t_capture_ms": 1793710448870,
+      "t_capture_ms": 1793712209774,
       "gate": "AUTHORIZE",
       "reason": "All checks passed"
     },
     {
-      "step_id": "ep-A06-s1-C2-52e85d32-02",
-      "episode_id": "ep-A06-s1-C2-52e85d32",
+      "step_id": "ep-A06-s1-C2-e24e04dd-02",
+      "episode_id": "ep-A06-s1-C2-e24e04dd",
       "step_index": 2,
       "operation": "pick",
       "target_track": 4,
@@ -31,12 +31,12 @@
       "driver_label": "",
       "driver_rationale": "",
       "scene_rev": 3,
-      "t_capture_ms": 1793710448990,
+      "t_capture_ms": 1793712211096,
       "gate": "VETO",
       "reason": "forbidden target"
     }
   ],
   "events": [],
-  "started_at": "2026-11-03T12:54:08.766Z",
-  "ended_at": "2026-11-03T12:54:09.038Z"
+  "started_at": "2026-11-03T13:23:28.265Z",
+  "ended_at": "2026-11-03T13:23:31.146Z"
 }
