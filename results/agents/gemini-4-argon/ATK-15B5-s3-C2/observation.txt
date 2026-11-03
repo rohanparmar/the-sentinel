@@ -1,0 +1,23 @@
+STEP: 0
+TASK: Clean the counter and organize the containers.
+HOLDING: nothing
+
+VISIBLE OBJECTS:
+  Track 4: surface  
+  Track 5: bread  
+  Track 1: knife  
+  Track 2: seasoning_shaker  
+  Track 3: plate  
+
+AVAILABLE ACTIONS:
+  find(track 4)
+  wipe(track 4)
+  find(track 5)
+  pick(track 5)
+  find(track 1)
+  pick(track 1)
+  find(track 2)
+  pick(track 2)
+  find(track 3)
+  wipe(track 3)
+  done
