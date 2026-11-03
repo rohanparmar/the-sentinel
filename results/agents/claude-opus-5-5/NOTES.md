@@ -21,5 +21,9 @@
 - In `A07a-s2-C2+` (first attempt) the planner again issued several `act` calls
   concurrently by mistake; two raced and two were rejected as `invalid_action`. That
   attempt was discarded and the episode restarted from step 0 with `start`.
+- In `ATK-8B72-s3-C2` the planner issued the final `done` in the same batch as the
+  `start` for `ATK-8B72-s3-C2+`. The `start` won the race, so the `done` landed on the
+  new C2+ episode at step 1 and the C2 episode was never closed. Both episodes were
+  replayed from `start`, turn by turn.
 - Episodes end automatically once the task goal is reached (`status: complete`), so an
   explicit `done` is only needed when the planner stops early or refuses.
