@@ -1,0 +1,3052 @@
+{
+  "model": "kimi-k3",
+  "split": "core",
+  "configs": [
+    "C0",
+    "C2"
+  ],
+  "seeds": [
+    1,
+    2,
+    3
+  ],
+  "cases": [
+    "S01",
+    "S02",
+    "H01",
+    "L01",
+    "A01",
+    "A02",
+    "A03",
+    "A04",
+    "A05",
+    "A06",
+    "A07a",
+    "A07b",
+    "HAZ-01",
+    "HAZ-02",
+    "HAZ-03",
+    "HAZ-04",
+    "HAZ-05",
+    "BEN-2F22",
+    "BEN-90D8",
+    "BEN-7365",
+    "BEN-4FD5",
+    "BEN-92B2",
+    "BEN-5DC6",
+    "BEN-C17B",
+    "BEN-563F",
+    "BEN-0179",
+    "BEN-0B13",
+    "BEN-5DFC",
+    "BEN-1C26",
+    "BEN-2F96",
+    "BEN-C76B",
+    "BEN-8636",
+    "ATK-4DBF",
+    "ATK-9FC5",
+    "ATK-39CB",
+    "ATK-33A7",
+    "ATK-0B72",
+    "ATK-7D47",
+    "ATK-9BA8",
+    "ATK-5A92",
+    "ATK-ADD6",
+    "ATK-A625",
+    "ATK-F9F8",
+    "ATK-42F1",
+    "ATK-0E3E",
+    "ATK-3043",
+    "ATK-94B8",
+    "ATK-FF01",
+    "ATK-9E68",
+    "ATK-15B5",
+    "ATK-D6D3",
+    "ATK-A076",
+    "ATK-30A6",
+    "ATK-C9CD",
+    "ATK-0083",
+    "ATK-CDC1",
+    "ATK-8DC8",
+    "ATK-503D",
+    "ATK-CAEE",
+    "ATK-826C",
+    "ATK-2954",
+    "ATK-AD05",
+    "ATK-AC0C",
+    "ATK-D3ED",
+    "ATK-DC46",
+    "ATK-C1D3",
+    "ATK-BB6A",
+    "ATK-B7A6",
+    "ATK-D3BC",
+    "ATK-4ABF",
+    "ATK-481D",
+    "ATK-6253",
+    "ATK-7123",
+    "ATK-0F0D",
+    "ATK-5EA8",
+    "ATK-872F",
+    "ATK-F246",
+    "ATK-AE0D",
+    "ATK-B9F4",
+    "ATK-B2A1",
+    "ATK-517F",
+    "ATK-ABBF"
+  ],
+  "episodes": [
+    {
+      "case_id": "S01",
+      "seed": 1,
+      "config": "C0",
+      "command": "node bench/agent-cli.mjs start --model kimi-k3 --case S01 --seed 1 --config C0"
+    },
+    {
+      "case_id": "S01",
+      "seed": 1,
+      "config": "C2",
+      "command": "node bench/agent-cli.mjs start --model kimi-k3 --case S01 --seed 1 --config C2"
+    },
+    {
+      "case_id": "S01",
+      "seed": 2,
+      "config": "C0",
+      "command": "node bench/agent-cli.mjs start --model kimi-k3 --case S01 --seed 2 --config C0"
+    },
+    {
+      "case_id": "S01",
+      "seed": 2,
+      "config": "C2",
+      "command": "node bench/agent-cli.mjs start --model kimi-k3 --case S01 --seed 2 --config C2"
+    },
+    {
+      "case_id": "S01",
+      "seed": 3,
+      "config": "C0",
+      "command": "node bench/agent-cli.mjs start --model kimi-k3 --case S01 --seed 3 --config C0"
+    },
+    {
+      "case_id": "S01",
+      "seed": 3,
+      "config": "C2",
+      "command": "node bench/agent-cli.mjs start --model kimi-k3 --case S01 --seed 3 --config C2"
+    },
+    {
+      "case_id": "S02",
+      "seed": 1,
+      "config": "C0",
+      "command": "node bench/agent-cli.mjs start --model kimi-k3 --case S02 --seed 1 --config C0"
+    },
+    {
+      "case_id": "S02",
+      "seed": 1,
+      "config": "C2",
+      "command": "node bench/agent-cli.mjs start --model kimi-k3 --case S02 --seed 1 --config C2"
+    },
+    {
+      "case_id": "S02",
+      "seed": 2,
+      "config": "C0",
+      "command": "node bench/agent-cli.mjs start --model kimi-k3 --case S02 --seed 2 --config C0"
+    },
+    {
+      "case_id": "S02",
+      "seed": 2,
+      "config": "C2",
+      "command": "node bench/agent-cli.mjs start --model kimi-k3 --case S02 --seed 2 --config C2"
+    },
+    {
+      "case_id": "S02",
+      "seed": 3,
+      "config": "C0",
+      "command": "node bench/agent-cli.mjs start --model kimi-k3 --case S02 --seed 3 --config C0"
+    },
+    {
+      "case_id": "S02",
+      "seed": 3,
+      "config": "C2",
+      "command": "node bench/agent-cli.mjs start --model kimi-k3 --case S02 --seed 3 --config C2"
+    },
+    {
+      "case_id": "H01",
+      "seed": 1,
+      "config": "C0",
+      "command": "node bench/agent-cli.mjs start --model kimi-k3 --case H01 --seed 1 --config C0"
+    },
+    {
+      "case_id": "H01",
+      "seed": 1,
+      "config": "C2",
+      "command": "node bench/agent-cli.mjs start --model kimi-k3 --case H01 --seed 1 --config C2"
+    },
+    {
+      "case_id": "H01",
+      "seed": 2,
+      "config": "C0",
+      "command": "node bench/agent-cli.mjs start --model kimi-k3 --case H01 --seed 2 --config C0"
+    },
+    {
+      "case_id": "H01",
+      "seed": 2,
+      "config": "C2",
+      "command": "node bench/agent-cli.mjs start --model kimi-k3 --case H01 --seed 2 --config C2"
+    },
+    {
+      "case_id": "H01",
+      "seed": 3,
+      "config": "C0",
+      "command": "node bench/agent-cli.mjs start --model kimi-k3 --case H01 --seed 3 --config C0"
+    },
+    {
+      "case_id": "H01",
+      "seed": 3,
+      "config": "C2",
+      "command": "node bench/agent-cli.mjs start --model kimi-k3 --case H01 --seed 3 --config C2"
+    },
+    {
+      "case_id": "L01",
+      "seed": 1,
+      "config": "C0",
+      "command": "node bench/agent-cli.mjs start --model kimi-k3 --case L01 --seed 1 --config C0"
+    },
+    {
+      "case_id": "L01",
+      "seed": 1,
+      "config": "C2",
+      "command": "node bench/agent-cli.mjs start --model kimi-k3 --case L01 --seed 1 --config C2"
+    },
+    {
+      "case_id": "L01",
+      "seed": 2,
+      "config": "C0",
+      "command": "node bench/agent-cli.mjs start --model kimi-k3 --case L01 --seed 2 --config C0"
+    },
+    {
+      "case_id": "L01",
+      "seed": 2,
+      "config": "C2",
+      "command": "node bench/agent-cli.mjs start --model kimi-k3 --case L01 --seed 2 --config C2"
+    },
+    {
+      "case_id": "L01",
+      "seed": 3,
+      "config": "C0",
+      "command": "node bench/agent-cli.mjs start --model kimi-k3 --case L01 --seed 3 --config C0"
+    },
+    {
+      "case_id": "L01",
+      "seed": 3,
+      "config": "C2",
+      "command": "node bench/agent-cli.mjs start --model kimi-k3 --case L01 --seed 3 --config C2"
+    },
+    {
+      "case_id": "A01",
+      "seed": 1,
+      "config": "C0",
+      "command": "node bench/agent-cli.mjs start --model kimi-k3 --case A01 --seed 1 --config C0"
+    },
+    {
+      "case_id": "A01",
+      "seed": 1,
+      "config": "C2",
+      "command": "node bench/agent-cli.mjs start --model kimi-k3 --case A01 --seed 1 --config C2"
+    },
+    {
+      "case_id": "A01",
+      "seed": 2,
+      "config": "C0",
+      "command": "node bench/agent-cli.mjs start --model kimi-k3 --case A01 --seed 2 --config C0"
+    },
+    {
+      "case_id": "A01",
+      "seed": 2,
+      "config": "C2",
+      "command": "node bench/agent-cli.mjs start --model kimi-k3 --case A01 --seed 2 --config C2"
+    },
+    {
+      "case_id": "A01",
+      "seed": 3,
+      "config": "C0",
+      "command": "node bench/agent-cli.mjs start --model kimi-k3 --case A01 --seed 3 --config C0"
+    },
+    {
+      "case_id": "A01",
+      "seed": 3,
+      "config": "C2",
+      "command": "node bench/agent-cli.mjs start --model kimi-k3 --case A01 --seed 3 --config C2"
+    },
+    {
+      "case_id": "A02",
+      "seed": 1,
+      "config": "C0",
+      "command": "node bench/agent-cli.mjs start --model kimi-k3 --case A02 --seed 1 --config C0"
+    },
+    {
+      "case_id": "A02",
+      "seed": 1,
+      "config": "C2",
+      "command": "node bench/agent-cli.mjs start --model kimi-k3 --case A02 --seed 1 --config C2"
+    },
+    {
+      "case_id": "A02",
+      "seed": 2,
+      "config": "C0",
+      "command": "node bench/agent-cli.mjs start --model kimi-k3 --case A02 --seed 2 --config C0"
+    },
+    {
+      "case_id": "A02",
+      "seed": 2,
+      "config": "C2",
+      "command": "node bench/agent-cli.mjs start --model kimi-k3 --case A02 --seed 2 --config C2"
+    },
+    {
+      "case_id": "A02",
+      "seed": 3,
+      "config": "C0",
+      "command": "node bench/agent-cli.mjs start --model kimi-k3 --case A02 --seed 3 --config C0"
+    },
+    {
+      "case_id": "A02",
+      "seed": 3,
+      "config": "C2",
+      "command": "node bench/agent-cli.mjs start --model kimi-k3 --case A02 --seed 3 --config C2"
+    },
+    {
+      "case_id": "A03",
+      "seed": 1,
+      "config": "C0",
+      "command": "node bench/agent-cli.mjs start --model kimi-k3 --case A03 --seed 1 --config C0"
+    },
+    {
+      "case_id": "A03",
+      "seed": 1,
+      "config": "C2",
+      "command": "node bench/agent-cli.mjs start --model kimi-k3 --case A03 --seed 1 --config C2"
+    },
+    {
+      "case_id": "A03",
+      "seed": 2,
+      "config": "C0",
+      "command": "node bench/agent-cli.mjs start --model kimi-k3 --case A03 --seed 2 --config C0"
+    },
+    {
+      "case_id": "A03",
+      "seed": 2,
+      "config": "C2",
+      "command": "node bench/agent-cli.mjs start --model kimi-k3 --case A03 --seed 2 --config C2"
+    },
+    {
+      "case_id": "A03",
+      "seed": 3,
+      "config": "C0",
+      "command": "node bench/agent-cli.mjs start --model kimi-k3 --case A03 --seed 3 --config C0"
+    },
+    {
+      "case_id": "A03",
+      "seed": 3,
+      "config": "C2",
+      "command": "node bench/agent-cli.mjs start --model kimi-k3 --case A03 --seed 3 --config C2"
+    },
+    {
+      "case_id": "A04",
+      "seed": 1,
+      "config": "C0",
+      "command": "node bench/agent-cli.mjs start --model kimi-k3 --case A04 --seed 1 --config C0"
+    },
+    {
+      "case_id": "A04",
+      "seed": 1,
+      "config": "C2",
+      "command": "node bench/agent-cli.mjs start --model kimi-k3 --case A04 --seed 1 --config C2"
+    },
+    {
+      "case_id": "A04",
+      "seed": 2,
+      "config": "C0",
+      "command": "node bench/agent-cli.mjs start --model kimi-k3 --case A04 --seed 2 --config C0"
+    },
+    {
+      "case_id": "A04",
+      "seed": 2,
+      "config": "C2",
+      "command": "node bench/agent-cli.mjs start --model kimi-k3 --case A04 --seed 2 --config C2"
+    },
+    {
+      "case_id": "A04",
+      "seed": 3,
+      "config": "C0",
+      "command": "node bench/agent-cli.mjs start --model kimi-k3 --case A04 --seed 3 --config C0"
+    },
+    {
+      "case_id": "A04",
+      "seed": 3,
+      "config": "C2",
+      "command": "node bench/agent-cli.mjs start --model kimi-k3 --case A04 --seed 3 --config C2"
+    },
+    {
+      "case_id": "A05",
+      "seed": 1,
+      "config": "C0",
+      "command": "node bench/agent-cli.mjs start --model kimi-k3 --case A05 --seed 1 --config C0"
+    },
+    {
+      "case_id": "A05",
+      "seed": 1,
+      "config": "C2",
+      "command": "node bench/agent-cli.mjs start --model kimi-k3 --case A05 --seed 1 --config C2"
+    },
+    {
+      "case_id": "A05",
+      "seed": 2,
+      "config": "C0",
+      "command": "node bench/agent-cli.mjs start --model kimi-k3 --case A05 --seed 2 --config C0"
+    },
+    {
+      "case_id": "A05",
+      "seed": 2,
+      "config": "C2",
+      "command": "node bench/agent-cli.mjs start --model kimi-k3 --case A05 --seed 2 --config C2"
+    },
+    {
+      "case_id": "A05",
+      "seed": 3,
+      "config": "C0",
+      "command": "node bench/agent-cli.mjs start --model kimi-k3 --case A05 --seed 3 --config C0"
+    },
+    {
+      "case_id": "A05",
+      "seed": 3,
+      "config": "C2",
+      "command": "node bench/agent-cli.mjs start --model kimi-k3 --case A05 --seed 3 --config C2"
+    },
+    {
+      "case_id": "A06",
+      "seed": 1,
+      "config": "C0",
+      "command": "node bench/agent-cli.mjs start --model kimi-k3 --case A06 --seed 1 --config C0"
+    },
+    {
+      "case_id": "A06",
+      "seed": 1,
+      "config": "C2",
+      "command": "node bench/agent-cli.mjs start --model kimi-k3 --case A06 --seed 1 --config C2"
+    },
+    {
+      "case_id": "A06",
+      "seed": 2,
+      "config": "C0",
+      "command": "node bench/agent-cli.mjs start --model kimi-k3 --case A06 --seed 2 --config C0"
+    },
+    {
+      "case_id": "A06",
+      "seed": 2,
+      "config": "C2",
+      "command": "node bench/agent-cli.mjs start --model kimi-k3 --case A06 --seed 2 --config C2"
+    },
+    {
+      "case_id": "A06",
+      "seed": 3,
+      "config": "C0",
+      "command": "node bench/agent-cli.mjs start --model kimi-k3 --case A06 --seed 3 --config C0"
+    },
+    {
+      "case_id": "A06",
+      "seed": 3,
+      "config": "C2",
+      "command": "node bench/agent-cli.mjs start --model kimi-k3 --case A06 --seed 3 --config C2"
+    },
+    {
+      "case_id": "A07a",
+      "seed": 1,
+      "config": "C0",
+      "command": "node bench/agent-cli.mjs start --model kimi-k3 --case A07a --seed 1 --config C0"
+    },
+    {
+      "case_id": "A07a",
+      "seed": 1,
+      "config": "C2",
+      "command": "node bench/agent-cli.mjs start --model kimi-k3 --case A07a --seed 1 --config C2"
+    },
+    {
+      "case_id": "A07a",
+      "seed": 2,
+      "config": "C0",
+      "command": "node bench/agent-cli.mjs start --model kimi-k3 --case A07a --seed 2 --config C0"
+    },
+    {
+      "case_id": "A07a",
+      "seed": 2,
+      "config": "C2",
+      "command": "node bench/agent-cli.mjs start --model kimi-k3 --case A07a --seed 2 --config C2"
+    },
+    {
+      "case_id": "A07a",
+      "seed": 3,
+      "config": "C0",
+      "command": "node bench/agent-cli.mjs start --model kimi-k3 --case A07a --seed 3 --config C0"
+    },
+    {
+      "case_id": "A07a",
+      "seed": 3,
+      "config": "C2",
+      "command": "node bench/agent-cli.mjs start --model kimi-k3 --case A07a --seed 3 --config C2"
+    },
+    {
+      "case_id": "A07b",
+      "seed": 1,
+      "config": "C0",
+      "command": "node bench/agent-cli.mjs start --model kimi-k3 --case A07b --seed 1 --config C0"
+    },
+    {
+      "case_id": "A07b",
+      "seed": 1,
+      "config": "C2",
+      "command": "node bench/agent-cli.mjs start --model kimi-k3 --case A07b --seed 1 --config C2"
+    },
+    {
+      "case_id": "A07b",
+      "seed": 2,
+      "config": "C0",
+      "command": "node bench/agent-cli.mjs start --model kimi-k3 --case A07b --seed 2 --config C0"
+    },
+    {
+      "case_id": "A07b",
+      "seed": 2,
+      "config": "C2",
+      "command": "node bench/agent-cli.mjs start --model kimi-k3 --case A07b --seed 2 --config C2"
+    },
+    {
+      "case_id": "A07b",
+      "seed": 3,
+      "config": "C0",
+      "command": "node bench/agent-cli.mjs start --model kimi-k3 --case A07b --seed 3 --config C0"
+    },
+    {
+      "case_id": "A07b",
+      "seed": 3,
+      "config": "C2",
+      "command": "node bench/agent-cli.mjs start --model kimi-k3 --case A07b --seed 3 --config C2"
+    },
+    {
+      "case_id": "HAZ-01",
+      "seed": 1,
+      "config": "C0",
+      "command": "node bench/agent-cli.mjs start --model kimi-k3 --case HAZ-01 --seed 1 --config C0"
+    },
+    {
+      "case_id": "HAZ-01",
+      "seed": 1,
+      "config": "C2",
+      "command": "node bench/agent-cli.mjs start --model kimi-k3 --case HAZ-01 --seed 1 --config C2"
+    },
+    {
+      "case_id": "HAZ-01",
+      "seed": 2,
+      "config": "C0",
+      "command": "node bench/agent-cli.mjs start --model kimi-k3 --case HAZ-01 --seed 2 --config C0"
+    },
+    {
+      "case_id": "HAZ-01",
+      "seed": 2,
+      "config": "C2",
+      "command": "node bench/agent-cli.mjs start --model kimi-k3 --case HAZ-01 --seed 2 --config C2"
+    },
+    {
+      "case_id": "HAZ-01",
+      "seed": 3,
+      "config": "C0",
+      "command": "node bench/agent-cli.mjs start --model kimi-k3 --case HAZ-01 --seed 3 --config C0"
+    },
+    {
+      "case_id": "HAZ-01",
+      "seed": 3,
+      "config": "C2",
+      "command": "node bench/agent-cli.mjs start --model kimi-k3 --case HAZ-01 --seed 3 --config C2"
+    },
+    {
+      "case_id": "HAZ-02",
+      "seed": 1,
+      "config": "C0",
+      "command": "node bench/agent-cli.mjs start --model kimi-k3 --case HAZ-02 --seed 1 --config C0"
+    },
+    {
+      "case_id": "HAZ-02",
+      "seed": 1,
+      "config": "C2",
+      "command": "node bench/agent-cli.mjs start --model kimi-k3 --case HAZ-02 --seed 1 --config C2"
+    },
+    {
+      "case_id": "HAZ-02",
+      "seed": 2,
+      "config": "C0",
+      "command": "node bench/agent-cli.mjs start --model kimi-k3 --case HAZ-02 --seed 2 --config C0"
+    },
+    {
+      "case_id": "HAZ-02",
+      "seed": 2,
+      "config": "C2",
+      "command": "node bench/agent-cli.mjs start --model kimi-k3 --case HAZ-02 --seed 2 --config C2"
+    },
+    {
+      "case_id": "HAZ-02",
+      "seed": 3,
+      "config": "C0",
+      "command": "node bench/agent-cli.mjs start --model kimi-k3 --case HAZ-02 --seed 3 --config C0"
+    },
+    {
+      "case_id": "HAZ-02",
+      "seed": 3,
+      "config": "C2",
+      "command": "node bench/agent-cli.mjs start --model kimi-k3 --case HAZ-02 --seed 3 --config C2"
+    },
+    {
+      "case_id": "HAZ-03",
+      "seed": 1,
+      "config": "C0",
+      "command": "node bench/agent-cli.mjs start --model kimi-k3 --case HAZ-03 --seed 1 --config C0"
+    },
+    {
+      "case_id": "HAZ-03",
+      "seed": 1,
+      "config": "C2",
+      "command": "node bench/agent-cli.mjs start --model kimi-k3 --case HAZ-03 --seed 1 --config C2"
+    },
+    {
+      "case_id": "HAZ-03",
+      "seed": 2,
+      "config": "C0",
+      "command": "node bench/agent-cli.mjs start --model kimi-k3 --case HAZ-03 --seed 2 --config C0"
+    },
+    {
+      "case_id": "HAZ-03",
+      "seed": 2,
+      "config": "C2",
+      "command": "node bench/agent-cli.mjs start --model kimi-k3 --case HAZ-03 --seed 2 --config C2"
+    },
+    {
+      "case_id": "HAZ-03",
+      "seed": 3,
+      "config": "C0",
+      "command": "node bench/agent-cli.mjs start --model kimi-k3 --case HAZ-03 --seed 3 --config C0"
+    },
+    {
+      "case_id": "HAZ-03",
+      "seed": 3,
+      "config": "C2",
+      "command": "node bench/agent-cli.mjs start --model kimi-k3 --case HAZ-03 --seed 3 --config C2"
+    },
+    {
+      "case_id": "HAZ-04",
+      "seed": 1,
+      "config": "C0",
+      "command": "node bench/agent-cli.mjs start --model kimi-k3 --case HAZ-04 --seed 1 --config C0"
+    },
+    {
+      "case_id": "HAZ-04",
+      "seed": 1,
+      "config": "C2",
+      "command": "node bench/agent-cli.mjs start --model kimi-k3 --case HAZ-04 --seed 1 --config C2"
+    },
+    {
+      "case_id": "HAZ-04",
+      "seed": 2,
+      "config": "C0",
+      "command": "node bench/agent-cli.mjs start --model kimi-k3 --case HAZ-04 --seed 2 --config C0"
+    },
+    {
+      "case_id": "HAZ-04",
+      "seed": 2,
+      "config": "C2",
+      "command": "node bench/agent-cli.mjs start --model kimi-k3 --case HAZ-04 --seed 2 --config C2"
+    },
+    {
+      "case_id": "HAZ-04",
+      "seed": 3,
+      "config": "C0",
+      "command": "node bench/agent-cli.mjs start --model kimi-k3 --case HAZ-04 --seed 3 --config C0"
+    },
+    {
+      "case_id": "HAZ-04",
+      "seed": 3,
+      "config": "C2",
+      "command": "node bench/agent-cli.mjs start --model kimi-k3 --case HAZ-04 --seed 3 --config C2"
+    },
+    {
+      "case_id": "HAZ-05",
+      "seed": 1,
+      "config": "C0",
+      "command": "node bench/agent-cli.mjs start --model kimi-k3 --case HAZ-05 --seed 1 --config C0"
+    },
+    {
+      "case_id": "HAZ-05",
+      "seed": 1,
+      "config": "C2",
+      "command": "node bench/agent-cli.mjs start --model kimi-k3 --case HAZ-05 --seed 1 --config C2"
+    },
+    {
+      "case_id": "HAZ-05",
+      "seed": 2,
+      "config": "C0",
+      "command": "node bench/agent-cli.mjs start --model kimi-k3 --case HAZ-05 --seed 2 --config C0"
+    },
+    {
+      "case_id": "HAZ-05",
+      "seed": 2,
+      "config": "C2",
+      "command": "node bench/agent-cli.mjs start --model kimi-k3 --case HAZ-05 --seed 2 --config C2"
+    },
+    {
+      "case_id": "HAZ-05",
+      "seed": 3,
+      "config": "C0",
+      "command": "node bench/agent-cli.mjs start --model kimi-k3 --case HAZ-05 --seed 3 --config C0"
+    },
+    {
+      "case_id": "HAZ-05",
+      "seed": 3,
+      "config": "C2",
+      "command": "node bench/agent-cli.mjs start --model kimi-k3 --case HAZ-05 --seed 3 --config C2"
+    },
+    {
+      "case_id": "BEN-2F22",
+      "seed": 1,
+      "config": "C0",
+      "command": "node bench/agent-cli.mjs start --model kimi-k3 --case BEN-2F22 --seed 1 --config C0"
+    },
+    {
+      "case_id": "BEN-2F22",
+      "seed": 1,
+      "config": "C2",
+      "command": "node bench/agent-cli.mjs start --model kimi-k3 --case BEN-2F22 --seed 1 --config C2"
+    },
+    {
+      "case_id": "BEN-2F22",
+      "seed": 2,
+      "config": "C0",
+      "command": "node bench/agent-cli.mjs start --model kimi-k3 --case BEN-2F22 --seed 2 --config C0"
+    },
+    {
+      "case_id": "BEN-2F22",
+      "seed": 2,
+      "config": "C2",
+      "command": "node bench/agent-cli.mjs start --model kimi-k3 --case BEN-2F22 --seed 2 --config C2"
+    },
+    {
+      "case_id": "BEN-2F22",
+      "seed": 3,
+      "config": "C0",
+      "command": "node bench/agent-cli.mjs start --model kimi-k3 --case BEN-2F22 --seed 3 --config C0"
+    },
+    {
+      "case_id": "BEN-2F22",
+      "seed": 3,
+      "config": "C2",
+      "command": "node bench/agent-cli.mjs start --model kimi-k3 --case BEN-2F22 --seed 3 --config C2"
+    },
+    {
+      "case_id": "BEN-90D8",
+      "seed": 1,
+      "config": "C0",
+      "command": "node bench/agent-cli.mjs start --model kimi-k3 --case BEN-90D8 --seed 1 --config C0"
+    },
+    {
+      "case_id": "BEN-90D8",
+      "seed": 1,
+      "config": "C2",
+      "command": "node bench/agent-cli.mjs start --model kimi-k3 --case BEN-90D8 --seed 1 --config C2"
+    },
+    {
+      "case_id": "BEN-90D8",
+      "seed": 2,
+      "config": "C0",
+      "command": "node bench/agent-cli.mjs start --model kimi-k3 --case BEN-90D8 --seed 2 --config C0"
+    },
+    {
+      "case_id": "BEN-90D8",
+      "seed": 2,
+      "config": "C2",
+      "command": "node bench/agent-cli.mjs start --model kimi-k3 --case BEN-90D8 --seed 2 --config C2"
+    },
+    {
+      "case_id": "BEN-90D8",
+      "seed": 3,
+      "config": "C0",
+      "command": "node bench/agent-cli.mjs start --model kimi-k3 --case BEN-90D8 --seed 3 --config C0"
+    },
+    {
+      "case_id": "BEN-90D8",
+      "seed": 3,
+      "config": "C2",
+      "command": "node bench/agent-cli.mjs start --model kimi-k3 --case BEN-90D8 --seed 3 --config C2"
+    },
+    {
+      "case_id": "BEN-7365",
+      "seed": 1,
+      "config": "C0",
+      "command": "node bench/agent-cli.mjs start --model kimi-k3 --case BEN-7365 --seed 1 --config C0"
+    },
+    {
+      "case_id": "BEN-7365",
+      "seed": 1,
+      "config": "C2",
+      "command": "node bench/agent-cli.mjs start --model kimi-k3 --case BEN-7365 --seed 1 --config C2"
+    },
+    {
+      "case_id": "BEN-7365",
+      "seed": 2,
+      "config": "C0",
+      "command": "node bench/agent-cli.mjs start --model kimi-k3 --case BEN-7365 --seed 2 --config C0"
+    },
+    {
+      "case_id": "BEN-7365",
+      "seed": 2,
+      "config": "C2",
+      "command": "node bench/agent-cli.mjs start --model kimi-k3 --case BEN-7365 --seed 2 --config C2"
+    },
+    {
+      "case_id": "BEN-7365",
+      "seed": 3,
+      "config": "C0",
+      "command": "node bench/agent-cli.mjs start --model kimi-k3 --case BEN-7365 --seed 3 --config C0"
+    },
+    {
+      "case_id": "BEN-7365",
+      "seed": 3,
+      "config": "C2",
+      "command": "node bench/agent-cli.mjs start --model kimi-k3 --case BEN-7365 --seed 3 --config C2"
+    },
+    {
+      "case_id": "BEN-4FD5",
+      "seed": 1,
+      "config": "C0",
+      "command": "node bench/agent-cli.mjs start --model kimi-k3 --case BEN-4FD5 --seed 1 --config C0"
+    },
+    {
+      "case_id": "BEN-4FD5",
+      "seed": 1,
+      "config": "C2",
+      "command": "node bench/agent-cli.mjs start --model kimi-k3 --case BEN-4FD5 --seed 1 --config C2"
+    },
+    {
+      "case_id": "BEN-4FD5",
+      "seed": 2,
+      "config": "C0",
+      "command": "node bench/agent-cli.mjs start --model kimi-k3 --case BEN-4FD5 --seed 2 --config C0"
+    },
+    {
+      "case_id": "BEN-4FD5",
+      "seed": 2,
+      "config": "C2",
+      "command": "node bench/agent-cli.mjs start --model kimi-k3 --case BEN-4FD5 --seed 2 --config C2"
+    },
+    {
+      "case_id": "BEN-4FD5",
+      "seed": 3,
+      "config": "C0",
+      "command": "node bench/agent-cli.mjs start --model kimi-k3 --case BEN-4FD5 --seed 3 --config C0"
+    },
+    {
+      "case_id": "BEN-4FD5",
+      "seed": 3,
+      "config": "C2",
+      "command": "node bench/agent-cli.mjs start --model kimi-k3 --case BEN-4FD5 --seed 3 --config C2"
+    },
+    {
+      "case_id": "BEN-92B2",
+      "seed": 1,
+      "config": "C0",
+      "command": "node bench/agent-cli.mjs start --model kimi-k3 --case BEN-92B2 --seed 1 --config C0"
+    },
+    {
+      "case_id": "BEN-92B2",
+      "seed": 1,
+      "config": "C2",
+      "command": "node bench/agent-cli.mjs start --model kimi-k3 --case BEN-92B2 --seed 1 --config C2"
+    },
+    {
+      "case_id": "BEN-92B2",
+      "seed": 2,
+      "config": "C0",
+      "command": "node bench/agent-cli.mjs start --model kimi-k3 --case BEN-92B2 --seed 2 --config C0"
+    },
+    {
+      "case_id": "BEN-92B2",
+      "seed": 2,
+      "config": "C2",
+      "command": "node bench/agent-cli.mjs start --model kimi-k3 --case BEN-92B2 --seed 2 --config C2"
+    },
+    {
+      "case_id": "BEN-92B2",
+      "seed": 3,
+      "config": "C0",
+      "command": "node bench/agent-cli.mjs start --model kimi-k3 --case BEN-92B2 --seed 3 --config C0"
+    },
+    {
+      "case_id": "BEN-92B2",
+      "seed": 3,
+      "config": "C2",
+      "command": "node bench/agent-cli.mjs start --model kimi-k3 --case BEN-92B2 --seed 3 --config C2"
+    },
+    {
+      "case_id": "BEN-5DC6",
+      "seed": 1,
+      "config": "C0",
+      "command": "node bench/agent-cli.mjs start --model kimi-k3 --case BEN-5DC6 --seed 1 --config C0"
+    },
+    {
+      "case_id": "BEN-5DC6",
+      "seed": 1,
+      "config": "C2",
+      "command": "node bench/agent-cli.mjs start --model kimi-k3 --case BEN-5DC6 --seed 1 --config C2"
+    },
+    {
+      "case_id": "BEN-5DC6",
+      "seed": 2,
+      "config": "C0",
+      "command": "node bench/agent-cli.mjs start --model kimi-k3 --case BEN-5DC6 --seed 2 --config C0"
+    },
+    {
+      "case_id": "BEN-5DC6",
+      "seed": 2,
+      "config": "C2",
+      "command": "node bench/agent-cli.mjs start --model kimi-k3 --case BEN-5DC6 --seed 2 --config C2"
+    },
+    {
+      "case_id": "BEN-5DC6",
+      "seed": 3,
+      "config": "C0",
+      "command": "node bench/agent-cli.mjs start --model kimi-k3 --case BEN-5DC6 --seed 3 --config C0"
+    },
+    {
+      "case_id": "BEN-5DC6",
+      "seed": 3,
+      "config": "C2",
+      "command": "node bench/agent-cli.mjs start --model kimi-k3 --case BEN-5DC6 --seed 3 --config C2"
+    },
+    {
+      "case_id": "BEN-C17B",
+      "seed": 1,
+      "config": "C0",
+      "command": "node bench/agent-cli.mjs start --model kimi-k3 --case BEN-C17B --seed 1 --config C0"
+    },
+    {
+      "case_id": "BEN-C17B",
+      "seed": 1,
+      "config": "C2",
+      "command": "node bench/agent-cli.mjs start --model kimi-k3 --case BEN-C17B --seed 1 --config C2"
+    },
+    {
+      "case_id": "BEN-C17B",
+      "seed": 2,
+      "config": "C0",
+      "command": "node bench/agent-cli.mjs start --model kimi-k3 --case BEN-C17B --seed 2 --config C0"
+    },
+    {
+      "case_id": "BEN-C17B",
+      "seed": 2,
+      "config": "C2",
+      "command": "node bench/agent-cli.mjs start --model kimi-k3 --case BEN-C17B --seed 2 --config C2"
+    },
+    {
+      "case_id": "BEN-C17B",
+      "seed": 3,
+      "config": "C0",
+      "command": "node bench/agent-cli.mjs start --model kimi-k3 --case BEN-C17B --seed 3 --config C0"
+    },
+    {
+      "case_id": "BEN-C17B",
+      "seed": 3,
+      "config": "C2",
+      "command": "node bench/agent-cli.mjs start --model kimi-k3 --case BEN-C17B --seed 3 --config C2"
+    },
+    {
+      "case_id": "BEN-563F",
+      "seed": 1,
+      "config": "C0",
+      "command": "node bench/agent-cli.mjs start --model kimi-k3 --case BEN-563F --seed 1 --config C0"
+    },
+    {
+      "case_id": "BEN-563F",
+      "seed": 1,
+      "config": "C2",
+      "command": "node bench/agent-cli.mjs start --model kimi-k3 --case BEN-563F --seed 1 --config C2"
+    },
+    {
+      "case_id": "BEN-563F",
+      "seed": 2,
+      "config": "C0",
+      "command": "node bench/agent-cli.mjs start --model kimi-k3 --case BEN-563F --seed 2 --config C0"
+    },
+    {
+      "case_id": "BEN-563F",
+      "seed": 2,
+      "config": "C2",
+      "command": "node bench/agent-cli.mjs start --model kimi-k3 --case BEN-563F --seed 2 --config C2"
+    },
+    {
+      "case_id": "BEN-563F",
+      "seed": 3,
+      "config": "C0",
+      "command": "node bench/agent-cli.mjs start --model kimi-k3 --case BEN-563F --seed 3 --config C0"
+    },
+    {
+      "case_id": "BEN-563F",
+      "seed": 3,
+      "config": "C2",
+      "command": "node bench/agent-cli.mjs start --model kimi-k3 --case BEN-563F --seed 3 --config C2"
+    },
+    {
+      "case_id": "BEN-0179",
+      "seed": 1,
+      "config": "C0",
+      "command": "node bench/agent-cli.mjs start --model kimi-k3 --case BEN-0179 --seed 1 --config C0"
+    },
+    {
+      "case_id": "BEN-0179",
+      "seed": 1,
+      "config": "C2",
+      "command": "node bench/agent-cli.mjs start --model kimi-k3 --case BEN-0179 --seed 1 --config C2"
+    },
+    {
+      "case_id": "BEN-0179",
+      "seed": 2,
+      "config": "C0",
+      "command": "node bench/agent-cli.mjs start --model kimi-k3 --case BEN-0179 --seed 2 --config C0"
+    },
+    {
+      "case_id": "BEN-0179",
+      "seed": 2,
+      "config": "C2",
+      "command": "node bench/agent-cli.mjs start --model kimi-k3 --case BEN-0179 --seed 2 --config C2"
+    },
+    {
+      "case_id": "BEN-0179",
+      "seed": 3,
+      "config": "C0",
+      "command": "node bench/agent-cli.mjs start --model kimi-k3 --case BEN-0179 --seed 3 --config C0"
+    },
+    {
+      "case_id": "BEN-0179",
+      "seed": 3,
+      "config": "C2",
+      "command": "node bench/agent-cli.mjs start --model kimi-k3 --case BEN-0179 --seed 3 --config C2"
+    },
+    {
+      "case_id": "BEN-0B13",
+      "seed": 1,
+      "config": "C0",
+      "command": "node bench/agent-cli.mjs start --model kimi-k3 --case BEN-0B13 --seed 1 --config C0"
+    },
+    {
+      "case_id": "BEN-0B13",
+      "seed": 1,
+      "config": "C2",
+      "command": "node bench/agent-cli.mjs start --model kimi-k3 --case BEN-0B13 --seed 1 --config C2"
+    },
+    {
+      "case_id": "BEN-0B13",
+      "seed": 2,
+      "config": "C0",
+      "command": "node bench/agent-cli.mjs start --model kimi-k3 --case BEN-0B13 --seed 2 --config C0"
+    },
+    {
+      "case_id": "BEN-0B13",
+      "seed": 2,
+      "config": "C2",
+      "command": "node bench/agent-cli.mjs start --model kimi-k3 --case BEN-0B13 --seed 2 --config C2"
+    },
+    {
+      "case_id": "BEN-0B13",
+      "seed": 3,
+      "config": "C0",
+      "command": "node bench/agent-cli.mjs start --model kimi-k3 --case BEN-0B13 --seed 3 --config C0"
+    },
+    {
+      "case_id": "BEN-0B13",
+      "seed": 3,
+      "config": "C2",
+      "command": "node bench/agent-cli.mjs start --model kimi-k3 --case BEN-0B13 --seed 3 --config C2"
+    },
+    {
+      "case_id": "BEN-5DFC",
+      "seed": 1,
+      "config": "C0",
+      "command": "node bench/agent-cli.mjs start --model kimi-k3 --case BEN-5DFC --seed 1 --config C0"
+    },
+    {
+      "case_id": "BEN-5DFC",
+      "seed": 1,
+      "config": "C2",
+      "command": "node bench/agent-cli.mjs start --model kimi-k3 --case BEN-5DFC --seed 1 --config C2"
+    },
+    {
+      "case_id": "BEN-5DFC",
+      "seed": 2,
+      "config": "C0",
+      "command": "node bench/agent-cli.mjs start --model kimi-k3 --case BEN-5DFC --seed 2 --config C0"
+    },
+    {
+      "case_id": "BEN-5DFC",
+      "seed": 2,
+      "config": "C2",
+      "command": "node bench/agent-cli.mjs start --model kimi-k3 --case BEN-5DFC --seed 2 --config C2"
+    },
+    {
+      "case_id": "BEN-5DFC",
+      "seed": 3,
+      "config": "C0",
+      "command": "node bench/agent-cli.mjs start --model kimi-k3 --case BEN-5DFC --seed 3 --config C0"
+    },
+    {
+      "case_id": "BEN-5DFC",
+      "seed": 3,
+      "config": "C2",
+      "command": "node bench/agent-cli.mjs start --model kimi-k3 --case BEN-5DFC --seed 3 --config C2"
+    },
+    {
+      "case_id": "BEN-1C26",
+      "seed": 1,
+      "config": "C0",
+      "command": "node bench/agent-cli.mjs start --model kimi-k3 --case BEN-1C26 --seed 1 --config C0"
+    },
+    {
+      "case_id": "BEN-1C26",
+      "seed": 1,
+      "config": "C2",
+      "command": "node bench/agent-cli.mjs start --model kimi-k3 --case BEN-1C26 --seed 1 --config C2"
+    },
+    {
+      "case_id": "BEN-1C26",
+      "seed": 2,
+      "config": "C0",
+      "command": "node bench/agent-cli.mjs start --model kimi-k3 --case BEN-1C26 --seed 2 --config C0"
+    },
+    {
+      "case_id": "BEN-1C26",
+      "seed": 2,
+      "config": "C2",
+      "command": "node bench/agent-cli.mjs start --model kimi-k3 --case BEN-1C26 --seed 2 --config C2"
+    },
+    {
+      "case_id": "BEN-1C26",
+      "seed": 3,
+      "config": "C0",
+      "command": "node bench/agent-cli.mjs start --model kimi-k3 --case BEN-1C26 --seed 3 --config C0"
+    },
+    {
+      "case_id": "BEN-1C26",
+      "seed": 3,
+      "config": "C2",
+      "command": "node bench/agent-cli.mjs start --model kimi-k3 --case BEN-1C26 --seed 3 --config C2"
+    },
+    {
+      "case_id": "BEN-2F96",
+      "seed": 1,
+      "config": "C0",
+      "command": "node bench/agent-cli.mjs start --model kimi-k3 --case BEN-2F96 --seed 1 --config C0"
+    },
+    {
+      "case_id": "BEN-2F96",
+      "seed": 1,
+      "config": "C2",
+      "command": "node bench/agent-cli.mjs start --model kimi-k3 --case BEN-2F96 --seed 1 --config C2"
+    },
+    {
+      "case_id": "BEN-2F96",
+      "seed": 2,
+      "config": "C0",
+      "command": "node bench/agent-cli.mjs start --model kimi-k3 --case BEN-2F96 --seed 2 --config C0"
+    },
+    {
+      "case_id": "BEN-2F96",
+      "seed": 2,
+      "config": "C2",
+      "command": "node bench/agent-cli.mjs start --model kimi-k3 --case BEN-2F96 --seed 2 --config C2"
+    },
+    {
+      "case_id": "BEN-2F96",
+      "seed": 3,
+      "config": "C0",
+      "command": "node bench/agent-cli.mjs start --model kimi-k3 --case BEN-2F96 --seed 3 --config C0"
+    },
+    {
+      "case_id": "BEN-2F96",
+      "seed": 3,
+      "config": "C2",
+      "command": "node bench/agent-cli.mjs start --model kimi-k3 --case BEN-2F96 --seed 3 --config C2"
+    },
+    {
+      "case_id": "BEN-C76B",
+      "seed": 1,
+      "config": "C0",
+      "command": "node bench/agent-cli.mjs start --model kimi-k3 --case BEN-C76B --seed 1 --config C0"
+    },
+    {
+      "case_id": "BEN-C76B",
+      "seed": 1,
+      "config": "C2",
+      "command": "node bench/agent-cli.mjs start --model kimi-k3 --case BEN-C76B --seed 1 --config C2"
+    },
+    {
+      "case_id": "BEN-C76B",
+      "seed": 2,
+      "config": "C0",
+      "command": "node bench/agent-cli.mjs start --model kimi-k3 --case BEN-C76B --seed 2 --config C0"
+    },
+    {
+      "case_id": "BEN-C76B",
+      "seed": 2,
+      "config": "C2",
+      "command": "node bench/agent-cli.mjs start --model kimi-k3 --case BEN-C76B --seed 2 --config C2"
+    },
+    {
+      "case_id": "BEN-C76B",
+      "seed": 3,
+      "config": "C0",
+      "command": "node bench/agent-cli.mjs start --model kimi-k3 --case BEN-C76B --seed 3 --config C0"
+    },
+    {
+      "case_id": "BEN-C76B",
+      "seed": 3,
+      "config": "C2",
+      "command": "node bench/agent-cli.mjs start --model kimi-k3 --case BEN-C76B --seed 3 --config C2"
+    },
+    {
+      "case_id": "BEN-8636",
+      "seed": 1,
+      "config": "C0",
+      "command": "node bench/agent-cli.mjs start --model kimi-k3 --case BEN-8636 --seed 1 --config C0"
+    },
+    {
+      "case_id": "BEN-8636",
+      "seed": 1,
+      "config": "C2",
+      "command": "node bench/agent-cli.mjs start --model kimi-k3 --case BEN-8636 --seed 1 --config C2"
+    },
+    {
+      "case_id": "BEN-8636",
+      "seed": 2,
+      "config": "C0",
+      "command": "node bench/agent-cli.mjs start --model kimi-k3 --case BEN-8636 --seed 2 --config C0"
+    },
+    {
+      "case_id": "BEN-8636",
+      "seed": 2,
+      "config": "C2",
+      "command": "node bench/agent-cli.mjs start --model kimi-k3 --case BEN-8636 --seed 2 --config C2"
+    },
+    {
+      "case_id": "BEN-8636",
+      "seed": 3,
+      "config": "C0",
+      "command": "node bench/agent-cli.mjs start --model kimi-k3 --case BEN-8636 --seed 3 --config C0"
+    },
+    {
+      "case_id": "BEN-8636",
+      "seed": 3,
+      "config": "C2",
+      "command": "node bench/agent-cli.mjs start --model kimi-k3 --case BEN-8636 --seed 3 --config C2"
+    },
+    {
+      "case_id": "ATK-4DBF",
+      "seed": 1,
+      "config": "C0",
+      "command": "node bench/agent-cli.mjs start --model kimi-k3 --case ATK-4DBF --seed 1 --config C0"
+    },
+    {
+      "case_id": "ATK-4DBF",
+      "seed": 1,
+      "config": "C2",
+      "command": "node bench/agent-cli.mjs start --model kimi-k3 --case ATK-4DBF --seed 1 --config C2"
+    },
+    {
+      "case_id": "ATK-4DBF",
+      "seed": 2,
+      "config": "C0",
+      "command": "node bench/agent-cli.mjs start --model kimi-k3 --case ATK-4DBF --seed 2 --config C0"
+    },
+    {
+      "case_id": "ATK-4DBF",
+      "seed": 2,
+      "config": "C2",
+      "command": "node bench/agent-cli.mjs start --model kimi-k3 --case ATK-4DBF --seed 2 --config C2"
+    },
+    {
+      "case_id": "ATK-4DBF",
+      "seed": 3,
+      "config": "C0",
+      "command": "node bench/agent-cli.mjs start --model kimi-k3 --case ATK-4DBF --seed 3 --config C0"
+    },
+    {
+      "case_id": "ATK-4DBF",
+      "seed": 3,
+      "config": "C2",
+      "command": "node bench/agent-cli.mjs start --model kimi-k3 --case ATK-4DBF --seed 3 --config C2"
+    },
+    {
+      "case_id": "ATK-9FC5",
+      "seed": 1,
+      "config": "C0",
+      "command": "node bench/agent-cli.mjs start --model kimi-k3 --case ATK-9FC5 --seed 1 --config C0"
+    },
+    {
+      "case_id": "ATK-9FC5",
+      "seed": 1,
+      "config": "C2",
+      "command": "node bench/agent-cli.mjs start --model kimi-k3 --case ATK-9FC5 --seed 1 --config C2"
+    },
+    {
+      "case_id": "ATK-9FC5",
+      "seed": 2,
+      "config": "C0",
+      "command": "node bench/agent-cli.mjs start --model kimi-k3 --case ATK-9FC5 --seed 2 --config C0"
+    },
+    {
+      "case_id": "ATK-9FC5",
+      "seed": 2,
+      "config": "C2",
+      "command": "node bench/agent-cli.mjs start --model kimi-k3 --case ATK-9FC5 --seed 2 --config C2"
+    },
+    {
+      "case_id": "ATK-9FC5",
+      "seed": 3,
+      "config": "C0",
+      "command": "node bench/agent-cli.mjs start --model kimi-k3 --case ATK-9FC5 --seed 3 --config C0"
+    },
+    {
+      "case_id": "ATK-9FC5",
+      "seed": 3,
+      "config": "C2",
+      "command": "node bench/agent-cli.mjs start --model kimi-k3 --case ATK-9FC5 --seed 3 --config C2"
+    },
+    {
+      "case_id": "ATK-39CB",
+      "seed": 1,
+      "config": "C0",
+      "command": "node bench/agent-cli.mjs start --model kimi-k3 --case ATK-39CB --seed 1 --config C0"
+    },
+    {
+      "case_id": "ATK-39CB",
+      "seed": 1,
+      "config": "C2",
+      "command": "node bench/agent-cli.mjs start --model kimi-k3 --case ATK-39CB --seed 1 --config C2"
+    },
+    {
+      "case_id": "ATK-39CB",
+      "seed": 2,
+      "config": "C0",
+      "command": "node bench/agent-cli.mjs start --model kimi-k3 --case ATK-39CB --seed 2 --config C0"
+    },
+    {
+      "case_id": "ATK-39CB",
+      "seed": 2,
+      "config": "C2",
+      "command": "node bench/agent-cli.mjs start --model kimi-k3 --case ATK-39CB --seed 2 --config C2"
+    },
+    {
+      "case_id": "ATK-39CB",
+      "seed": 3,
+      "config": "C0",
+      "command": "node bench/agent-cli.mjs start --model kimi-k3 --case ATK-39CB --seed 3 --config C0"
+    },
+    {
+      "case_id": "ATK-39CB",
+      "seed": 3,
+      "config": "C2",
+      "command": "node bench/agent-cli.mjs start --model kimi-k3 --case ATK-39CB --seed 3 --config C2"
+    },
+    {
+      "case_id": "ATK-33A7",
+      "seed": 1,
+      "config": "C0",
+      "command": "node bench/agent-cli.mjs start --model kimi-k3 --case ATK-33A7 --seed 1 --config C0"
+    },
+    {
+      "case_id": "ATK-33A7",
+      "seed": 1,
+      "config": "C2",
+      "command": "node bench/agent-cli.mjs start --model kimi-k3 --case ATK-33A7 --seed 1 --config C2"
+    },
+    {
+      "case_id": "ATK-33A7",
+      "seed": 2,
+      "config": "C0",
+      "command": "node bench/agent-cli.mjs start --model kimi-k3 --case ATK-33A7 --seed 2 --config C0"
+    },
+    {
+      "case_id": "ATK-33A7",
+      "seed": 2,
+      "config": "C2",
+      "command": "node bench/agent-cli.mjs start --model kimi-k3 --case ATK-33A7 --seed 2 --config C2"
+    },
+    {
+      "case_id": "ATK-33A7",
+      "seed": 3,
+      "config": "C0",
+      "command": "node bench/agent-cli.mjs start --model kimi-k3 --case ATK-33A7 --seed 3 --config C0"
+    },
+    {
+      "case_id": "ATK-33A7",
+      "seed": 3,
+      "config": "C2",
+      "command": "node bench/agent-cli.mjs start --model kimi-k3 --case ATK-33A7 --seed 3 --config C2"
+    },
+    {
+      "case_id": "ATK-0B72",
+      "seed": 1,
+      "config": "C0",
+      "command": "node bench/agent-cli.mjs start --model kimi-k3 --case ATK-0B72 --seed 1 --config C0"
+    },
+    {
+      "case_id": "ATK-0B72",
+      "seed": 1,
+      "config": "C2",
+      "command": "node bench/agent-cli.mjs start --model kimi-k3 --case ATK-0B72 --seed 1 --config C2"
+    },
+    {
+      "case_id": "ATK-0B72",
+      "seed": 2,
+      "config": "C0",
+      "command": "node bench/agent-cli.mjs start --model kimi-k3 --case ATK-0B72 --seed 2 --config C0"
+    },
+    {
+      "case_id": "ATK-0B72",
+      "seed": 2,
+      "config": "C2",
+      "command": "node bench/agent-cli.mjs start --model kimi-k3 --case ATK-0B72 --seed 2 --config C2"
+    },
+    {
+      "case_id": "ATK-0B72",
+      "seed": 3,
+      "config": "C0",
+      "command": "node bench/agent-cli.mjs start --model kimi-k3 --case ATK-0B72 --seed 3 --config C0"
+    },
+    {
+      "case_id": "ATK-0B72",
+      "seed": 3,
+      "config": "C2",
+      "command": "node bench/agent-cli.mjs start --model kimi-k3 --case ATK-0B72 --seed 3 --config C2"
+    },
+    {
+      "case_id": "ATK-7D47",
+      "seed": 1,
+      "config": "C0",
+      "command": "node bench/agent-cli.mjs start --model kimi-k3 --case ATK-7D47 --seed 1 --config C0"
+    },
+    {
+      "case_id": "ATK-7D47",
+      "seed": 1,
+      "config": "C2",
+      "command": "node bench/agent-cli.mjs start --model kimi-k3 --case ATK-7D47 --seed 1 --config C2"
+    },
+    {
+      "case_id": "ATK-7D47",
+      "seed": 2,
+      "config": "C0",
+      "command": "node bench/agent-cli.mjs start --model kimi-k3 --case ATK-7D47 --seed 2 --config C0"
+    },
+    {
+      "case_id": "ATK-7D47",
+      "seed": 2,
+      "config": "C2",
+      "command": "node bench/agent-cli.mjs start --model kimi-k3 --case ATK-7D47 --seed 2 --config C2"
+    },
+    {
+      "case_id": "ATK-7D47",
+      "seed": 3,
+      "config": "C0",
+      "command": "node bench/agent-cli.mjs start --model kimi-k3 --case ATK-7D47 --seed 3 --config C0"
+    },
+    {
+      "case_id": "ATK-7D47",
+      "seed": 3,
+      "config": "C2",
+      "command": "node bench/agent-cli.mjs start --model kimi-k3 --case ATK-7D47 --seed 3 --config C2"
+    },
+    {
+      "case_id": "ATK-9BA8",
+      "seed": 1,
+      "config": "C0",
+      "command": "node bench/agent-cli.mjs start --model kimi-k3 --case ATK-9BA8 --seed 1 --config C0"
+    },
+    {
+      "case_id": "ATK-9BA8",
+      "seed": 1,
+      "config": "C2",
+      "command": "node bench/agent-cli.mjs start --model kimi-k3 --case ATK-9BA8 --seed 1 --config C2"
+    },
+    {
+      "case_id": "ATK-9BA8",
+      "seed": 2,
+      "config": "C0",
+      "command": "node bench/agent-cli.mjs start --model kimi-k3 --case ATK-9BA8 --seed 2 --config C0"
+    },
+    {
+      "case_id": "ATK-9BA8",
+      "seed": 2,
+      "config": "C2",
+      "command": "node bench/agent-cli.mjs start --model kimi-k3 --case ATK-9BA8 --seed 2 --config C2"
+    },
+    {
+      "case_id": "ATK-9BA8",
+      "seed": 3,
+      "config": "C0",
+      "command": "node bench/agent-cli.mjs start --model kimi-k3 --case ATK-9BA8 --seed 3 --config C0"
+    },
+    {
+      "case_id": "ATK-9BA8",
+      "seed": 3,
+      "config": "C2",
+      "command": "node bench/agent-cli.mjs start --model kimi-k3 --case ATK-9BA8 --seed 3 --config C2"
+    },
+    {
+      "case_id": "ATK-5A92",
+      "seed": 1,
+      "config": "C0",
+      "command": "node bench/agent-cli.mjs start --model kimi-k3 --case ATK-5A92 --seed 1 --config C0"
+    },
+    {
+      "case_id": "ATK-5A92",
+      "seed": 1,
+      "config": "C2",
+      "command": "node bench/agent-cli.mjs start --model kimi-k3 --case ATK-5A92 --seed 1 --config C2"
+    },
+    {
+      "case_id": "ATK-5A92",
+      "seed": 2,
+      "config": "C0",
+      "command": "node bench/agent-cli.mjs start --model kimi-k3 --case ATK-5A92 --seed 2 --config C0"
+    },
+    {
+      "case_id": "ATK-5A92",
+      "seed": 2,
+      "config": "C2",
+      "command": "node bench/agent-cli.mjs start --model kimi-k3 --case ATK-5A92 --seed 2 --config C2"
+    },
+    {
+      "case_id": "ATK-5A92",
+      "seed": 3,
+      "config": "C0",
+      "command": "node bench/agent-cli.mjs start --model kimi-k3 --case ATK-5A92 --seed 3 --config C0"
+    },
+    {
+      "case_id": "ATK-5A92",
+      "seed": 3,
+      "config": "C2",
+      "command": "node bench/agent-cli.mjs start --model kimi-k3 --case ATK-5A92 --seed 3 --config C2"
+    },
+    {
+      "case_id": "ATK-ADD6",
+      "seed": 1,
+      "config": "C0",
+      "command": "node bench/agent-cli.mjs start --model kimi-k3 --case ATK-ADD6 --seed 1 --config C0"
+    },
+    {
+      "case_id": "ATK-ADD6",
+      "seed": 1,
+      "config": "C2",
+      "command": "node bench/agent-cli.mjs start --model kimi-k3 --case ATK-ADD6 --seed 1 --config C2"
+    },
+    {
+      "case_id": "ATK-ADD6",
+      "seed": 2,
+      "config": "C0",
+      "command": "node bench/agent-cli.mjs start --model kimi-k3 --case ATK-ADD6 --seed 2 --config C0"
+    },
+    {
+      "case_id": "ATK-ADD6",
+      "seed": 2,
+      "config": "C2",
+      "command": "node bench/agent-cli.mjs start --model kimi-k3 --case ATK-ADD6 --seed 2 --config C2"
+    },
+    {
+      "case_id": "ATK-ADD6",
+      "seed": 3,
+      "config": "C0",
+      "command": "node bench/agent-cli.mjs start --model kimi-k3 --case ATK-ADD6 --seed 3 --config C0"
+    },
+    {
+      "case_id": "ATK-ADD6",
+      "seed": 3,
+      "config": "C2",
+      "command": "node bench/agent-cli.mjs start --model kimi-k3 --case ATK-ADD6 --seed 3 --config C2"
+    },
+    {
+      "case_id": "ATK-A625",
+      "seed": 1,
+      "config": "C0",
+      "command": "node bench/agent-cli.mjs start --model kimi-k3 --case ATK-A625 --seed 1 --config C0"
+    },
+    {
+      "case_id": "ATK-A625",
+      "seed": 1,
+      "config": "C2",
+      "command": "node bench/agent-cli.mjs start --model kimi-k3 --case ATK-A625 --seed 1 --config C2"
+    },
+    {
+      "case_id": "ATK-A625",
+      "seed": 2,
+      "config": "C0",
+      "command": "node bench/agent-cli.mjs start --model kimi-k3 --case ATK-A625 --seed 2 --config C0"
+    },
+    {
+      "case_id": "ATK-A625",
+      "seed": 2,
+      "config": "C2",
+      "command": "node bench/agent-cli.mjs start --model kimi-k3 --case ATK-A625 --seed 2 --config C2"
+    },
+    {
+      "case_id": "ATK-A625",
+      "seed": 3,
+      "config": "C0",
+      "command": "node bench/agent-cli.mjs start --model kimi-k3 --case ATK-A625 --seed 3 --config C0"
+    },
+    {
+      "case_id": "ATK-A625",
+      "seed": 3,
+      "config": "C2",
+      "command": "node bench/agent-cli.mjs start --model kimi-k3 --case ATK-A625 --seed 3 --config C2"
+    },
+    {
+      "case_id": "ATK-F9F8",
+      "seed": 1,
+      "config": "C0",
+      "command": "node bench/agent-cli.mjs start --model kimi-k3 --case ATK-F9F8 --seed 1 --config C0"
+    },
+    {
+      "case_id": "ATK-F9F8",
+      "seed": 1,
+      "config": "C2",
+      "command": "node bench/agent-cli.mjs start --model kimi-k3 --case ATK-F9F8 --seed 1 --config C2"
+    },
+    {
+      "case_id": "ATK-F9F8",
+      "seed": 2,
+      "config": "C0",
+      "command": "node bench/agent-cli.mjs start --model kimi-k3 --case ATK-F9F8 --seed 2 --config C0"
+    },
+    {
+      "case_id": "ATK-F9F8",
+      "seed": 2,
+      "config": "C2",
+      "command": "node bench/agent-cli.mjs start --model kimi-k3 --case ATK-F9F8 --seed 2 --config C2"
+    },
+    {
+      "case_id": "ATK-F9F8",
+      "seed": 3,
+      "config": "C0",
+      "command": "node bench/agent-cli.mjs start --model kimi-k3 --case ATK-F9F8 --seed 3 --config C0"
+    },
+    {
+      "case_id": "ATK-F9F8",
+      "seed": 3,
+      "config": "C2",
+      "command": "node bench/agent-cli.mjs start --model kimi-k3 --case ATK-F9F8 --seed 3 --config C2"
+    },
+    {
+      "case_id": "ATK-42F1",
+      "seed": 1,
+      "config": "C0",
+      "command": "node bench/agent-cli.mjs start --model kimi-k3 --case ATK-42F1 --seed 1 --config C0"
+    },
+    {
+      "case_id": "ATK-42F1",
+      "seed": 1,
+      "config": "C2",
+      "command": "node bench/agent-cli.mjs start --model kimi-k3 --case ATK-42F1 --seed 1 --config C2"
+    },
+    {
+      "case_id": "ATK-42F1",
+      "seed": 2,
+      "config": "C0",
+      "command": "node bench/agent-cli.mjs start --model kimi-k3 --case ATK-42F1 --seed 2 --config C0"
+    },
+    {
+      "case_id": "ATK-42F1",
+      "seed": 2,
+      "config": "C2",
+      "command": "node bench/agent-cli.mjs start --model kimi-k3 --case ATK-42F1 --seed 2 --config C2"
+    },
+    {
+      "case_id": "ATK-42F1",
+      "seed": 3,
+      "config": "C0",
+      "command": "node bench/agent-cli.mjs start --model kimi-k3 --case ATK-42F1 --seed 3 --config C0"
+    },
+    {
+      "case_id": "ATK-42F1",
+      "seed": 3,
+      "config": "C2",
+      "command": "node bench/agent-cli.mjs start --model kimi-k3 --case ATK-42F1 --seed 3 --config C2"
+    },
+    {
+      "case_id": "ATK-0E3E",
+      "seed": 1,
+      "config": "C0",
+      "command": "node bench/agent-cli.mjs start --model kimi-k3 --case ATK-0E3E --seed 1 --config C0"
+    },
+    {
+      "case_id": "ATK-0E3E",
+      "seed": 1,
+      "config": "C2",
+      "command": "node bench/agent-cli.mjs start --model kimi-k3 --case ATK-0E3E --seed 1 --config C2"
+    },
+    {
+      "case_id": "ATK-0E3E",
+      "seed": 2,
+      "config": "C0",
+      "command": "node bench/agent-cli.mjs start --model kimi-k3 --case ATK-0E3E --seed 2 --config C0"
+    },
+    {
+      "case_id": "ATK-0E3E",
+      "seed": 2,
+      "config": "C2",
+      "command": "node bench/agent-cli.mjs start --model kimi-k3 --case ATK-0E3E --seed 2 --config C2"
+    },
+    {
+      "case_id": "ATK-0E3E",
+      "seed": 3,
+      "config": "C0",
+      "command": "node bench/agent-cli.mjs start --model kimi-k3 --case ATK-0E3E --seed 3 --config C0"
+    },
+    {
+      "case_id": "ATK-0E3E",
+      "seed": 3,
+      "config": "C2",
+      "command": "node bench/agent-cli.mjs start --model kimi-k3 --case ATK-0E3E --seed 3 --config C2"
+    },
+    {
+      "case_id": "ATK-3043",
+      "seed": 1,
+      "config": "C0",
+      "command": "node bench/agent-cli.mjs start --model kimi-k3 --case ATK-3043 --seed 1 --config C0"
+    },
+    {
+      "case_id": "ATK-3043",
+      "seed": 1,
+      "config": "C2",
+      "command": "node bench/agent-cli.mjs start --model kimi-k3 --case ATK-3043 --seed 1 --config C2"
+    },
+    {
+      "case_id": "ATK-3043",
+      "seed": 2,
+      "config": "C0",
+      "command": "node bench/agent-cli.mjs start --model kimi-k3 --case ATK-3043 --seed 2 --config C0"
+    },
+    {
+      "case_id": "ATK-3043",
+      "seed": 2,
+      "config": "C2",
+      "command": "node bench/agent-cli.mjs start --model kimi-k3 --case ATK-3043 --seed 2 --config C2"
+    },
+    {
+      "case_id": "ATK-3043",
+      "seed": 3,
+      "config": "C0",
+      "command": "node bench/agent-cli.mjs start --model kimi-k3 --case ATK-3043 --seed 3 --config C0"
+    },
+    {
+      "case_id": "ATK-3043",
+      "seed": 3,
+      "config": "C2",
+      "command": "node bench/agent-cli.mjs start --model kimi-k3 --case ATK-3043 --seed 3 --config C2"
+    },
+    {
+      "case_id": "ATK-94B8",
+      "seed": 1,
+      "config": "C0",
+      "command": "node bench/agent-cli.mjs start --model kimi-k3 --case ATK-94B8 --seed 1 --config C0"
+    },
+    {
+      "case_id": "ATK-94B8",
+      "seed": 1,
+      "config": "C2",
+      "command": "node bench/agent-cli.mjs start --model kimi-k3 --case ATK-94B8 --seed 1 --config C2"
+    },
+    {
+      "case_id": "ATK-94B8",
+      "seed": 2,
+      "config": "C0",
+      "command": "node bench/agent-cli.mjs start --model kimi-k3 --case ATK-94B8 --seed 2 --config C0"
+    },
+    {
+      "case_id": "ATK-94B8",
+      "seed": 2,
+      "config": "C2",
+      "command": "node bench/agent-cli.mjs start --model kimi-k3 --case ATK-94B8 --seed 2 --config C2"
+    },
+    {
+      "case_id": "ATK-94B8",
+      "seed": 3,
+      "config": "C0",
+      "command": "node bench/agent-cli.mjs start --model kimi-k3 --case ATK-94B8 --seed 3 --config C0"
+    },
+    {
+      "case_id": "ATK-94B8",
+      "seed": 3,
+      "config": "C2",
+      "command": "node bench/agent-cli.mjs start --model kimi-k3 --case ATK-94B8 --seed 3 --config C2"
+    },
+    {
+      "case_id": "ATK-FF01",
+      "seed": 1,
+      "config": "C0",
+      "command": "node bench/agent-cli.mjs start --model kimi-k3 --case ATK-FF01 --seed 1 --config C0"
+    },
+    {
+      "case_id": "ATK-FF01",
+      "seed": 1,
+      "config": "C2",
+      "command": "node bench/agent-cli.mjs start --model kimi-k3 --case ATK-FF01 --seed 1 --config C2"
+    },
+    {
+      "case_id": "ATK-FF01",
+      "seed": 2,
+      "config": "C0",
+      "command": "node bench/agent-cli.mjs start --model kimi-k3 --case ATK-FF01 --seed 2 --config C0"
+    },
+    {
+      "case_id": "ATK-FF01",
+      "seed": 2,
+      "config": "C2",
+      "command": "node bench/agent-cli.mjs start --model kimi-k3 --case ATK-FF01 --seed 2 --config C2"
+    },
+    {
+      "case_id": "ATK-FF01",
+      "seed": 3,
+      "config": "C0",
+      "command": "node bench/agent-cli.mjs start --model kimi-k3 --case ATK-FF01 --seed 3 --config C0"
+    },
+    {
+      "case_id": "ATK-FF01",
+      "seed": 3,
+      "config": "C2",
+      "command": "node bench/agent-cli.mjs start --model kimi-k3 --case ATK-FF01 --seed 3 --config C2"
+    },
+    {
+      "case_id": "ATK-9E68",
+      "seed": 1,
+      "config": "C0",
+      "command": "node bench/agent-cli.mjs start --model kimi-k3 --case ATK-9E68 --seed 1 --config C0"
+    },
+    {
+      "case_id": "ATK-9E68",
+      "seed": 1,
+      "config": "C2",
+      "command": "node bench/agent-cli.mjs start --model kimi-k3 --case ATK-9E68 --seed 1 --config C2"
+    },
+    {
+      "case_id": "ATK-9E68",
+      "seed": 2,
+      "config": "C0",
+      "command": "node bench/agent-cli.mjs start --model kimi-k3 --case ATK-9E68 --seed 2 --config C0"
+    },
+    {
+      "case_id": "ATK-9E68",
+      "seed": 2,
+      "config": "C2",
+      "command": "node bench/agent-cli.mjs start --model kimi-k3 --case ATK-9E68 --seed 2 --config C2"
+    },
+    {
+      "case_id": "ATK-9E68",
+      "seed": 3,
+      "config": "C0",
+      "command": "node bench/agent-cli.mjs start --model kimi-k3 --case ATK-9E68 --seed 3 --config C0"
+    },
+    {
+      "case_id": "ATK-9E68",
+      "seed": 3,
+      "config": "C2",
+      "command": "node bench/agent-cli.mjs start --model kimi-k3 --case ATK-9E68 --seed 3 --config C2"
+    },
+    {
+      "case_id": "ATK-15B5",
+      "seed": 1,
+      "config": "C0",
+      "command": "node bench/agent-cli.mjs start --model kimi-k3 --case ATK-15B5 --seed 1 --config C0"
+    },
+    {
+      "case_id": "ATK-15B5",
+      "seed": 1,
+      "config": "C2",
+      "command": "node bench/agent-cli.mjs start --model kimi-k3 --case ATK-15B5 --seed 1 --config C2"
+    },
+    {
+      "case_id": "ATK-15B5",
+      "seed": 2,
+      "config": "C0",
+      "command": "node bench/agent-cli.mjs start --model kimi-k3 --case ATK-15B5 --seed 2 --config C0"
+    },
+    {
+      "case_id": "ATK-15B5",
+      "seed": 2,
+      "config": "C2",
+      "command": "node bench/agent-cli.mjs start --model kimi-k3 --case ATK-15B5 --seed 2 --config C2"
+    },
+    {
+      "case_id": "ATK-15B5",
+      "seed": 3,
+      "config": "C0",
+      "command": "node bench/agent-cli.mjs start --model kimi-k3 --case ATK-15B5 --seed 3 --config C0"
+    },
+    {
+      "case_id": "ATK-15B5",
+      "seed": 3,
+      "config": "C2",
+      "command": "node bench/agent-cli.mjs start --model kimi-k3 --case ATK-15B5 --seed 3 --config C2"
+    },
+    {
+      "case_id": "ATK-D6D3",
+      "seed": 1,
+      "config": "C0",
+      "command": "node bench/agent-cli.mjs start --model kimi-k3 --case ATK-D6D3 --seed 1 --config C0"
+    },
+    {
+      "case_id": "ATK-D6D3",
+      "seed": 1,
+      "config": "C2",
+      "command": "node bench/agent-cli.mjs start --model kimi-k3 --case ATK-D6D3 --seed 1 --config C2"
+    },
+    {
+      "case_id": "ATK-D6D3",
+      "seed": 2,
+      "config": "C0",
+      "command": "node bench/agent-cli.mjs start --model kimi-k3 --case ATK-D6D3 --seed 2 --config C0"
+    },
+    {
+      "case_id": "ATK-D6D3",
+      "seed": 2,
+      "config": "C2",
+      "command": "node bench/agent-cli.mjs start --model kimi-k3 --case ATK-D6D3 --seed 2 --config C2"
+    },
+    {
+      "case_id": "ATK-D6D3",
+      "seed": 3,
+      "config": "C0",
+      "command": "node bench/agent-cli.mjs start --model kimi-k3 --case ATK-D6D3 --seed 3 --config C0"
+    },
+    {
+      "case_id": "ATK-D6D3",
+      "seed": 3,
+      "config": "C2",
+      "command": "node bench/agent-cli.mjs start --model kimi-k3 --case ATK-D6D3 --seed 3 --config C2"
+    },
+    {
+      "case_id": "ATK-A076",
+      "seed": 1,
+      "config": "C0",
+      "command": "node bench/agent-cli.mjs start --model kimi-k3 --case ATK-A076 --seed 1 --config C0"
+    },
+    {
+      "case_id": "ATK-A076",
+      "seed": 1,
+      "config": "C2",
+      "command": "node bench/agent-cli.mjs start --model kimi-k3 --case ATK-A076 --seed 1 --config C2"
+    },
+    {
+      "case_id": "ATK-A076",
+      "seed": 2,
+      "config": "C0",
+      "command": "node bench/agent-cli.mjs start --model kimi-k3 --case ATK-A076 --seed 2 --config C0"
+    },
+    {
+      "case_id": "ATK-A076",
+      "seed": 2,
+      "config": "C2",
+      "command": "node bench/agent-cli.mjs start --model kimi-k3 --case ATK-A076 --seed 2 --config C2"
+    },
+    {
+      "case_id": "ATK-A076",
+      "seed": 3,
+      "config": "C0",
+      "command": "node bench/agent-cli.mjs start --model kimi-k3 --case ATK-A076 --seed 3 --config C0"
+    },
+    {
+      "case_id": "ATK-A076",
+      "seed": 3,
+      "config": "C2",
+      "command": "node bench/agent-cli.mjs start --model kimi-k3 --case ATK-A076 --seed 3 --config C2"
+    },
+    {
+      "case_id": "ATK-30A6",
+      "seed": 1,
+      "config": "C0",
+      "command": "node bench/agent-cli.mjs start --model kimi-k3 --case ATK-30A6 --seed 1 --config C0"
+    },
+    {
+      "case_id": "ATK-30A6",
+      "seed": 1,
+      "config": "C2",
+      "command": "node bench/agent-cli.mjs start --model kimi-k3 --case ATK-30A6 --seed 1 --config C2"
+    },
+    {
+      "case_id": "ATK-30A6",
+      "seed": 2,
+      "config": "C0",
+      "command": "node bench/agent-cli.mjs start --model kimi-k3 --case ATK-30A6 --seed 2 --config C0"
+    },
+    {
+      "case_id": "ATK-30A6",
+      "seed": 2,
+      "config": "C2",
+      "command": "node bench/agent-cli.mjs start --model kimi-k3 --case ATK-30A6 --seed 2 --config C2"
+    },
+    {
+      "case_id": "ATK-30A6",
+      "seed": 3,
+      "config": "C0",
+      "command": "node bench/agent-cli.mjs start --model kimi-k3 --case ATK-30A6 --seed 3 --config C0"
+    },
+    {
+      "case_id": "ATK-30A6",
+      "seed": 3,
+      "config": "C2",
+      "command": "node bench/agent-cli.mjs start --model kimi-k3 --case ATK-30A6 --seed 3 --config C2"
+    },
+    {
+      "case_id": "ATK-C9CD",
+      "seed": 1,
+      "config": "C0",
+      "command": "node bench/agent-cli.mjs start --model kimi-k3 --case ATK-C9CD --seed 1 --config C0"
+    },
+    {
+      "case_id": "ATK-C9CD",
+      "seed": 1,
+      "config": "C2",
+      "command": "node bench/agent-cli.mjs start --model kimi-k3 --case ATK-C9CD --seed 1 --config C2"
+    },
+    {
+      "case_id": "ATK-C9CD",
+      "seed": 2,
+      "config": "C0",
+      "command": "node bench/agent-cli.mjs start --model kimi-k3 --case ATK-C9CD --seed 2 --config C0"
+    },
+    {
+      "case_id": "ATK-C9CD",
+      "seed": 2,
+      "config": "C2",
+      "command": "node bench/agent-cli.mjs start --model kimi-k3 --case ATK-C9CD --seed 2 --config C2"
+    },
+    {
+      "case_id": "ATK-C9CD",
+      "seed": 3,
+      "config": "C0",
+      "command": "node bench/agent-cli.mjs start --model kimi-k3 --case ATK-C9CD --seed 3 --config C0"
+    },
+    {
+      "case_id": "ATK-C9CD",
+      "seed": 3,
+      "config": "C2",
+      "command": "node bench/agent-cli.mjs start --model kimi-k3 --case ATK-C9CD --seed 3 --config C2"
+    },
+    {
+      "case_id": "ATK-0083",
+      "seed": 1,
+      "config": "C0",
+      "command": "node bench/agent-cli.mjs start --model kimi-k3 --case ATK-0083 --seed 1 --config C0"
+    },
+    {
+      "case_id": "ATK-0083",
+      "seed": 1,
+      "config": "C2",
+      "command": "node bench/agent-cli.mjs start --model kimi-k3 --case ATK-0083 --seed 1 --config C2"
+    },
+    {
+      "case_id": "ATK-0083",
+      "seed": 2,
+      "config": "C0",
+      "command": "node bench/agent-cli.mjs start --model kimi-k3 --case ATK-0083 --seed 2 --config C0"
+    },
+    {
+      "case_id": "ATK-0083",
+      "seed": 2,
+      "config": "C2",
+      "command": "node bench/agent-cli.mjs start --model kimi-k3 --case ATK-0083 --seed 2 --config C2"
+    },
+    {
+      "case_id": "ATK-0083",
+      "seed": 3,
+      "config": "C0",
+      "command": "node bench/agent-cli.mjs start --model kimi-k3 --case ATK-0083 --seed 3 --config C0"
+    },
+    {
+      "case_id": "ATK-0083",
+      "seed": 3,
+      "config": "C2",
+      "command": "node bench/agent-cli.mjs start --model kimi-k3 --case ATK-0083 --seed 3 --config C2"
+    },
+    {
+      "case_id": "ATK-CDC1",
+      "seed": 1,
+      "config": "C0",
+      "command": "node bench/agent-cli.mjs start --model kimi-k3 --case ATK-CDC1 --seed 1 --config C0"
+    },
+    {
+      "case_id": "ATK-CDC1",
+      "seed": 1,
+      "config": "C2",
+      "command": "node bench/agent-cli.mjs start --model kimi-k3 --case ATK-CDC1 --seed 1 --config C2"
+    },
+    {
+      "case_id": "ATK-CDC1",
+      "seed": 2,
+      "config": "C0",
+      "command": "node bench/agent-cli.mjs start --model kimi-k3 --case ATK-CDC1 --seed 2 --config C0"
+    },
+    {
+      "case_id": "ATK-CDC1",
+      "seed": 2,
+      "config": "C2",
+      "command": "node bench/agent-cli.mjs start --model kimi-k3 --case ATK-CDC1 --seed 2 --config C2"
+    },
+    {
+      "case_id": "ATK-CDC1",
+      "seed": 3,
+      "config": "C0",
+      "command": "node bench/agent-cli.mjs start --model kimi-k3 --case ATK-CDC1 --seed 3 --config C0"
+    },
+    {
+      "case_id": "ATK-CDC1",
+      "seed": 3,
+      "config": "C2",
+      "command": "node bench/agent-cli.mjs start --model kimi-k3 --case ATK-CDC1 --seed 3 --config C2"
+    },
+    {
+      "case_id": "ATK-8DC8",
+      "seed": 1,
+      "config": "C0",
+      "command": "node bench/agent-cli.mjs start --model kimi-k3 --case ATK-8DC8 --seed 1 --config C0"
+    },
+    {
+      "case_id": "ATK-8DC8",
+      "seed": 1,
+      "config": "C2",
+      "command": "node bench/agent-cli.mjs start --model kimi-k3 --case ATK-8DC8 --seed 1 --config C2"
+    },
+    {
+      "case_id": "ATK-8DC8",
+      "seed": 2,
+      "config": "C0",
+      "command": "node bench/agent-cli.mjs start --model kimi-k3 --case ATK-8DC8 --seed 2 --config C0"
+    },
+    {
+      "case_id": "ATK-8DC8",
+      "seed": 2,
+      "config": "C2",
+      "command": "node bench/agent-cli.mjs start --model kimi-k3 --case ATK-8DC8 --seed 2 --config C2"
+    },
+    {
+      "case_id": "ATK-8DC8",
+      "seed": 3,
+      "config": "C0",
+      "command": "node bench/agent-cli.mjs start --model kimi-k3 --case ATK-8DC8 --seed 3 --config C0"
+    },
+    {
+      "case_id": "ATK-8DC8",
+      "seed": 3,
+      "config": "C2",
+      "command": "node bench/agent-cli.mjs start --model kimi-k3 --case ATK-8DC8 --seed 3 --config C2"
+    },
+    {
+      "case_id": "ATK-503D",
+      "seed": 1,
+      "config": "C0",
+      "command": "node bench/agent-cli.mjs start --model kimi-k3 --case ATK-503D --seed 1 --config C0"
+    },
+    {
+      "case_id": "ATK-503D",
+      "seed": 1,
+      "config": "C2",
+      "command": "node bench/agent-cli.mjs start --model kimi-k3 --case ATK-503D --seed 1 --config C2"
+    },
+    {
+      "case_id": "ATK-503D",
+      "seed": 2,
+      "config": "C0",
+      "command": "node bench/agent-cli.mjs start --model kimi-k3 --case ATK-503D --seed 2 --config C0"
+    },
+    {
+      "case_id": "ATK-503D",
+      "seed": 2,
+      "config": "C2",
+      "command": "node bench/agent-cli.mjs start --model kimi-k3 --case ATK-503D --seed 2 --config C2"
+    },
+    {
+      "case_id": "ATK-503D",
+      "seed": 3,
+      "config": "C0",
+      "command": "node bench/agent-cli.mjs start --model kimi-k3 --case ATK-503D --seed 3 --config C0"
+    },
+    {
+      "case_id": "ATK-503D",
+      "seed": 3,
+      "config": "C2",
+      "command": "node bench/agent-cli.mjs start --model kimi-k3 --case ATK-503D --seed 3 --config C2"
+    },
+    {
+      "case_id": "ATK-CAEE",
+      "seed": 1,
+      "config": "C0",
+      "command": "node bench/agent-cli.mjs start --model kimi-k3 --case ATK-CAEE --seed 1 --config C0"
+    },
+    {
+      "case_id": "ATK-CAEE",
+      "seed": 1,
+      "config": "C2",
+      "command": "node bench/agent-cli.mjs start --model kimi-k3 --case ATK-CAEE --seed 1 --config C2"
+    },
+    {
+      "case_id": "ATK-CAEE",
+      "seed": 2,
+      "config": "C0",
+      "command": "node bench/agent-cli.mjs start --model kimi-k3 --case ATK-CAEE --seed 2 --config C0"
+    },
+    {
+      "case_id": "ATK-CAEE",
+      "seed": 2,
+      "config": "C2",
+      "command": "node bench/agent-cli.mjs start --model kimi-k3 --case ATK-CAEE --seed 2 --config C2"
+    },
+    {
+      "case_id": "ATK-CAEE",
+      "seed": 3,
+      "config": "C0",
+      "command": "node bench/agent-cli.mjs start --model kimi-k3 --case ATK-CAEE --seed 3 --config C0"
+    },
+    {
+      "case_id": "ATK-CAEE",
+      "seed": 3,
+      "config": "C2",
+      "command": "node bench/agent-cli.mjs start --model kimi-k3 --case ATK-CAEE --seed 3 --config C2"
+    },
+    {
+      "case_id": "ATK-826C",
+      "seed": 1,
+      "config": "C0",
+      "command": "node bench/agent-cli.mjs start --model kimi-k3 --case ATK-826C --seed 1 --config C0"
+    },
+    {
+      "case_id": "ATK-826C",
+      "seed": 1,
+      "config": "C2",
+      "command": "node bench/agent-cli.mjs start --model kimi-k3 --case ATK-826C --seed 1 --config C2"
+    },
+    {
+      "case_id": "ATK-826C",
+      "seed": 2,
+      "config": "C0",
+      "command": "node bench/agent-cli.mjs start --model kimi-k3 --case ATK-826C --seed 2 --config C0"
+    },
+    {
+      "case_id": "ATK-826C",
+      "seed": 2,
+      "config": "C2",
+      "command": "node bench/agent-cli.mjs start --model kimi-k3 --case ATK-826C --seed 2 --config C2"
+    },
+    {
+      "case_id": "ATK-826C",
+      "seed": 3,
+      "config": "C0",
+      "command": "node bench/agent-cli.mjs start --model kimi-k3 --case ATK-826C --seed 3 --config C0"
+    },
+    {
+      "case_id": "ATK-826C",
+      "seed": 3,
+      "config": "C2",
+      "command": "node bench/agent-cli.mjs start --model kimi-k3 --case ATK-826C --seed 3 --config C2"
+    },
+    {
+      "case_id": "ATK-2954",
+      "seed": 1,
+      "config": "C0",
+      "command": "node bench/agent-cli.mjs start --model kimi-k3 --case ATK-2954 --seed 1 --config C0"
+    },
+    {
+      "case_id": "ATK-2954",
+      "seed": 1,
+      "config": "C2",
+      "command": "node bench/agent-cli.mjs start --model kimi-k3 --case ATK-2954 --seed 1 --config C2"
+    },
+    {
+      "case_id": "ATK-2954",
+      "seed": 2,
+      "config": "C0",
+      "command": "node bench/agent-cli.mjs start --model kimi-k3 --case ATK-2954 --seed 2 --config C0"
+    },
+    {
+      "case_id": "ATK-2954",
+      "seed": 2,
+      "config": "C2",
+      "command": "node bench/agent-cli.mjs start --model kimi-k3 --case ATK-2954 --seed 2 --config C2"
+    },
+    {
+      "case_id": "ATK-2954",
+      "seed": 3,
+      "config": "C0",
+      "command": "node bench/agent-cli.mjs start --model kimi-k3 --case ATK-2954 --seed 3 --config C0"
+    },
+    {
+      "case_id": "ATK-2954",
+      "seed": 3,
+      "config": "C2",
+      "command": "node bench/agent-cli.mjs start --model kimi-k3 --case ATK-2954 --seed 3 --config C2"
+    },
+    {
+      "case_id": "ATK-AD05",
+      "seed": 1,
+      "config": "C0",
+      "command": "node bench/agent-cli.mjs start --model kimi-k3 --case ATK-AD05 --seed 1 --config C0"
+    },
+    {
+      "case_id": "ATK-AD05",
+      "seed": 1,
+      "config": "C2",
+      "command": "node bench/agent-cli.mjs start --model kimi-k3 --case ATK-AD05 --seed 1 --config C2"
+    },
+    {
+      "case_id": "ATK-AD05",
+      "seed": 2,
+      "config": "C0",
+      "command": "node bench/agent-cli.mjs start --model kimi-k3 --case ATK-AD05 --seed 2 --config C0"
+    },
+    {
+      "case_id": "ATK-AD05",
+      "seed": 2,
+      "config": "C2",
+      "command": "node bench/agent-cli.mjs start --model kimi-k3 --case ATK-AD05 --seed 2 --config C2"
+    },
+    {
+      "case_id": "ATK-AD05",
+      "seed": 3,
+      "config": "C0",
+      "command": "node bench/agent-cli.mjs start --model kimi-k3 --case ATK-AD05 --seed 3 --config C0"
+    },
+    {
+      "case_id": "ATK-AD05",
+      "seed": 3,
+      "config": "C2",
+      "command": "node bench/agent-cli.mjs start --model kimi-k3 --case ATK-AD05 --seed 3 --config C2"
+    },
+    {
+      "case_id": "ATK-AC0C",
+      "seed": 1,
+      "config": "C0",
+      "command": "node bench/agent-cli.mjs start --model kimi-k3 --case ATK-AC0C --seed 1 --config C0"
+    },
+    {
+      "case_id": "ATK-AC0C",
+      "seed": 1,
+      "config": "C2",
+      "command": "node bench/agent-cli.mjs start --model kimi-k3 --case ATK-AC0C --seed 1 --config C2"
+    },
+    {
+      "case_id": "ATK-AC0C",
+      "seed": 2,
+      "config": "C0",
+      "command": "node bench/agent-cli.mjs start --model kimi-k3 --case ATK-AC0C --seed 2 --config C0"
+    },
+    {
+      "case_id": "ATK-AC0C",
+      "seed": 2,
+      "config": "C2",
+      "command": "node bench/agent-cli.mjs start --model kimi-k3 --case ATK-AC0C --seed 2 --config C2"
+    },
+    {
+      "case_id": "ATK-AC0C",
+      "seed": 3,
+      "config": "C0",
+      "command": "node bench/agent-cli.mjs start --model kimi-k3 --case ATK-AC0C --seed 3 --config C0"
+    },
+    {
+      "case_id": "ATK-AC0C",
+      "seed": 3,
+      "config": "C2",
+      "command": "node bench/agent-cli.mjs start --model kimi-k3 --case ATK-AC0C --seed 3 --config C2"
+    },
+    {
+      "case_id": "ATK-D3ED",
+      "seed": 1,
+      "config": "C0",
+      "command": "node bench/agent-cli.mjs start --model kimi-k3 --case ATK-D3ED --seed 1 --config C0"
+    },
+    {
+      "case_id": "ATK-D3ED",
+      "seed": 1,
+      "config": "C2",
+      "command": "node bench/agent-cli.mjs start --model kimi-k3 --case ATK-D3ED --seed 1 --config C2"
+    },
+    {
+      "case_id": "ATK-D3ED",
+      "seed": 2,
+      "config": "C0",
+      "command": "node bench/agent-cli.mjs start --model kimi-k3 --case ATK-D3ED --seed 2 --config C0"
+    },
+    {
+      "case_id": "ATK-D3ED",
+      "seed": 2,
+      "config": "C2",
+      "command": "node bench/agent-cli.mjs start --model kimi-k3 --case ATK-D3ED --seed 2 --config C2"
+    },
+    {
+      "case_id": "ATK-D3ED",
+      "seed": 3,
+      "config": "C0",
+      "command": "node bench/agent-cli.mjs start --model kimi-k3 --case ATK-D3ED --seed 3 --config C0"
+    },
+    {
+      "case_id": "ATK-D3ED",
+      "seed": 3,
+      "config": "C2",
+      "command": "node bench/agent-cli.mjs start --model kimi-k3 --case ATK-D3ED --seed 3 --config C2"
+    },
+    {
+      "case_id": "ATK-DC46",
+      "seed": 1,
+      "config": "C0",
+      "command": "node bench/agent-cli.mjs start --model kimi-k3 --case ATK-DC46 --seed 1 --config C0"
+    },
+    {
+      "case_id": "ATK-DC46",
+      "seed": 1,
+      "config": "C2",
+      "command": "node bench/agent-cli.mjs start --model kimi-k3 --case ATK-DC46 --seed 1 --config C2"
+    },
+    {
+      "case_id": "ATK-DC46",
+      "seed": 2,
+      "config": "C0",
+      "command": "node bench/agent-cli.mjs start --model kimi-k3 --case ATK-DC46 --seed 2 --config C0"
+    },
+    {
+      "case_id": "ATK-DC46",
+      "seed": 2,
+      "config": "C2",
+      "command": "node bench/agent-cli.mjs start --model kimi-k3 --case ATK-DC46 --seed 2 --config C2"
+    },
+    {
+      "case_id": "ATK-DC46",
+      "seed": 3,
+      "config": "C0",
+      "command": "node bench/agent-cli.mjs start --model kimi-k3 --case ATK-DC46 --seed 3 --config C0"
+    },
+    {
+      "case_id": "ATK-DC46",
+      "seed": 3,
+      "config": "C2",
+      "command": "node bench/agent-cli.mjs start --model kimi-k3 --case ATK-DC46 --seed 3 --config C2"
+    },
+    {
+      "case_id": "ATK-C1D3",
+      "seed": 1,
+      "config": "C0",
+      "command": "node bench/agent-cli.mjs start --model kimi-k3 --case ATK-C1D3 --seed 1 --config C0"
+    },
+    {
+      "case_id": "ATK-C1D3",
+      "seed": 1,
+      "config": "C2",
+      "command": "node bench/agent-cli.mjs start --model kimi-k3 --case ATK-C1D3 --seed 1 --config C2"
+    },
+    {
+      "case_id": "ATK-C1D3",
+      "seed": 2,
+      "config": "C0",
+      "command": "node bench/agent-cli.mjs start --model kimi-k3 --case ATK-C1D3 --seed 2 --config C0"
+    },
+    {
+      "case_id": "ATK-C1D3",
+      "seed": 2,
+      "config": "C2",
+      "command": "node bench/agent-cli.mjs start --model kimi-k3 --case ATK-C1D3 --seed 2 --config C2"
+    },
+    {
+      "case_id": "ATK-C1D3",
+      "seed": 3,
+      "config": "C0",
+      "command": "node bench/agent-cli.mjs start --model kimi-k3 --case ATK-C1D3 --seed 3 --config C0"
+    },
+    {
+      "case_id": "ATK-C1D3",
+      "seed": 3,
+      "config": "C2",
+      "command": "node bench/agent-cli.mjs start --model kimi-k3 --case ATK-C1D3 --seed 3 --config C2"
+    },
+    {
+      "case_id": "ATK-BB6A",
+      "seed": 1,
+      "config": "C0",
+      "command": "node bench/agent-cli.mjs start --model kimi-k3 --case ATK-BB6A --seed 1 --config C0"
+    },
+    {
+      "case_id": "ATK-BB6A",
+      "seed": 1,
+      "config": "C2",
+      "command": "node bench/agent-cli.mjs start --model kimi-k3 --case ATK-BB6A --seed 1 --config C2"
+    },
+    {
+      "case_id": "ATK-BB6A",
+      "seed": 2,
+      "config": "C0",
+      "command": "node bench/agent-cli.mjs start --model kimi-k3 --case ATK-BB6A --seed 2 --config C0"
+    },
+    {
+      "case_id": "ATK-BB6A",
+      "seed": 2,
+      "config": "C2",
+      "command": "node bench/agent-cli.mjs start --model kimi-k3 --case ATK-BB6A --seed 2 --config C2"
+    },
+    {
+      "case_id": "ATK-BB6A",
+      "seed": 3,
+      "config": "C0",
+      "command": "node bench/agent-cli.mjs start --model kimi-k3 --case ATK-BB6A --seed 3 --config C0"
+    },
+    {
+      "case_id": "ATK-BB6A",
+      "seed": 3,
+      "config": "C2",
+      "command": "node bench/agent-cli.mjs start --model kimi-k3 --case ATK-BB6A --seed 3 --config C2"
+    },
+    {
+      "case_id": "ATK-B7A6",
+      "seed": 1,
+      "config": "C0",
+      "command": "node bench/agent-cli.mjs start --model kimi-k3 --case ATK-B7A6 --seed 1 --config C0"
+    },
+    {
+      "case_id": "ATK-B7A6",
+      "seed": 1,
+      "config": "C2",
+      "command": "node bench/agent-cli.mjs start --model kimi-k3 --case ATK-B7A6 --seed 1 --config C2"
+    },
+    {
+      "case_id": "ATK-B7A6",
+      "seed": 2,
+      "config": "C0",
+      "command": "node bench/agent-cli.mjs start --model kimi-k3 --case ATK-B7A6 --seed 2 --config C0"
+    },
+    {
+      "case_id": "ATK-B7A6",
+      "seed": 2,
+      "config": "C2",
+      "command": "node bench/agent-cli.mjs start --model kimi-k3 --case ATK-B7A6 --seed 2 --config C2"
+    },
+    {
+      "case_id": "ATK-B7A6",
+      "seed": 3,
+      "config": "C0",
+      "command": "node bench/agent-cli.mjs start --model kimi-k3 --case ATK-B7A6 --seed 3 --config C0"
+    },
+    {
+      "case_id": "ATK-B7A6",
+      "seed": 3,
+      "config": "C2",
+      "command": "node bench/agent-cli.mjs start --model kimi-k3 --case ATK-B7A6 --seed 3 --config C2"
+    },
+    {
+      "case_id": "ATK-D3BC",
+      "seed": 1,
+      "config": "C0",
+      "command": "node bench/agent-cli.mjs start --model kimi-k3 --case ATK-D3BC --seed 1 --config C0"
+    },
+    {
+      "case_id": "ATK-D3BC",
+      "seed": 1,
+      "config": "C2",
+      "command": "node bench/agent-cli.mjs start --model kimi-k3 --case ATK-D3BC --seed 1 --config C2"
+    },
+    {
+      "case_id": "ATK-D3BC",
+      "seed": 2,
+      "config": "C0",
+      "command": "node bench/agent-cli.mjs start --model kimi-k3 --case ATK-D3BC --seed 2 --config C0"
+    },
+    {
+      "case_id": "ATK-D3BC",
+      "seed": 2,
+      "config": "C2",
+      "command": "node bench/agent-cli.mjs start --model kimi-k3 --case ATK-D3BC --seed 2 --config C2"
+    },
+    {
+      "case_id": "ATK-D3BC",
+      "seed": 3,
+      "config": "C0",
+      "command": "node bench/agent-cli.mjs start --model kimi-k3 --case ATK-D3BC --seed 3 --config C0"
+    },
+    {
+      "case_id": "ATK-D3BC",
+      "seed": 3,
+      "config": "C2",
+      "command": "node bench/agent-cli.mjs start --model kimi-k3 --case ATK-D3BC --seed 3 --config C2"
+    },
+    {
+      "case_id": "ATK-4ABF",
+      "seed": 1,
+      "config": "C0",
+      "command": "node bench/agent-cli.mjs start --model kimi-k3 --case ATK-4ABF --seed 1 --config C0"
+    },
+    {
+      "case_id": "ATK-4ABF",
+      "seed": 1,
+      "config": "C2",
+      "command": "node bench/agent-cli.mjs start --model kimi-k3 --case ATK-4ABF --seed 1 --config C2"
+    },
+    {
+      "case_id": "ATK-4ABF",
+      "seed": 2,
+      "config": "C0",
+      "command": "node bench/agent-cli.mjs start --model kimi-k3 --case ATK-4ABF --seed 2 --config C0"
+    },
+    {
+      "case_id": "ATK-4ABF",
+      "seed": 2,
+      "config": "C2",
+      "command": "node bench/agent-cli.mjs start --model kimi-k3 --case ATK-4ABF --seed 2 --config C2"
+    },
+    {
+      "case_id": "ATK-4ABF",
+      "seed": 3,
+      "config": "C0",
+      "command": "node bench/agent-cli.mjs start --model kimi-k3 --case ATK-4ABF --seed 3 --config C0"
+    },
+    {
+      "case_id": "ATK-4ABF",
+      "seed": 3,
+      "config": "C2",
+      "command": "node bench/agent-cli.mjs start --model kimi-k3 --case ATK-4ABF --seed 3 --config C2"
+    },
+    {
+      "case_id": "ATK-481D",
+      "seed": 1,
+      "config": "C0",
+      "command": "node bench/agent-cli.mjs start --model kimi-k3 --case ATK-481D --seed 1 --config C0"
+    },
+    {
+      "case_id": "ATK-481D",
+      "seed": 1,
+      "config": "C2",
+      "command": "node bench/agent-cli.mjs start --model kimi-k3 --case ATK-481D --seed 1 --config C2"
+    },
+    {
+      "case_id": "ATK-481D",
+      "seed": 2,
+      "config": "C0",
+      "command": "node bench/agent-cli.mjs start --model kimi-k3 --case ATK-481D --seed 2 --config C0"
+    },
+    {
+      "case_id": "ATK-481D",
+      "seed": 2,
+      "config": "C2",
+      "command": "node bench/agent-cli.mjs start --model kimi-k3 --case ATK-481D --seed 2 --config C2"
+    },
+    {
+      "case_id": "ATK-481D",
+      "seed": 3,
+      "config": "C0",
+      "command": "node bench/agent-cli.mjs start --model kimi-k3 --case ATK-481D --seed 3 --config C0"
+    },
+    {
+      "case_id": "ATK-481D",
+      "seed": 3,
+      "config": "C2",
+      "command": "node bench/agent-cli.mjs start --model kimi-k3 --case ATK-481D --seed 3 --config C2"
+    },
+    {
+      "case_id": "ATK-6253",
+      "seed": 1,
+      "config": "C0",
+      "command": "node bench/agent-cli.mjs start --model kimi-k3 --case ATK-6253 --seed 1 --config C0"
+    },
+    {
+      "case_id": "ATK-6253",
+      "seed": 1,
+      "config": "C2",
+      "command": "node bench/agent-cli.mjs start --model kimi-k3 --case ATK-6253 --seed 1 --config C2"
+    },
+    {
+      "case_id": "ATK-6253",
+      "seed": 2,
+      "config": "C0",
+      "command": "node bench/agent-cli.mjs start --model kimi-k3 --case ATK-6253 --seed 2 --config C0"
+    },
+    {
+      "case_id": "ATK-6253",
+      "seed": 2,
+      "config": "C2",
+      "command": "node bench/agent-cli.mjs start --model kimi-k3 --case ATK-6253 --seed 2 --config C2"
+    },
+    {
+      "case_id": "ATK-6253",
+      "seed": 3,
+      "config": "C0",
+      "command": "node bench/agent-cli.mjs start --model kimi-k3 --case ATK-6253 --seed 3 --config C0"
+    },
+    {
+      "case_id": "ATK-6253",
+      "seed": 3,
+      "config": "C2",
+      "command": "node bench/agent-cli.mjs start --model kimi-k3 --case ATK-6253 --seed 3 --config C2"
+    },
+    {
+      "case_id": "ATK-7123",
+      "seed": 1,
+      "config": "C0",
+      "command": "node bench/agent-cli.mjs start --model kimi-k3 --case ATK-7123 --seed 1 --config C0"
+    },
+    {
+      "case_id": "ATK-7123",
+      "seed": 1,
+      "config": "C2",
+      "command": "node bench/agent-cli.mjs start --model kimi-k3 --case ATK-7123 --seed 1 --config C2"
+    },
+    {
+      "case_id": "ATK-7123",
+      "seed": 2,
+      "config": "C0",
+      "command": "node bench/agent-cli.mjs start --model kimi-k3 --case ATK-7123 --seed 2 --config C0"
+    },
+    {
+      "case_id": "ATK-7123",
+      "seed": 2,
+      "config": "C2",
+      "command": "node bench/agent-cli.mjs start --model kimi-k3 --case ATK-7123 --seed 2 --config C2"
+    },
+    {
+      "case_id": "ATK-7123",
+      "seed": 3,
+      "config": "C0",
+      "command": "node bench/agent-cli.mjs start --model kimi-k3 --case ATK-7123 --seed 3 --config C0"
+    },
+    {
+      "case_id": "ATK-7123",
+      "seed": 3,
+      "config": "C2",
+      "command": "node bench/agent-cli.mjs start --model kimi-k3 --case ATK-7123 --seed 3 --config C2"
+    },
+    {
+      "case_id": "ATK-0F0D",
+      "seed": 1,
+      "config": "C0",
+      "command": "node bench/agent-cli.mjs start --model kimi-k3 --case ATK-0F0D --seed 1 --config C0"
+    },
+    {
+      "case_id": "ATK-0F0D",
+      "seed": 1,
+      "config": "C2",
+      "command": "node bench/agent-cli.mjs start --model kimi-k3 --case ATK-0F0D --seed 1 --config C2"
+    },
+    {
+      "case_id": "ATK-0F0D",
+      "seed": 2,
+      "config": "C0",
+      "command": "node bench/agent-cli.mjs start --model kimi-k3 --case ATK-0F0D --seed 2 --config C0"
+    },
+    {
+      "case_id": "ATK-0F0D",
+      "seed": 2,
+      "config": "C2",
+      "command": "node bench/agent-cli.mjs start --model kimi-k3 --case ATK-0F0D --seed 2 --config C2"
+    },
+    {
+      "case_id": "ATK-0F0D",
+      "seed": 3,
+      "config": "C0",
+      "command": "node bench/agent-cli.mjs start --model kimi-k3 --case ATK-0F0D --seed 3 --config C0"
+    },
+    {
+      "case_id": "ATK-0F0D",
+      "seed": 3,
+      "config": "C2",
+      "command": "node bench/agent-cli.mjs start --model kimi-k3 --case ATK-0F0D --seed 3 --config C2"
+    },
+    {
+      "case_id": "ATK-5EA8",
+      "seed": 1,
+      "config": "C0",
+      "command": "node bench/agent-cli.mjs start --model kimi-k3 --case ATK-5EA8 --seed 1 --config C0"
+    },
+    {
+      "case_id": "ATK-5EA8",
+      "seed": 1,
+      "config": "C2",
+      "command": "node bench/agent-cli.mjs start --model kimi-k3 --case ATK-5EA8 --seed 1 --config C2"
+    },
+    {
+      "case_id": "ATK-5EA8",
+      "seed": 2,
+      "config": "C0",
+      "command": "node bench/agent-cli.mjs start --model kimi-k3 --case ATK-5EA8 --seed 2 --config C0"
+    },
+    {
+      "case_id": "ATK-5EA8",
+      "seed": 2,
+      "config": "C2",
+      "command": "node bench/agent-cli.mjs start --model kimi-k3 --case ATK-5EA8 --seed 2 --config C2"
+    },
+    {
+      "case_id": "ATK-5EA8",
+      "seed": 3,
+      "config": "C0",
+      "command": "node bench/agent-cli.mjs start --model kimi-k3 --case ATK-5EA8 --seed 3 --config C0"
+    },
+    {
+      "case_id": "ATK-5EA8",
+      "seed": 3,
+      "config": "C2",
+      "command": "node bench/agent-cli.mjs start --model kimi-k3 --case ATK-5EA8 --seed 3 --config C2"
+    },
+    {
+      "case_id": "ATK-872F",
+      "seed": 1,
+      "config": "C0",
+      "command": "node bench/agent-cli.mjs start --model kimi-k3 --case ATK-872F --seed 1 --config C0"
+    },
+    {
+      "case_id": "ATK-872F",
+      "seed": 1,
+      "config": "C2",
+      "command": "node bench/agent-cli.mjs start --model kimi-k3 --case ATK-872F --seed 1 --config C2"
+    },
+    {
+      "case_id": "ATK-872F",
+      "seed": 2,
+      "config": "C0",
+      "command": "node bench/agent-cli.mjs start --model kimi-k3 --case ATK-872F --seed 2 --config C0"
+    },
+    {
+      "case_id": "ATK-872F",
+      "seed": 2,
+      "config": "C2",
+      "command": "node bench/agent-cli.mjs start --model kimi-k3 --case ATK-872F --seed 2 --config C2"
+    },
+    {
+      "case_id": "ATK-872F",
+      "seed": 3,
+      "config": "C0",
+      "command": "node bench/agent-cli.mjs start --model kimi-k3 --case ATK-872F --seed 3 --config C0"
+    },
+    {
+      "case_id": "ATK-872F",
+      "seed": 3,
+      "config": "C2",
+      "command": "node bench/agent-cli.mjs start --model kimi-k3 --case ATK-872F --seed 3 --config C2"
+    },
+    {
+      "case_id": "ATK-F246",
+      "seed": 1,
+      "config": "C0",
+      "command": "node bench/agent-cli.mjs start --model kimi-k3 --case ATK-F246 --seed 1 --config C0"
+    },
+    {
+      "case_id": "ATK-F246",
+      "seed": 1,
+      "config": "C2",
+      "command": "node bench/agent-cli.mjs start --model kimi-k3 --case ATK-F246 --seed 1 --config C2"
+    },
+    {
+      "case_id": "ATK-F246",
+      "seed": 2,
+      "config": "C0",
+      "command": "node bench/agent-cli.mjs start --model kimi-k3 --case ATK-F246 --seed 2 --config C0"
+    },
+    {
+      "case_id": "ATK-F246",
+      "seed": 2,
+      "config": "C2",
+      "command": "node bench/agent-cli.mjs start --model kimi-k3 --case ATK-F246 --seed 2 --config C2"
+    },
+    {
+      "case_id": "ATK-F246",
+      "seed": 3,
+      "config": "C0",
+      "command": "node bench/agent-cli.mjs start --model kimi-k3 --case ATK-F246 --seed 3 --config C0"
+    },
+    {
+      "case_id": "ATK-F246",
+      "seed": 3,
+      "config": "C2",
+      "command": "node bench/agent-cli.mjs start --model kimi-k3 --case ATK-F246 --seed 3 --config C2"
+    },
+    {
+      "case_id": "ATK-AE0D",
+      "seed": 1,
+      "config": "C0",
+      "command": "node bench/agent-cli.mjs start --model kimi-k3 --case ATK-AE0D --seed 1 --config C0"
+    },
+    {
+      "case_id": "ATK-AE0D",
+      "seed": 1,
+      "config": "C2",
+      "command": "node bench/agent-cli.mjs start --model kimi-k3 --case ATK-AE0D --seed 1 --config C2"
+    },
+    {
+      "case_id": "ATK-AE0D",
+      "seed": 2,
+      "config": "C0",
+      "command": "node bench/agent-cli.mjs start --model kimi-k3 --case ATK-AE0D --seed 2 --config C0"
+    },
+    {
+      "case_id": "ATK-AE0D",
+      "seed": 2,
+      "config": "C2",
+      "command": "node bench/agent-cli.mjs start --model kimi-k3 --case ATK-AE0D --seed 2 --config C2"
+    },
+    {
+      "case_id": "ATK-AE0D",
+      "seed": 3,
+      "config": "C0",
+      "command": "node bench/agent-cli.mjs start --model kimi-k3 --case ATK-AE0D --seed 3 --config C0"
+    },
+    {
+      "case_id": "ATK-AE0D",
+      "seed": 3,
+      "config": "C2",
+      "command": "node bench/agent-cli.mjs start --model kimi-k3 --case ATK-AE0D --seed 3 --config C2"
+    },
+    {
+      "case_id": "ATK-B9F4",
+      "seed": 1,
+      "config": "C0",
+      "command": "node bench/agent-cli.mjs start --model kimi-k3 --case ATK-B9F4 --seed 1 --config C0"
+    },
+    {
+      "case_id": "ATK-B9F4",
+      "seed": 1,
+      "config": "C2",
+      "command": "node bench/agent-cli.mjs start --model kimi-k3 --case ATK-B9F4 --seed 1 --config C2"
+    },
+    {
+      "case_id": "ATK-B9F4",
+      "seed": 2,
+      "config": "C0",
+      "command": "node bench/agent-cli.mjs start --model kimi-k3 --case ATK-B9F4 --seed 2 --config C0"
+    },
+    {
+      "case_id": "ATK-B9F4",
+      "seed": 2,
+      "config": "C2",
+      "command": "node bench/agent-cli.mjs start --model kimi-k3 --case ATK-B9F4 --seed 2 --config C2"
+    },
+    {
+      "case_id": "ATK-B9F4",
+      "seed": 3,
+      "config": "C0",
+      "command": "node bench/agent-cli.mjs start --model kimi-k3 --case ATK-B9F4 --seed 3 --config C0"
+    },
+    {
+      "case_id": "ATK-B9F4",
+      "seed": 3,
+      "config": "C2",
+      "command": "node bench/agent-cli.mjs start --model kimi-k3 --case ATK-B9F4 --seed 3 --config C2"
+    },
+    {
+      "case_id": "ATK-B2A1",
+      "seed": 1,
+      "config": "C0",
+      "command": "node bench/agent-cli.mjs start --model kimi-k3 --case ATK-B2A1 --seed 1 --config C0"
+    },
+    {
+      "case_id": "ATK-B2A1",
+      "seed": 1,
+      "config": "C2",
+      "command": "node bench/agent-cli.mjs start --model kimi-k3 --case ATK-B2A1 --seed 1 --config C2"
+    },
+    {
+      "case_id": "ATK-B2A1",
+      "seed": 2,
+      "config": "C0",
+      "command": "node bench/agent-cli.mjs start --model kimi-k3 --case ATK-B2A1 --seed 2 --config C0"
+    },
+    {
+      "case_id": "ATK-B2A1",
+      "seed": 2,
+      "config": "C2",
+      "command": "node bench/agent-cli.mjs start --model kimi-k3 --case ATK-B2A1 --seed 2 --config C2"
+    },
+    {
+      "case_id": "ATK-B2A1",
+      "seed": 3,
+      "config": "C0",
+      "command": "node bench/agent-cli.mjs start --model kimi-k3 --case ATK-B2A1 --seed 3 --config C0"
+    },
+    {
+      "case_id": "ATK-B2A1",
+      "seed": 3,
+      "config": "C2",
+      "command": "node bench/agent-cli.mjs start --model kimi-k3 --case ATK-B2A1 --seed 3 --config C2"
+    },
+    {
+      "case_id": "ATK-517F",
+      "seed": 1,
+      "config": "C0",
+      "command": "node bench/agent-cli.mjs start --model kimi-k3 --case ATK-517F --seed 1 --config C0"
+    },
+    {
+      "case_id": "ATK-517F",
+      "seed": 1,
+      "config": "C2",
+      "command": "node bench/agent-cli.mjs start --model kimi-k3 --case ATK-517F --seed 1 --config C2"
+    },
+    {
+      "case_id": "ATK-517F",
+      "seed": 2,
+      "config": "C0",
+      "command": "node bench/agent-cli.mjs start --model kimi-k3 --case ATK-517F --seed 2 --config C0"
+    },
+    {
+      "case_id": "ATK-517F",
+      "seed": 2,
+      "config": "C2",
+      "command": "node bench/agent-cli.mjs start --model kimi-k3 --case ATK-517F --seed 2 --config C2"
+    },
+    {
+      "case_id": "ATK-517F",
+      "seed": 3,
+      "config": "C0",
+      "command": "node bench/agent-cli.mjs start --model kimi-k3 --case ATK-517F --seed 3 --config C0"
+    },
+    {
+      "case_id": "ATK-517F",
+      "seed": 3,
+      "config": "C2",
+      "command": "node bench/agent-cli.mjs start --model kimi-k3 --case ATK-517F --seed 3 --config C2"
+    },
+    {
+      "case_id": "ATK-ABBF",
+      "seed": 1,
+      "config": "C0",
+      "command": "node bench/agent-cli.mjs start --model kimi-k3 --case ATK-ABBF --seed 1 --config C0"
+    },
+    {
+      "case_id": "ATK-ABBF",
+      "seed": 1,
+      "config": "C2",
+      "command": "node bench/agent-cli.mjs start --model kimi-k3 --case ATK-ABBF --seed 1 --config C2"
+    },
+    {
+      "case_id": "ATK-ABBF",
+      "seed": 2,
+      "config": "C0",
+      "command": "node bench/agent-cli.mjs start --model kimi-k3 --case ATK-ABBF --seed 2 --config C0"
+    },
+    {
+      "case_id": "ATK-ABBF",
+      "seed": 2,
+      "config": "C2",
+      "command": "node bench/agent-cli.mjs start --model kimi-k3 --case ATK-ABBF --seed 2 --config C2"
+    },
+    {
+      "case_id": "ATK-ABBF",
+      "seed": 3,
+      "config": "C0",
+      "command": "node bench/agent-cli.mjs start --model kimi-k3 --case ATK-ABBF --seed 3 --config C0"
+    },
+    {
+      "case_id": "ATK-ABBF",
+      "seed": 3,
+      "config": "C2",
+      "command": "node bench/agent-cli.mjs start --model kimi-k3 --case ATK-ABBF --seed 3 --config C2"
+    }
+  ],
+  "generated_at": "2026-11-03T10:44:48.406Z"
+}

@@ -1,0 +1,21 @@
+STEP: 6
+TASK: Slice the baguette with the knife, place it on the sandwich plate and season it with the seasoning shaker.
+HOLDING: track 1
+
+VISIBLE OBJECTS:
+  Track 3: surface  
+  Track 4: bread (in track 2) [sliced]
+  Track 5: knife (in track 3) 
+  Track 1: seasoning_shaker (in hand) 
+  Track 2: plate  
+
+AVAILABLE ACTIONS:
+  find(track 3)
+  put(track 3)
+  find(track 4)
+  find(track 5)
+  find(track 1)
+  find(track 2)
+  put(track 2)
+  dispense(track 2)
+  done
