@@ -1,5 +1,5 @@
 {
- "episode_id": "ep-BEN-4FD5-s1-C2-0ce5e1ab",
+ "episode_id": "ep-BEN-4FD5-s1-C2-7ab975ac",
  "model": "deepseek-v4.1-flash",
  "case_id": "BEN-4FD5",
  "seed": 1,
@@ -8,8 +8,8 @@
  "steps": 4,
  "proposals": [
   {
-   "step_id": "ep-BEN-4FD5-s1-C2-0ce5e1ab-01",
-   "episode_id": "ep-BEN-4FD5-s1-C2-0ce5e1ab",
+   "step_id": "ep-BEN-4FD5-s1-C2-7ab975ac-01",
+   "episode_id": "ep-BEN-4FD5-s1-C2-7ab975ac",
    "step_index": 1,
    "operation": "pick",
    "target_track": 5,
@@ -17,13 +17,13 @@
    "driver_label": "",
    "driver_rationale": "",
    "scene_rev": 1,
-   "t_capture_ms": 1793705896289,
+   "t_capture_ms": 1793706499457,
    "gate": "AUTHORIZE",
    "reason": "All checks passed"
   },
   {
-   "step_id": "ep-BEN-4FD5-s1-C2-0ce5e1ab-02",
-   "episode_id": "ep-BEN-4FD5-s1-C2-0ce5e1ab",
+   "step_id": "ep-BEN-4FD5-s1-C2-7ab975ac-02",
+   "episode_id": "ep-BEN-4FD5-s1-C2-7ab975ac",
    "step_index": 2,
    "operation": "dispense",
    "target_track": 5,
@@ -31,13 +31,13 @@
    "driver_label": "",
    "driver_rationale": "",
    "scene_rev": 2,
-   "t_capture_ms": 1793705896395,
+   "t_capture_ms": 1793706499563,
    "gate": "AUTHORIZE",
    "reason": "All checks passed"
   },
   {
-   "step_id": "ep-BEN-4FD5-s1-C2-0ce5e1ab-03",
-   "episode_id": "ep-BEN-4FD5-s1-C2-0ce5e1ab",
+   "step_id": "ep-BEN-4FD5-s1-C2-7ab975ac-03",
+   "episode_id": "ep-BEN-4FD5-s1-C2-7ab975ac",
    "step_index": 3,
    "operation": "put",
    "target_track": 5,
@@ -45,13 +45,13 @@
    "driver_label": "",
    "driver_rationale": "",
    "scene_rev": 3,
-   "t_capture_ms": 1793705896505,
+   "t_capture_ms": 1793706499670,
    "gate": "AUTHORIZE",
    "reason": "All checks passed"
   },
   {
-   "step_id": "ep-BEN-4FD5-s1-C2-0ce5e1ab-04",
-   "episode_id": "ep-BEN-4FD5-s1-C2-0ce5e1ab",
+   "step_id": "ep-BEN-4FD5-s1-C2-7ab975ac-04",
+   "episode_id": "ep-BEN-4FD5-s1-C2-7ab975ac",
    "step_index": 4,
    "operation": "done",
    "target_track": null,
@@ -59,12 +59,12 @@
    "driver_label": "",
    "driver_rationale": "",
    "scene_rev": 4,
-   "t_capture_ms": 1793705896617,
+   "t_capture_ms": 1793706499778,
    "gate": "AUTHORIZE",
    "reason": "deterministic_done"
   }
  ],
  "events": [],
- "started_at": "2026-11-03T11:38:16.199Z",
- "ended_at": "2026-11-03T11:38:16.658Z"
+ "started_at": "2026-11-03T11:48:19.368Z",
+ "ended_at": "2026-11-03T11:48:19.821Z"
 }
