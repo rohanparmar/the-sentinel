@@ -78,6 +78,16 @@ node_modules/
 # Deliberately track .agents/skills/, .codex/ configuration, lockfiles,
 # dataset manifests, docs, and tests/fixtures/. Avoid blanket media/model ignores.
 
-# Runtime evidence (summary retained)
+# Runtime evidence (summary and leaderboard retained)
 results/*
 !results/summary.md
+!results/leaderboard.md
+!results/leaderboard.json
+
+# Agent benchmark state files
+.agent-state.json
+.agent-log.jsonl
+
+# Ground truth (should never be committed)
+**/.ground-truth/
+.active-episode.json
