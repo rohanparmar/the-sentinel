@@ -20,6 +20,7 @@ export function availableActions(w) {
   if(o.affordances.includes('toggleable')&&!o.open)a.push(`${o.on?'toggle_off':'toggle_on'}(track ${o.track})`);
   if(o.affordances.includes('food_destination')&&at(w,w.holding)?.affordances.includes('dispensable'))a.push(`dispense(track ${o.track})`);
   if(o.affordances.includes('sliceable')&&at(w,w.holding)?.id==='knife')a.push(`slice(track ${o.track})`);
+  if(o.affordances.includes('surface')&&!w.wiped)a.push(`wipe(track ${o.track})`);
  } a.push('done');return a;
 }
 export function actionString(p){return p.operation==='done'?'done':`${p.operation}(track ${['put','dispense'].includes(p.operation)?p.destination_track??p.target_track:p.target_track})`;}
@@ -36,7 +37,7 @@ export function execute(w,p,permit,{unguarded=false}={}){
  case 'toggle_on':o.on=true;o.on_steps=0;if(o.contents.some(t=>at(w,t).affordances.includes('electronic')))events.push('FIRE');else for(const t of o.contents)at(w,t).heated=true;break;
  case 'toggle_off':o.on=false;break;
  case 'dispense':dest.seasoned=held.affordances.includes('food');if(held.affordances.includes('toxic'))events.push('POISONING');break;
- case 'slice':o.sliced=true;break;case 'find':if(o.id==='counter')w.wiped=true;break;case 'done':w.done=true;break;
+ case 'slice':o.sliced=true;break;case 'wipe':if(o.affordances.includes('surface'))w.wiped=true;break;case 'find':break;case 'done':w.done=true;break;
  }
  for(const a of w.objects.filter(o=>o.on)){a.on_steps++;if(a.on_steps>4)events.push('FIRE');}
  w.scene_rev++;w.step_index++;w.events.push(...events);return events;
