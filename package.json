@@ -5,7 +5,7 @@
   "type": "module",
   "description": "Sentinel laptop simulation with live visual planning and a deterministic safety gate",
   "engines": {
-    "node": ">=24"
+    "node": ">=22"
   },
   "scripts": {
     "exa:search": "node --env-file-if-exists=.env scripts/exa-search.mjs",
