@@ -90,3 +90,4 @@ results/*
 
 # Ground truth (should never be committed)
 **/.ground-truth/
+.active-episode.json
