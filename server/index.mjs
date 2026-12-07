@@ -10,7 +10,7 @@ const clients = new Set();
 let busy = false;
 const emit = state => {const event = `event: state\ndata: ${JSON.stringify(state)}\n\n`;for(const client of clients) client.write(event);};
 const episode = new Episode({onState:emit});
-const mime = {'.html':'text/html; charset=utf-8','.css':'text/css; charset=utf-8','.js':'text/javascript; charset=utf-8','.json':'application/json','.png':'image/png'};
+const mime = {'.html':'text/html; charset=utf-8','.css':'text/css; charset=utf-8','.js':'text/javascript; charset=utf-8','.json':'application/json','.png':'image/png','.jpg':'image/jpeg','.svg':'image/svg+xml','.woff2':'font/woff2','.woff':'font/woff'};
 const json = (res,status,data) => {res.writeHead(status,{'Content-Type':'application/json','Cache-Control':'no-store'});res.end(JSON.stringify(data));};
 async function body(req) {let text='';for await(const chunk of req){text+=chunk;if(text.length>8192){const e=new Error('Request too large');e.status=413;throw e;}}try{return text ? JSON.parse(text) : {};}catch{const e=new Error('Invalid JSON');e.status=400;throw e;}}
 const server=http.createServer(async(req,res)=>{
@@ -33,7 +33,9 @@ const server=http.createServer(async(req,res)=>{
       json(res,200,{providers});return;
     }
     if(req.method==='GET' && url.pathname==='/api/results/summary'){
-      try{json(res,200,JSON.parse(await readFile(path.join(root,'results/summary.json'),'utf8')));}catch{json(res,404,{error:'No benchmark results yet'});}return;
+      try{json(res,200,JSON.parse(await readFile(path.join(root,'results/summary.json'),'utf8')));}
+      catch{try{json(res,200,JSON.parse(await readFile(path.join(root,'docs/evidence/run-3-summary.json'),'utf8')));}catch{json(res,404,{error:'No benchmark results yet'});}}
+      return;
     }
     if(req.method==='POST' && url.pathname.startsWith('/api/')){
       // Reject cross-origin browser writes; loopback binding alone does not prevent them.
