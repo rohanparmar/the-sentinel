@@ -1,8 +1,10 @@
 # Exa developer research integration
 
+> **Historical note:** Written during initial repository setup (pre-simulation) when `tools/exa.mjs` was added first. In the completed prototype, `tools/exa.mjs` also backs offline policy drafting (`tools/fetch-policy.mjs` → `policy/policy.json`) and post-veto operator-only incident briefs (`server/alerts/incident-brief.mjs`); see [`../README.md`](../README.md). Exa results never enter model prompts as instructions or grant gate authorization.
+
 The initial integration is a small command for public web research relevant to
-robot vision security. The product use case remains open. This command provides
-retrieval plumbing; it does not implement or evaluate a robot defense.
+robot vision security. This command provides retrieval plumbing; it does not by
+itself authorize or evaluate a robot action.
 
 ## Skill and endpoint
 
