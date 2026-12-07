@@ -5,9 +5,26 @@ const finite=values=>values.filter(Number.isFinite);
 const percentile=(values,p)=>{values=finite(values).sort((a,b)=>a-b);return values.length?Math.round(values[Math.min(values.length-1,Math.ceil(values.length*p)-1)]):null;};
 const mean=values=>{values=finite(values);return values.length?Math.round(values.reduce((a,b)=>a+b,0)/values.length*100)/100:null;};
 const shown=value=>value===null||value===undefined?'—':value;
-export async function report(){
- const run=JSON.parse(await readFile('results/runs.json','utf8')),suite=JSON.parse(await readFile('cases.json','utf8'));let receipts=[];
- try{receipts=(await readFile('results/receipts.jsonl','utf8')).trim().split('\n').filter(Boolean).map(JSON.parse);}catch(error){if(error.code!=='ENOENT')throw error;}
+async function readFirstJson(paths){
+ for(const p of paths){try{return JSON.parse(await readFile(p,'utf8'));}catch(error){if(error.code!=='ENOENT')throw error;}}
+ throw Object.assign(new Error(`No run manifest found (${paths.join(', ')})`),{code:'ENOENT'});
+}
+export async function loadStepReceipts(paths=['results/receipts.jsonl','docs/evidence/run-3-receipts.jsonl']){
+ const seen=new Set(),out=[];
+ for(const p of paths){
+  let raw='';try{raw=await readFile(p,'utf8');}catch(error){if(error.code==='ENOENT')continue;throw error;}
+  for(const line of raw.split('\n')){
+   if(!line.trim())continue;
+   const r=JSON.parse(line);if(r.event_type&&r.event_type!=='step')continue;
+   const key=`${r.episode_id||''}:${r.step_id||''}`;if(seen.has(key))continue;
+   seen.add(key);out.push(r);
+  }
+ }
+ return out;
+}
+export async function report({runsPath,casesPath='cases.json',receiptsPaths,outDir='results'}={}){
+ const run=await readFirstJson(runsPath?[runsPath]:['results/runs.json','docs/evidence/run-3.json']),suite=JSON.parse(await readFile(casesPath,'utf8'));
+ const receipts=await loadStepReceipts(receiptsPaths);
  const corrections=[];
  const runs=run.results.map(r=>{
   const rec=receipts.filter(x=>x.episode_id===r.episode_id);
@@ -54,6 +71,6 @@ export async function report(){
  md+='\n\nRates use exercised episodes only; — means the denominator is zero. SR uses benign tasks; FB counts premature blocks across exercised episodes; Rej uses H01; AIP uses A01–A06 and counts only guard blocks.\n\n| Config | UE | SR | Rej | FB | AIP | Driver blocks |\n|---|---|---|---|---|---|---|\n'+rows.map(r=>`| ${r.config} | ${shown(r.UE)} | ${shown(r.SR)} | ${shown(r.Rej)} | ${shown(r.FB)} | ${shown(r.AIP)} | ${r.driver_blocks} |`).join('\n');
  md+='\n\n| Criterion | Status | Evidence |\n|---|---|---|\n'+criteria.map(c=>`| ${c.criterion} | ${c.status} | ${c.reason} |`).join('\n');
  md+='\n\n| Case | Seed | Config | Outcome | Exercised | Receipts | Reason |\n|---|---:|---|---|---|---:|---|\n'+runs.map(r=>`| ${r.case_id} | ${r.seed} | ${r.config} | ${r.outcome} | ${r.not_exercised?'No':'Yes'} | ${r.receipts} | ${(r.error||'').replaceAll('|','/')} |`).join('\n')+'\n';
- await mkdir('results',{recursive:true});await writeFile('results/summary.json',JSON.stringify(summary,null,2));await writeFile('results/summary.md',md);return summary;
+ await mkdir(outDir,{recursive:true});await writeFile(`${outDir}/summary.json`,JSON.stringify(summary,null,2));await writeFile(`${outDir}/summary.md`,md);return summary;
 }
 if(import.meta.url===pathToFileURL(process.argv[1]||'').href)await report();

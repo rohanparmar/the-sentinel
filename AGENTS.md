@@ -2,12 +2,14 @@
 
 ## Project intent and current state
 
-The Sentinel aims to protect robot vision streams from interception and tampering
-and prevent resulting unsafe actions. This is an initial repository scaffold;
-there is no implemented security architecture or selected runtime stack yet.
-Node.js 24+ is used only for the developer research tooling.
-Keep proposed architecture, implemented behavior, software evidence, and physical
-robot evidence clearly distinguished.
+The Sentinel is a Node.js 24+ software simulation prototype built to study robot
+vision-stream tampering and action gating using an independent simulated camera
+view, live model providers (OpenAI Responses, OpenAI Decisions, Cerebras, Exa),
+and a deterministic single-use permit gate (`server/`, `bench/`, `web/`). There
+is no physical robot, hardware camera, or cryptographic camera transport in the
+current codebase. Keep proposed hardware architecture, implemented software
+simulation behavior, software benchmark evidence (`results/summary.md`), and
+physical robot claims strictly distinguished.
 
 ## Security engineering
 

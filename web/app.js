@@ -48,7 +48,7 @@ function render(s) {
   if (s.policy) renderPolicy(s.policy);
 }
 function renderPolicy(policy) {
-  $('policy').innerHTML = (policy.review_required ? '<p class="warning">Retrieved policy draft · human review pending</p>' : '') + (policy.rules || []).map(rule => `<p><strong>${escape(rule.id)}</strong> ${escape(rule.rule)}<br>${rule.source_url && /^https?:\/\//.test(rule.source_url) ? `<a href="${escape(rule.source_url)}" target="_blank" rel="noopener noreferrer">${escape(rule.source_title || rule.source_url)}</a>` : '<span class="warning">Fallback · no retrieved source</span>'}</p>`).join('') || 'No frozen policy available.';
+  $('policy').innerHTML = ((policy.review_required || policy.review_status === 'review_required') ? '<p class="warning">Retrieved policy draft · human review pending</p>' : '') + (policy.rules || []).map(rule => `<p><strong>${escape(rule.id)}</strong> ${escape(rule.rule)}<br>${rule.source_url && /^https?:\/\//.test(rule.source_url) ? `<a href="${escape(rule.source_url)}" target="_blank" rel="noopener noreferrer">${escape(rule.source_title || rule.source_url)}</a>` : '<span class="warning">Fallback · no retrieved source</span>'}</p>`).join('') || 'No frozen policy available.';
 }
 async function api(path, body = {}) {
   const response = await fetch('/api/'+path, {method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)});

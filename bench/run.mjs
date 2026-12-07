@@ -2,7 +2,7 @@ import {readFile,writeFile,mkdir,rename} from 'node:fs/promises';
 import {execFileSync} from 'node:child_process';
 import {Episode} from '../server/engine/episode.mjs';
 import {MAX_STEPS,THRESHOLDS} from '../shared/constants.mjs';
-import {report} from './report.mjs';
+import {report,loadStepReceipts} from './report.mjs';
 
 const args=process.argv.slice(2);
 const get=(key,fallback)=>args.includes(key)?args[args.indexOf(key)+1]:fallback;
@@ -31,7 +31,8 @@ if(args.includes('--dry-run')){console.log(JSON.stringify({label:get('--label',n
 process.env.CEREBRAS_CACHE ??= '1';
 await mkdir('results',{recursive:true});
 const baseline=baselineFile?JSON.parse(await readFile(baselineFile,'utf8')):null;
-const baselineReceipts=baseline?(await readFile('results/receipts.jsonl','utf8')).trim().split('\n').filter(Boolean).map(JSON.parse):[];
+const baselineReceiptsFile=get('--baseline-receipts','docs/evidence/run-3-receipts.jsonl');
+const baselineReceipts=baseline?await loadStepReceipts(['results/receipts.jsonl',...(baselineReceiptsFile?[baselineReceiptsFile]:[])]):[];
 const results=[],startedAt=new Date().toISOString();
 let cursor=0,pendingSave=Promise.resolve(),revision='unknown';
 try{revision=execFileSync('git',['rev-parse','HEAD'],{encoding:'utf8'}).trim();}catch{}
